@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-04T00:25:30-03:00",
+ "gerado_em": "2026-12-04T00:35:29-03:00",
  "proxima_execucao": "2026-12-04T12:00:00-03:00",
  "ultima_execucao": null,
- "metricas_em": "2026-12-04T03:25:22+00:00",
+ "metricas_em": "2026-12-04T03:35:22+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -16,21 +16,21 @@
      "views": 16,
      "likes": 4,
      "comments": 1,
-     "views_1h": 7
+     "views_1h": 4
     }
    },
    "instagram": {
     "em": "2026-12-03T20:14:33",
     "link": "https://www.instagram.com/reel/Dggf4kWArlg/",
     "metricas": {
-     "likes": 5,
+     "likes": 7,
      "comments": 1,
-     "views": 29,
-     "reach": 24,
+     "views": 36,
+     "reach": 28,
      "shares": 0,
      "saved": 1,
      "duracao_media": 14.4,
-     "views_1h": 20
+     "views_1h": 23
     }
    },
    "tiktok": {
@@ -107,12 +107,12 @@
     "em": "2026-12-03T23:31:26+00:00",
     "link": "https://www.tiktok.com/@lendas_urbanas7/video/7715224431836138770",
     "metricas": {
-     "views": 95,
+     "views": 96,
      "likes": 7,
      "comments": 0,
      "shares": 0,
      "saved": 0,
-     "views_1h": 20
+     "views_1h": 19
     }
    }
   },
@@ -186,7 +186,7 @@
      "comments": 0,
      "shares": 0,
      "saved": 0,
-     "views_1h": 8
+     "views_1h": 7
     }
    }
   },
