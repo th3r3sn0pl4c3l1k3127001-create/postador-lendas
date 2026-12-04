@@ -1,17 +1,17 @@
 {
- "gerado_em": "2026-12-04T19:01:13-03:00",
+ "gerado_em": "2026-12-04T19:01:53-03:00",
  "proxima_execucao": "2026-12-05T12:00:00-03:00",
  "ultima_execucao": {
-  "em": "2026-12-04T15:01:53+00:00",
+  "em": "2026-12-04T22:01:53+00:00",
   "resultados": {
    "youtube": {
     "ok": true,
-    "item": "002_07_krampus"
+    "item": "003_06_pisadeira"
    },
    "instagram": {
     "ok": false,
     "item": "002_07_krampus",
-    "erro": "criar container: {\"error\":{\"message\":\"API access blocked.\",\"code\":200,\"type\":\"OAuthException\",\"error_subcode\":5258005,\"fbtrace_id\":\"AVBMw5mIwe2XwyV7tYkZEzD\"}}"
+    "erro": "criar container: {\"error\":{\"message\":\"API access blocked.\",\"code\":200,\"type\":\"OAuthException\",\"error_subcode\":5258005,\"fbtrace_id\":\"AdYgNLALO2cdUXgkYXS2rMj\"}}"
    }
   }
  },
@@ -68,7 +68,8 @@
    "titulo": "Acordou e não conseguiu se mexer? NÃO foi sonho 😱",
    "capa": "capas/003_06_pisadeira.jpg",
    "youtube": {
-    "previsto": "2026-12-05T12:00:00-03:00"
+    "em": "2026-12-04T17:01:52",
+    "link": "https://youtube.com/shorts/V9hBGpSqqsM"
    },
    "instagram": {
     "previsto": "2026-12-05T19:00:00-03:00"
@@ -82,7 +83,7 @@
    "titulo": "Se ouvir “teke teke” numa estação vazia… NÃO CORRE 😱",
    "capa": "capas/004_13_teke_teke.jpg",
    "youtube": {
-    "previsto": "2026-12-05T19:00:00-03:00"
+    "previsto": "2026-12-05T12:00:00-03:00"
    },
    "instagram": {
     "previsto": "2026-12-06T12:00:00-03:00"
@@ -96,7 +97,7 @@
    "titulo": "Abriram o caixão… e tinha SANGUE FRESCO na boca 🧛",
    "capa": "capas/005_11_strigoi.jpg",
    "youtube": {
-    "previsto": "2026-12-06T12:00:00-03:00"
+    "previsto": "2026-12-05T19:00:00-03:00"
    },
    "instagram": {
     "previsto": "2026-12-06T19:00:00-03:00"
@@ -110,7 +111,7 @@
    "titulo": "Sua mãe não mentiu: o Homem do Saco EXISTIU 😱",
    "capa": "capas/006_05_homem_do_saco.jpg",
    "youtube": {
-    "previsto": "2026-12-06T19:00:00-03:00"
+    "previsto": "2026-12-06T12:00:00-03:00"
    },
    "instagram": {
     "previsto": "2026-12-07T12:00:00-03:00"
@@ -133,7 +134,7 @@
    "titulo": "O som mais alto que já saiu do fundo do mar 🌊😨",
    "capa": "capas/007_12_bloop.jpg",
    "youtube": {
-    "previsto": "2026-12-07T12:00:00-03:00"
+    "previsto": "2026-12-06T19:00:00-03:00"
    },
    "instagram": {
     "previsto": "2026-12-07T19:00:00-03:00"
@@ -147,7 +148,7 @@
    "titulo": "Se ela perguntar se é bonita… NUNCA diga sim 😷",
    "capa": "capas/008_03_kuchisake_onna.jpg",
    "youtube": {
-    "previsto": "2026-12-07T19:00:00-03:00"
+    "previsto": "2026-12-07T12:00:00-03:00"
    },
    "instagram": {
     "previsto": "2026-12-08T12:00:00-03:00"
@@ -170,7 +171,7 @@
    "titulo": "Se um redemoinho vier na sua direção… FECHA OS OLHOS 😱",
    "capa": "capas/009_08_saci.jpg",
    "youtube": {
-    "previsto": "2026-12-08T12:00:00-03:00"
+    "previsto": "2026-12-07T19:00:00-03:00"
    },
    "instagram": {
     "previsto": "2026-12-08T19:00:00-03:00"
@@ -184,7 +185,7 @@
    "titulo": "Se ouvir esse choro à noite… CORRA 😭",
    "capa": "capas/010_04_la_llorona.jpg",
    "youtube": {
-    "previsto": "2026-12-08T19:00:00-03:00"
+    "previsto": "2026-12-08T12:00:00-03:00"
    },
    "instagram": {
     "previsto": "2026-12-09T12:00:00-03:00"
@@ -207,7 +208,7 @@
    "titulo": "Achou pegadas na mata? CORRE PRO OUTRO LADO 😱",
    "capa": "capas/011_09_curupira.jpg",
    "youtube": {
-    "previsto": "2026-12-09T12:00:00-03:00"
+    "previsto": "2026-12-08T19:00:00-03:00"
    },
    "instagram": {
     "previsto": "2026-12-09T19:00:00-03:00"
@@ -221,7 +222,7 @@
    "titulo": "Se a mata ficar em silêncio… PARA. Ela tá te olhando 👁️",
    "capa": "capas/012_10_caipora.jpg",
    "youtube": {
-    "previsto": "2026-12-09T19:00:00-03:00"
+    "previsto": "2026-12-09T12:00:00-03:00"
    },
    "instagram": {
     "previsto": "2026-12-10T12:00:00-03:00"
@@ -235,7 +236,7 @@
    "titulo": "A Loira do Banheiro EXISTIU… e tinha nome 👻",
    "capa": "capas/013_01_loira_do_banheiro.jpg",
    "youtube": {
-    "previsto": "2026-12-10T12:00:00-03:00"
+    "previsto": "2026-12-09T19:00:00-03:00"
    },
    "instagram": {
     "previsto": "2026-12-10T19:00:00-03:00"
@@ -249,7 +250,7 @@
    "titulo": "O Chupa-cabra atacou em 1995… mas tinha um DETALHE 👀",
    "capa": "capas/014_02_chupacabra.jpg",
    "youtube": {
-    "previsto": "2026-12-10T19:00:00-03:00"
+    "previsto": "2026-12-10T12:00:00-03:00"
    },
    "instagram": {
     "previsto": "2026-12-11T12:00:00-03:00"
