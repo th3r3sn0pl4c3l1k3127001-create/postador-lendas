@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-04T11:46:13-03:00",
+ "gerado_em": "2026-12-04T11:56:13-03:00",
  "proxima_execucao": "2026-12-04T12:00:00-03:00",
  "ultima_execucao": null,
- "metricas_em": "2026-12-04T14:46:06+00:00",
+ "metricas_em": "2026-12-04T14:56:07+00:00",
  "metricas_erros": {
   "instagram": "400 Client Error: Bad Request for url: https://graph.facebook.com/v21.0/17993881827073782?fields=like_count%2Ccomments_count&access_token=EAAgsoZAH1VdEBTIZA2BxVAxeIFLBLKLiOlsu6vynAbhGNnnNAkp7YrvwYP3AG"
  },
@@ -178,7 +178,7 @@
      "comments": 0,
      "shares": 0,
      "saved": 0,
-     "views_1h": 1
+     "views_1h": 0
     }
    }
   },
