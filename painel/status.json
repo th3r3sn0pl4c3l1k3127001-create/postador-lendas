@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-04T02:36:51-03:00",
+ "gerado_em": "2026-12-04T02:46:56-03:00",
  "proxima_execucao": "2026-12-04T12:00:00-03:00",
  "ultima_execucao": null,
- "metricas_em": "2026-12-04T05:36:44+00:00",
+ "metricas_em": "2026-12-04T05:46:51+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -25,12 +25,12 @@
     "metricas": {
      "likes": 10,
      "comments": 1,
-     "views": 47,
+     "views": 48,
      "reach": 43,
      "shares": 1,
      "saved": 1,
      "duracao_media": 13.6,
-     "views_1h": 1
+     "views_1h": 2
     }
    },
    "tiktok": {
