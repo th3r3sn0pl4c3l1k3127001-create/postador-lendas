@@ -54,7 +54,10 @@
   .nums.yt .pl { color: var(--yt); } .nums.ig .pl { color: var(--ig); }
   .nums b { color: var(--txt); font-variant-numeric: tabular-nums; }
   .nums em { color: var(--ok); font-style: normal; font-size: 12px; }
-  .stat.yt b { color: #ff8a8a; } .stat.ig b { color: #ff8ad0; }
+  .stat.yt b { color: #ff8a8a; } .stat.ig b { color: #ff8ad0; } .stat.tt b { color: #6ee7e7; }
+  .nums.tt .pl { color: #25f4ee; }
+  .tag.tt.feito { background: #0f3333; color: #a5f3f0; }
+  .tag.tt.pend { border: 1px dashed #3a5a5a; background: transparent; color: #7fb3b3; }
   .rodape { color: var(--dim); font-size: 12px; margin-top: 30px; text-align: center; }
   .vazio { color: var(--dim); font-size: 14px; padding: 8px 2px; }
   @media (max-width: 420px) { .stat b { font-size: 19px; } .prox img { width: 80px; } .cont { font-size: 22px; } }
@@ -70,6 +73,7 @@
       <div class="redes">
         <a href="https://www.youtube.com/@lendasurbanasdomedo/shorts" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.instagram.com/lendasurbanasdomedo/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@lendas_urbanas7" target="_blank" rel="noopener">TikTok</a>
       </div>
     </div>
   </header>
@@ -82,7 +86,9 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 let dados = null;
 
 function tag(pl, d) {
-  const nome = pl === "youtube" ? "YouTube" : "Instagram", cls = pl === "youtube" ? "yt" : "ig";
+  if (!d) return "";
+  const nome = { youtube: "YouTube", instagram: "Instagram", tiktok: "TikTok" }[pl], cls = { youtube: "yt", instagram: "ig", tiktok: "tt" }[pl];
+  if (d.manual) return `<span class="tag tt pend">TikTok · postar à mão</span>`;
   if (d.em) return d.link ? `<a class="tag ${cls} feito" href="${esc(d.link)}" target="_blank" rel="noopener">✓ ${nome} · ${fmt(d.em)}</a>`
                           : `<span class="tag ${cls} feito">✓ ${nome} · ${fmt(d.em)}</span>`;
   return `<span class="tag">${nome} · ${fmt(d.previsto)}</span>`;
@@ -101,7 +107,9 @@ function render(d) {
   const feito = i => i.youtube.em && i.instagram.em;
   const postados = d.itens.filter(feito).reverse(), fila = d.itens.filter(i => !feito(i));
   const nYt = d.itens.filter(i => i.youtube.em).length, nIg = d.itens.filter(i => i.instagram.em).length;
-  const soma = (pl, k = "views") => d.itens.reduce((s, i) => s + ((i[pl].metricas || {})[k] || 0), 0);
+  const soma = (pl, k = "views") => d.itens.reduce((s, i) => s + (((i[pl] || {}).metricas || {})[k] || 0), 0);
+  const ttSoma = (k = "views") => soma("tiktok", k) + (d.tiktok_extra || []).reduce((s, t) => s + (t.metricas[k] || 0), 0);
+  const nTt = d.itens.filter(i => i.tiktok && i.tiktok.em).length + (d.tiktok_extra || []).length;
   const ult = d.ultima_execucao, res = ult ? Object.entries(ult.resultados || {}) : [];
   const erros = res.filter(([, r]) => !r.ok);
   let alerta = "";
@@ -116,11 +124,11 @@ function render(d) {
     <div class="grid">
       <div class="stat yt"><b>${num(soma("youtube"))}</b><span>views Shorts</span></div>
       <div class="stat ig"><b>${num(soma("instagram"))}</b><span>views Reels</span></div>
-      <div class="stat"><b>${num(soma("youtube", "likes") + soma("instagram", "likes"))}</b><span>curtidas</span></div>
+      <div class="stat tt"><b>${num(ttSoma())}</b><span>views TikTok</span></div>
     </div>
     <div class="grid">
-      <div class="stat"><b>${nYt}</b><span>no YouTube</span></div>
-      <div class="stat"><b>${nIg}</b><span>no Instagram</span></div>
+      <div class="stat"><b>${num(soma("youtube", "likes") + soma("instagram", "likes") + ttSoma("likes"))}</b><span>curtidas</span></div>
+      <div class="stat"><b>${nYt} · ${nIg} · ${nTt}</b><span>postados YT · IG · TT</span></div>
       <div class="stat"><b>${fila.length}</b><span>na fila${acaba ? " · até " + new Date(acaba).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) : ""}</span></div>
     </div>
     ${prox ? `<h2>Próxima postagem</h2>
@@ -131,7 +139,8 @@ function render(d) {
     </div>` : `<h2>Fila</h2><div class="alerta erro">A fila acabou — rode o enfileirar.py com vídeos novos.</div>`}
     ${fila.length > 1 ? `<h2>Na fila (${fila.length - 1})</h2><div class="lista">${fila.slice(1).map(item).join("")}</div>` : ""}
     <h2>Postados (${postados.length})</h2>
-    <div class="lista">${postados.length ? postados.map(item).join("") : `<div class="vazio">Nada ainda.</div>`}</div>`;
+    <div class="lista">${postados.length ? postados.map(item).join("") : `<div class="vazio">Nada ainda.</div>`}</div>
+    ${(d.tiktok_extra || []).length ? `<h2>Só no TikTok (${d.tiktok_extra.length})</h2><div class="lista">${d.tiktok_extra.map(extra).join("")}</div>` : ""}`;
   document.getElementById("rodape").textContent = `Números de ${d.metricas_em ? fmt(d.metricas_em) : "—"} (atualiza a cada 10 min) · postagens às 12h e 19h (Brasília)`;
   contagem();
 }
@@ -140,7 +149,7 @@ const num = n => (n ?? 0).toLocaleString("pt-BR");
 function nums(pl, d) {
   const m = d.metricas;
   if (!m) return "";
-  const cor = pl === "youtube" ? "yt" : "ig", nome = pl === "youtube" ? "Shorts" : "Reels";
+  const cor = { youtube: "yt", instagram: "ig", tiktok: "tt" }[pl], nome = { youtube: "Shorts", instagram: "Reels", tiktok: "TikTok" }[pl];
   const v = m.views !== undefined
     ? `<span class="n"><b>${num(m.views)}</b> views${m.views_1h ? ` <em>+${num(m.views_1h)}/h</em>` : ""}</span>` : `<span class="n">views: aguardando permissão</span>`;
   const extra = [["♥", m.likes], ["💬", m.comments], ["↗", m.shares], ["🔖", m.saved], ["👥", m.reach]]
@@ -149,8 +158,10 @@ function nums(pl, d) {
 }
 
 const item = i => `<div class="item">${i.capa ? `<img src="${esc(i.capa)}" alt="" loading="lazy">` : ""}
-  <div class="info"><div class="t">${esc(i.titulo)}</div><div class="tags">${tag("youtube", i.youtube)}${tag("instagram", i.instagram)}</div>
-  ${nums("youtube", i.youtube)}${nums("instagram", i.instagram)}</div></div>`;
+  <div class="info"><div class="t">${esc(i.titulo)}</div><div class="tags">${tag("youtube", i.youtube)}${tag("instagram", i.instagram)}${tag("tiktok", i.tiktok)}</div>
+  ${nums("youtube", i.youtube)}${nums("instagram", i.instagram)}${i.tiktok ? nums("tiktok", i.tiktok) : ""}</div></div>`;
+const extra = t => `<div class="item"><div class="info"><div class="t">${esc(t.titulo)}</div>
+  <div class="tags">${tag("tiktok", t)}</div>${nums("tiktok", t)}</div></div>`;
 
 async function carregar() {
   try {
