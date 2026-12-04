@@ -1,7 +1,11 @@
 {
- "gerado_em": "2026-12-03T22:17:11-03:00",
+ "gerado_em": "2026-12-03T22:33:14-03:00",
  "proxima_execucao": "2026-12-04T12:00:00-03:00",
  "ultima_execucao": null,
+ "metricas_em": "2026-12-04T01:33:12+00:00",
+ "metricas_erros": {
+  "instagram_views": "(#10) Application does not have permission for this action"
+ },
  "itens": [
   {
    "nome": "001_14_exorcista_real",
@@ -9,11 +13,21 @@
    "capa": "capas/001_14_exorcista_real.jpg",
    "youtube": {
     "em": "2026-12-03T18:26:25",
-    "link": "https://youtube.com/shorts/g9Ii6bl8Xmk"
+    "link": "https://youtube.com/shorts/g9Ii6bl8Xmk",
+    "metricas": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "views_1h": 0
+    }
    },
    "instagram": {
     "em": "2026-12-03T20:14:33",
-    "link": "https://www.instagram.com/reel/Dggf4kWArlg/"
+    "link": "https://www.instagram.com/reel/Dggf4kWArlg/",
+    "metricas": {
+     "likes": 0,
+     "comments": 0
+    }
    }
   },
   {
