@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-05T16:20:41-03:00",
+ "gerado_em": "2026-12-05T16:30:50-03:00",
  "proxima_execucao": "2026-12-05T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-05T15:01:32+00:00",
@@ -15,7 +15,7 @@
    }
   }
  },
- "metricas_em": "2026-12-05T19:20:34+00:00",
+ "metricas_em": "2026-12-05T19:30:44+00:00",
  "metricas_erros": {
   "instagram": "400 Client Error: Bad Request for url: https://graph.facebook.com/v21.0/17993881827073782?fields=like_count%2Ccomments_count&access_token=EAAgsoZAH1VdEBTIZA2BxVAxeIFLBLKLiOlsu6vynAbhGNnnNAkp7YrvwYP3AG"
  },
@@ -50,10 +50,10 @@
     "em": "2026-12-04T10:01:52",
     "link": "https://youtube.com/shorts/21m5W_axWKE",
     "metricas": {
-     "views": 1440,
+     "views": 1454,
      "likes": 102,
      "comments": 3,
-     "views_1h": 65
+     "views_1h": 77
     }
    },
    "instagram": {
@@ -63,12 +63,12 @@
     "em": "2026-12-05T00:59:34+00:00",
     "link": "https://www.tiktok.com/@lendas_urbanas7/video/7715618212712500487",
     "metricas": {
-     "views": 128,
-     "likes": 3,
+     "views": 129,
+     "likes": 5,
      "comments": 0,
      "shares": 1,
      "saved": 0,
-     "views_1h": 4
+     "views_1h": 3
     }
    }
   },
@@ -80,10 +80,10 @@
     "em": "2026-12-04T17:01:52",
     "link": "https://youtube.com/shorts/V9hBGpSqqsM",
     "metricas": {
-     "views": 322,
+     "views": 329,
      "likes": 18,
      "comments": 1,
-     "views_1h": 8
+     "views_1h": 10
     }
    },
    "instagram": {
@@ -101,7 +101,7 @@
     "em": "2026-12-05T10:01:31",
     "link": "https://youtube.com/shorts/aUDuJScNlus",
     "metricas": {
-     "views": 185,
+     "views": 193,
      "likes": 15,
      "comments": 1,
      "views_1h": 68
@@ -142,12 +142,12 @@
     "em": "2026-12-03T23:31:26+00:00",
     "link": "https://www.tiktok.com/@lendas_urbanas7/video/7715224431836138770",
     "metricas": {
-     "views": 204,
+     "views": 206,
      "likes": 16,
      "comments": 0,
      "shares": 0,
      "saved": 2,
-     "views_1h": 0
+     "views_1h": 2
     }
    }
   },
