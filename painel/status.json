@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-05T09:46:13-03:00",
+ "gerado_em": "2026-12-05T09:56:11-03:00",
  "proxima_execucao": "2026-12-05T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-04T22:01:53+00:00",
@@ -15,7 +15,7 @@
    }
   }
  },
- "metricas_em": "2026-12-05T12:46:07+00:00",
+ "metricas_em": "2026-12-05T12:56:07+00:00",
  "metricas_erros": {
   "instagram": "400 Client Error: Bad Request for url: https://graph.facebook.com/v21.0/17993881827073782?fields=like_count%2Ccomments_count&access_token=EAAgsoZAH1VdEBTIZA2BxVAxeIFLBLKLiOlsu6vynAbhGNnnNAkp7YrvwYP3AG"
  },
@@ -50,10 +50,10 @@
     "em": "2026-12-04T10:01:52",
     "link": "https://youtube.com/shorts/21m5W_axWKE",
     "metricas": {
-     "views": 1182,
+     "views": 1190,
      "likes": 68,
      "comments": 2,
-     "views_1h": 28
+     "views_1h": 34
     }
    },
    "instagram": {
@@ -63,7 +63,7 @@
     "em": "2026-12-05T00:59:34+00:00",
     "link": "https://www.tiktok.com/@lendas_urbanas7/video/7715618212712500487",
     "metricas": {
-     "views": 100,
+     "views": 102,
      "likes": 3,
      "comments": 0,
      "shares": 1,
@@ -80,10 +80,10 @@
     "em": "2026-12-04T17:01:52",
     "link": "https://youtube.com/shorts/V9hBGpSqqsM",
     "metricas": {
-     "views": 261,
+     "views": 262,
      "likes": 13,
      "comments": 1,
-     "views_1h": 16
+     "views_1h": 17
     }
    },
    "instagram": {
