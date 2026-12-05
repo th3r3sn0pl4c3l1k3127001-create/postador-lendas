@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-05T07:30:49-03:00",
+ "gerado_em": "2026-12-05T07:41:13-03:00",
  "proxima_execucao": "2026-12-05T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-04T22:01:53+00:00",
@@ -15,7 +15,7 @@
    }
   }
  },
- "metricas_em": "2026-12-05T10:30:44+00:00",
+ "metricas_em": "2026-12-05T10:41:07+00:00",
  "metricas_erros": {
   "instagram": "400 Client Error: Bad Request for url: https://graph.facebook.com/v21.0/17993881827073782?fields=like_count%2Ccomments_count&access_token=EAAgsoZAH1VdEBTIZA2BxVAxeIFLBLKLiOlsu6vynAbhGNnnNAkp7YrvwYP3AG"
  },
