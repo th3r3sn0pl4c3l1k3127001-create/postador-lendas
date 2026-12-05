@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-05T18:05:51-03:00",
+ "gerado_em": "2026-12-05T18:16:13-03:00",
  "proxima_execucao": "2026-12-05T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-05T15:01:32+00:00",
@@ -15,7 +15,7 @@
    }
   }
  },
- "metricas_em": "2026-12-05T21:05:44+00:00",
+ "metricas_em": "2026-12-05T21:16:07+00:00",
  "metricas_erros": {
   "instagram": "400 Client Error: Bad Request for url: https://graph.facebook.com/v21.0/17993881827073782?fields=like_count%2Ccomments_count&access_token=EAAgsoZAH1VdEBTIZA2BxVAxeIFLBLKLiOlsu6vynAbhGNnnNAkp7YrvwYP3AG"
  },
@@ -28,13 +28,13 @@
     "em": "2026-12-03T18:26:25",
     "link": "https://youtube.com/shorts/g9Ii6bl8Xmk",
     "metricas": {
-     "views": 124,
+     "views": 125,
      "likes": 16,
      "comments": 1,
      "retencao": 60.8,
      "duracao_media": 37,
      "inscritos": 0,
-     "views_1h": -1
+     "views_1h": 0
     }
    },
    "instagram": {
@@ -53,10 +53,10 @@
     "em": "2026-12-04T10:01:52",
     "link": "https://youtube.com/shorts/21m5W_axWKE",
     "metricas": {
-     "views": 1641,
+     "views": 1648,
      "likes": 104,
      "comments": 3,
-     "views_1h": 91
+     "views_1h": 79
     }
    },
    "instagram": {
@@ -83,10 +83,10 @@
     "em": "2026-12-04T17:01:52",
     "link": "https://youtube.com/shorts/V9hBGpSqqsM",
     "metricas": {
-     "views": 343,
+     "views": 345,
      "likes": 20,
      "comments": 1,
-     "views_1h": 14
+     "views_1h": 10
     }
    },
    "instagram": {
@@ -104,10 +104,10 @@
     "em": "2026-12-05T10:01:31",
     "link": "https://youtube.com/shorts/aUDuJScNlus",
     "metricas": {
-     "views": 248,
+     "views": 251,
      "likes": 18,
      "comments": 1,
-     "views_1h": 42
+     "views_1h": 37
     }
    },
    "instagram": {
@@ -145,12 +145,12 @@
     "em": "2026-12-03T23:31:26+00:00",
     "link": "https://www.tiktok.com/@lendas_urbanas7/video/7715224431836138770",
     "metricas": {
-     "views": 207,
+     "views": 211,
      "likes": 16,
      "comments": 0,
      "shares": 0,
      "saved": 2,
-     "views_1h": 0
+     "views_1h": 4
     }
    }
   },
