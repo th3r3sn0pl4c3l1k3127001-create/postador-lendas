@@ -1,12 +1,16 @@
 {
- "gerado_em": "2026-12-07T11:59:53-03:00",
- "proxima_execucao": "2026-12-07T12:00:00-03:00",
+ "gerado_em": "2026-12-07T12:02:53-03:00",
+ "proxima_execucao": "2026-12-07T19:00:00-03:00",
  "ultima_execucao": {
-  "em": "2026-12-07T12:02:06+00:00",
+  "em": "2026-12-07T15:02:53+00:00",
   "resultados": {
+   "youtube": {
+    "ok": true,
+    "item": "008_03_kuchisake_onna"
+   },
    "instagram": {
     "ok": true,
-    "item": "003_06_pisadeira"
+    "item": "004_13_teke_teke"
    }
   }
  },
@@ -142,7 +146,8 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-07T12:00:00-03:00"
+    "em": "2026-12-07T10:02:50",
+    "link": "https://www.instagram.com/reel/DgptD9wgP_8/"
    },
    "tiktok": {
     "manual": true
@@ -225,7 +230,8 @@
    "titulo": "Se ela perguntar se é bonita… NUNCA diga sim 😷",
    "capa": "capas/008_03_kuchisake_onna.jpg",
    "youtube": {
-    "previsto": "2026-12-07T12:00:00-03:00"
+    "em": "2026-12-07T10:01:50",
+    "link": "https://youtube.com/shorts/Q25RBWx3Gss"
    },
    "instagram": {
     "previsto": "2026-12-08T09:00:00-03:00"
