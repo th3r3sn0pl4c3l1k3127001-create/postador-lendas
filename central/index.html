@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central de Canais</title>
+<style>
+:root{--bg:#0b0c0f;--card:#14161b;--card2:#1b1e25;--bd:#262a33;--tx:#e8eaf0;--mu:#8b92a3;--ok:#30a46c;--warn:#f5a524;--bad:#e5484d;--blue:#3e9bff;--yt:#ff3b30;--ig:#d6249f;--tt:#25f4ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:rgba(11,12,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)}
+.top{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.2px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--mu);font-weight:600}
+nav a.on{background:var(--card2);color:var(--tx)}
+.upd{margin-left:auto;color:var(--mu);font-size:12px}
+main{max-width:1200px;margin:0 auto;padding:16px}
+h2{font-size:15px;margin:22px 0 10px;color:var(--mu);text-transform:uppercase;letter-spacing:.6px}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mu);font-size:12px}
+.chs{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.ch{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;border-top:4px solid var(--c);cursor:pointer;text-decoration:none;display:block}
+.ch:hover{border-color:#3a3f4b}
+.ch h3{margin:0 0 2px;font-size:16px}
+.mu{color:var(--mu)}
+.sm{font-size:12px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.p-ativo{background:#123b26;color:#5fd498}.p-planejado{background:#2a2410;color:#f5c451}.p-teste{background:#102a45;color:#7cc0ff}.p-encerrado{background:#2b1416;color:#ff8a8d}
+.v-coletando{color:var(--blue)}.v-pivotar{color:var(--bad)}.v-iterar{color:var(--warn)}.v-dobrar{color:var(--ok)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+.pl div{background:var(--card2);border-radius:8px;padding:8px}
+.pl b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--c)}
+.yt{--c:var(--yt)}.ig{--c:var(--ig)}.tt{--c:var(--tt)}
+.regua{margin-top:8px}
+.bar{position:relative;height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.bar .t{position:absolute;top:-2px;bottom:-2px;width:2px;background:#555}
+.list{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.li{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--bd)}
+.li:last-child{border-bottom:0}
+.li .t{min-width:58px;font-variant-numeric:tabular-nums;font-weight:700}
+.li .ti{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--card2);color:var(--mu);white-space:nowrap}
+.cal{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.day{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;min-height:90px}
+.day.hoje{border-color:var(--blue)}
+.day h4{margin:0 0 8px;font-size:13px}
+.ev{display:flex;gap:6px;align-items:flex-start;padding:5px 6px;border-radius:7px;background:var(--card2);margin-bottom:5px;font-size:12px;border-left:3px solid var(--cc)}
+.ev .h{font-weight:700;font-variant-numeric:tabular-nums}
+.ev.feito{opacity:.6}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}
+th{color:var(--mu);font-size:12px;font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.cap{width:38px;height:68px;object-fit:cover;border-radius:6px;background:var(--card2);display:block}
+.st{font-size:12px;white-space:nowrap}
+.tblw{overflow-x:auto;border-radius:12px}
+.empty{padding:20px;text-align:center;color:var(--mu);background:var(--card);border:1px dashed var(--bd);border-radius:12px}
+svg.sp{width:100%;height:120px;display:block}
+.two{grid-template-columns:2fr 1fr}
+@media(max-width:820px){.two{grid-template-columns:1fr}.hide-m{display:none}}
+.btns{display:flex;gap:6px;margin:8px 0}
+.btns button{background:var(--card2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:12px}
+.btns button.on{border-color:var(--blue);color:#7cc0ff}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <h1>📡 Central de Canais</h1>
+  <nav id="nav"></nav>
+  <div class="upd" id="upd"></div>
+</div></header>
+<main id="app"><div class="empty">Carregando…</div></main>
+<script>
+const PL={youtube:{k:'yt',n:'YouTube'},instagram:{k:'ig',n:'Instagram'},tiktok:{k:'tt',n:'TikTok'}};
+const FLAG={pt:'🇧🇷',es:'🇪🇸',en:'🇺🇸'};
+let D=null, sortKey='data', sortDir=-1;
+const fmt=n=>n==null?'–':n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' mi':n>=1e4?Math.round(n/1e3)+' mil':n>=1e3?(n/1e3).toFixed(1).replace('.',',')+' mil':String(Math.round(n));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dt=s=>new Date(s);
+const DIAS=['dom','seg','ter','qua','qui','sex','sáb'];
+const hm=d=>d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+const dkey=d=>d.toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
+const dlabel=d=>{const k=dkey(d),h=dkey(new Date()),a=dkey(new Date(Date.now()+864e5));const w=DIAS[new Date(k+'T12:00').getDay()];return (k===h?'Hoje':k===a?'Amanhã':w)+' '+k.slice(8)+'/'+k.slice(5,7)};
+const ago=s=>{const m=(Date.now()-dt(s))/6e4;return m<60?Math.round(m)+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' d'};
+const until=s=>{const m=(dt(s)-Date.now())/6e4;return m<0?'agora':m<60?'em '+Math.round(m)+' min':m<1440?'em '+Math.floor(m/60)+'h'+String(Math.round(m%60)).padStart(2,'0'):'em '+Math.round(m/1440)+' d'};
+
+async function load(){
+  try{const r=await fetch('data.json?t='+Date.now());D=await r.json();render()}
+  catch(e){document.getElementById('app').innerHTML='<div class="empty">Não consegui ler data.json: '+esc(e)+'</div>'}
+}
+function eventos(){
+  const ev=[];
+  for(const c of D.canais){for(const it of (c.itens||[])){for(const p in PL){const v=it[p];if(!v)continue;
+    if(v.previsto)ev.push({t:dt(v.previsto),c,it,p,fut:true});
+    else if(v.em)ev.push({t:dt(v.em),c,it,p,fut:false,v});}}}
+  return ev.sort((a,b)=>a.t-b.t);
+}
+function nav(){
+  const h=location.hash||'#/';
+  const links=[['#/','Visão geral'],['#/calendario','Calendário'],...D.canais.map(c=>['#/canal/'+c.id,(FLAG[c.idioma]||'')+' '+c.nome])];
+  document.getElementById('nav').innerHTML=links.map(([u,n])=>`<a href="${u}" class="${h===u?'on':''}">${esc(n)}</a>`).join('');
+  const m=D.canais.map(c=>c.atualizado?.metricas).filter(Boolean).sort().pop();
+  document.getElementById('upd').textContent='métricas há '+(m?ago(m):'–')+' · página há '+ago(D.gerado_em);
+}
+function render(){
+  nav();const h=location.hash||'#/';const app=document.getElementById('app');
+  if(h.startsWith('#/canal/'))app.innerHTML=vCanal(D.canais.find(c=>c.id===h.slice(8)));
+  else if(h==='#/calendario')app.innerHTML=vCal();
+  else app.innerHTML=vHome();
+  app.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortDir=sortKey===k?-sortDir:-1;sortKey=k;render()});
+}
+function reguaHTML(c){
+  const r=c.regua;if(!r)return `<div class="regua sm mu">Régua dos 10 primeiros: sem vídeos ainda</div>`;
+  const pos=v=>Math.min(100,Math.max(0,Math.log10(Math.max(v,1))/5*100));
+  const col=r.cod==='dobrar'?'var(--ok)':r.cod==='iterar'?'var(--warn)':r.cod==='pivotar'?'var(--bad)':'var(--blue)';
+  return `<div class="regua"><div class="row sm"><span class="mu">Mediana dos ${r.n} primeiros Shorts:</span><b>${fmt(r.mediana)}</b></div>
+  <div class="bar"><i style="width:${pos(r.mediana)}%;background:${col}"></i><span class="t" style="left:${pos(1000)}%"></span><span class="t" style="left:${pos(10000)}%"></span></div>
+  <div class="row sm" style="justify-content:space-between"><span class="mu">1</span><span class="mu">1 mil</span><span class="mu">10 mil</span><span class="mu">100 mil</span></div>
+  <div class="sm v-${r.cod}" style="font-weight:700;margin-top:4px">${esc(r.txt)}</div></div>`;
+}
+function vHome(){
+  const ev=eventos(),agora=Date.now();
+  const ativos=D.canais.filter(c=>c.status==='ativo').length;
+  const prox=ev.filter(e=>e.fut&&e.t>agora-36e5).slice(0,12);
+  const hoje=ev.filter(e=>dkey(e.t)===dkey(new Date()));
+  let tv=0,tp=0;D.canais.forEach(c=>{for(const p in (c.resumo||{})){tv+=c.resumo[p].views;tp+=c.resumo[p].postados}});
+  let v24=0;D.canais.forEach(c=>{const s=c.serie||[];if(s.length>1){const last=s[s.length-1];const old=s.find(x=>x[0]>=last[0]-86400)||s[0];v24+=last[1]-old[1]}});
+  const filaMin=D.canais.filter(c=>c.status==='ativo'&&c.fila_ate).map(c=>c.fila_ate).sort()[0];
+  return `<div class="grid kpis">
+   <div class="kpi"><b>${ativos}<span class="mu" style="font-size:14px"> / ${D.canais.length}</span></b><span>canais ativos / total</span></div>
+   <div class="kpi"><b>${fmt(tv)}</b><span>views totais (YT+IG+TT)</span></div>
+   <div class="kpi"><b>${fmt(v24)}</b><span>views nas últimas 24h (YT+IG)</span></div>
+   <div class="kpi"><b>${tp}</b><span>posts publicados</span></div>
+   <div class="kpi"><b>${hoje.length}</b><span>posts hoje (feitos + agendados)</span></div>
+   <div class="kpi"><b>${filaMin?dlabel(dt(filaMin)):'–'}</b><span>fila mais curta acaba</span></div>
+  </div>
+  <h2>Canais</h2><div class="grid chs">${D.canais.map(cardCanal).join('')}</div>
+  <div class="grid two" style="margin-top:4px">
+   <div><h2>Próximas postagens</h2>${prox.length?`<div class="list">${prox.map(liEv).join('')}</div>`:'<div class="empty">Nada agendado</div>'}</div>
+   <div><h2>Tarefas</h2><div class="list">${(D.tarefas||[]).map(t=>`<div class="li"><span class="tag">${esc(t.quem)}</span><span class="ti" style="white-space:normal">${esc(t.o_que)}</span><span class="sm mu">${t.prazo?t.prazo.slice(8)+'/'+t.prazo.slice(5,7):''}</span></div>`).join('')||'<div class="li mu">Sem tarefas</div>'}</div>
+   <h2>Experimentos em andamento</h2><div class="list">${(D.experimentos||[]).map(x=>`<div class="li" style="align-items:flex-start"><span class="tag">${x.data.slice(8)}/${x.data.slice(5,7)}</span><div style="flex:1"><div>${esc(x.o_que)}</div><div class="sm mu">desde ${esc(x.a_partir_de||'')} · medir: ${esc(x.medir||'')}</div></div></div>`).join('')||'<div class="li mu">Nenhum</div>'}</div></div>
+  </div>`;
+}
+function cardCanal(c){
+  const r=c.resumo;
+  const contas=Object.entries(c.contas||{}).map(([p,u])=>`<a class="tag" href="${esc(u)}" target="_blank" onclick="event.stopPropagation()">${PL[p]?.n||p} ↗</a>`).join(' ');
+  return `<div class="ch" style="--c:${c.cor||'#888'}" onclick="location.hash='#/canal/${c.id}'">
+   <div class="row" style="justify-content:space-between"><h3>${FLAG[c.idioma]||''} ${esc(c.nome)}</h3><span class="pill p-${c.status}">${esc(c.status)}</span></div>
+   <div class="sm mu">${esc(c.nicho||'')}${c.criado?' · desde '+c.criado.slice(8)+'/'+c.criado.slice(5,7):c.inicio_previsto?' · início previsto '+c.inicio_previsto.slice(8)+'/'+c.inicio_previsto.slice(5,7):''}</div>
+   ${r?`<div class="pl">${Object.entries(PL).map(([p,m])=>`<div class="${m.k}"><span class="sm mu"><span class="dot"></span> ${m.n}</span><b>${fmt(r[p].views)}</b><span class="sm mu">${r[p].postados} posts${r[p].agendados?' · '+r[p].agendados+' na fila':''}</span></div>`).join('')}</div>
+   ${reguaHTML(c)}
+   <div class="sm mu" style="margin-top:8px">Fila até: <b style="color:var(--tx)">${c.fila_ate?dlabel(dt(c.fila_ate))+' '+hm(dt(c.fila_ate)):'vazia'}</b></div>`
+   :`<div class="sm" style="margin:12px 0">${esc(c.nota||'')}</div>`}
+   ${c.nota&&r?`<div class="sm mu" style="margin-top:6px">${esc(c.nota)}</div>`:''}
+   ${contas?`<div class="row" style="margin-top:8px">${contas}</div>`:''}
+  </div>`;
+}
+function liEv(e){
+  return `<div class="li" style="border-left:3px solid ${e.c.cor}"><span class="t">${hm(e.t)}</span><span class="tag">${dlabel(e.t)}</span>
+   <span class="dot ${PL[e.p].k}"></span><span class="ti">${esc(e.it.titulo)}</span><span class="sm mu hide-m">${esc(e.c.nome)}</span><span class="sm mu">${until(e.t)}</span></div>`;
+}
+function vCal(){
+  const ev=eventos();const dias={};const ini=Date.now()-3*864e5,fim=Date.now()+14*864e5;
+  for(let t=ini;t<=fim;t+=864e5)dias[dkey(new Date(t))]=[];
+  ev.forEach(e=>{const k=dkey(e.t);if(dias[k])dias[k].push(e)});
+  const hoje=dkey(new Date());
+  const leg=D.canais.map(c=>`<span class="row sm"><span class="dot" style="--c:${c.cor}"></span>${esc(c.nome)}</span>`).join('');
+  return `<div class="row" style="gap:14px;margin-bottom:12px">${leg}<span class="row sm"><span class="dot yt"></span>YouTube</span><span class="row sm"><span class="dot ig"></span>Instagram</span><span class="row sm"><span class="dot tt"></span>TikTok</span></div>
+  <div class="grid cal">${Object.entries(dias).map(([k,l])=>`<div class="day ${k===hoje?'hoje':''}"><h4>${dlabel(new Date(k+'T15:00:00Z'))}${l.length?` <span class="mu sm">· ${l.length}</span>`:''}</h4>
+   ${l.map(e=>`<div class="ev ${e.fut?'':'feito'}" style="--cc:${e.c.cor}"><span class="h">${hm(e.t)}</span><span class="dot ${PL[e.p].k}" style="margin-top:4px"></span><span style="flex:1">${esc(e.it.titulo)}${!e.fut&&e.v?.views!=null?` <span class="mu">· ${fmt(e.v.views)} views</span>`:''}</span></div>`).join('')||'<div class="sm mu">—</div>'}</div>`).join('')}</div>
+  ${D.canais.some(c=>c.status==='ativo'&&c.fila_ate)?'':''}`;
+}
+function spark(s){
+  if(!s||s.length<2)return '<div class="empty sm">Sem série ainda</div>';
+  const W=600,H=120,x0=s[0][0],x1=s[s.length-1][0],ymax=Math.max(...s.map(p=>p[1]))||1,ymin=Math.min(...s.map(p=>p[1]));
+  const X=t=>(t-x0)/(x1-x0||1)*W,Y=v=>H-8-(v-ymin)/((ymax-ymin)||1)*(H-20);
+  const d=s.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+  return `<svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d} L${W},${H} L0,${H}Z" fill="rgba(62,155,255,.12)"/><path d="${d}" fill="none" stroke="#3e9bff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+  <div class="row sm mu" style="justify-content:space-between"><span>${dlabel(new Date(x0*1000))}</span><span>${fmt(ymin)} → <b style="color:var(--tx)">${fmt(ymax)}</b> views (YT+IG)</span><span>agora</span></div>`;
+}
+function stCell(v){
+  if(!v||!Object.keys(v).length)return '<span class="mu">–</span>';
+  if(v.em)return `<a href="${esc(v.link||'#')}" target="_blank" class="st"><b>${fmt(v.views)}</b> <span class="mu">· ${dt(v.em).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}${v.retencao!=null?' · '+Math.round(v.retencao)+'%':''}</span></a>`;
+  if(v.previsto)return `<span class="st" style="color:#7cc0ff">⏳ ${dlabel(dt(v.previsto))} ${hm(dt(v.previsto))}</span>`;
+  if(v.manual)return '<span class="st mu">✋ manual</span>';
+  return '–';
+}
+function vCanal(c){
+  if(!c)return '<div class="empty">Canal não encontrado</div>';
+  const head=`<div class="ch" style="--c:${c.cor};cursor:default">${cardCanal(c).replace(/^<div[^>]*>/,'').replace(/<\/div>$/,'')}</div>`;
+  if(!c.tem_dados)return head+`<h2>Status</h2><div class="empty">Canal ${esc(c.status)}. ${esc(c.nota||'')}</div>`;
+  const tot=i=>['youtube','instagram','tiktok'].reduce((a,p)=>a+(i[p]?.views||0),0);
+  const data=i=>{const p=['youtube','instagram','tiktok'].map(p=>i[p]?.em||i[p]?.previsto).filter(Boolean).sort();return p[0]||''};
+  const K={data:data,titulo:i=>i.titulo||'',yt:i=>i.youtube?.views??-1,ig:i=>i.instagram?.views??-1,tt:i=>i.tiktok?.views??-1,tot:tot,ret:i=>i.youtube?.retencao??-1,vh:i=>i.youtube?.views_1h??-1};
+  const its=[...c.itens].sort((a,b)=>{const x=K[sortKey](a),y=K[sortKey](b);return (x>y?1:x<y?-1:0)*sortDir});
+  const arrow=k=>sortKey===k?(sortDir>0?' ▲':' ▼'):'';
+  const top=[...c.itens].filter(i=>tot(i)>0).sort((a,b)=>tot(b)-tot(a)).slice(0,5);
+  return head+`<div class="grid two"><div><h2>Views acumuladas (7 dias)</h2><div class="kpi">${spark(c.serie)}</div></div>
+   <div><h2>Top 5</h2><div class="list">${top.map((i,n)=>`<div class="li"><span class="t">#${n+1}</span><span class="ti">${esc(i.titulo)}</span><b>${fmt(tot(i))}</b></div>`).join('')||'<div class="li mu">—</div>'}</div></div></div>
+  <h2>Vídeos · ${c.itens.length}</h2>
+  <div class="tblw"><table><thead><tr><th></th><th data-k="titulo">Título${arrow('titulo')}</th><th data-k="data">Data${arrow('data')}</th><th data-k="yt">YouTube${arrow('yt')}</th><th data-k="ig">Instagram${arrow('ig')}</th><th data-k="tt">TikTok${arrow('tt')}</th><th data-k="ret" class="hide-m">Ret. YT${arrow('ret')}</th><th data-k="tot">Total${arrow('tot')}</th></tr></thead>
+  <tbody>${its.map(i=>`<tr><td>${i.capa?`<img class="cap" loading="lazy" src="${esc(i.capa)}">`:'<div class="cap"></div>'}</td>
+   <td style="min-width:180px">${esc(i.titulo)}${i.so_tiktok?' <span class="tag">só TikTok</span>':''}</td>
+   <td class="sm mu" style="white-space:nowrap">${data(i)?dt(data(i)).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''}</td>
+   <td>${stCell(i.youtube)}</td><td>${stCell(i.instagram)}</td><td>${stCell(i.tiktok)}</td>
+   <td class="n hide-m">${i.youtube?.retencao!=null?Math.round(i.youtube.retencao)+'%':'–'}</td><td class="n"><b>${fmt(tot(i))}</b></td></tr>`).join('')}</tbody></table></div>
+  <div class="sm mu" style="margin-top:10px">Métricas: ${c.atualizado?.metricas?'há '+ago(c.atualizado.metricas):'–'}${c.atualizado?.erros&&Object.keys(c.atualizado.erros).length?' · erros: '+esc(JSON.stringify(c.atualizado.erros)):''}</div>`;
+}
+window.addEventListener('hashchange',render);
+load();setInterval(load,60000);
+</script>
+</body>
+</html>
