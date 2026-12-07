@@ -5,230 +5,646 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Central de Canais</title>
 <style>
-:root{--bg:#0b0c0f;--card:#14161b;--card2:#1b1e25;--bd:#262a33;--tx:#e8eaf0;--mu:#8b92a3;--ok:#30a46c;--warn:#f5a524;--bad:#e5484d;--blue:#3e9bff;--yt:#ff3b30;--ig:#d6249f;--tt:#25f4ee}
+:root{
+  color-scheme:dark;
+  --page:#0b0c0f;--s1:#14161b;--s2:#1b1e25;--s3:#232731;--bd:rgba(255,255,255,.08);
+  --tx:#efefef;--mu:#9c9c9c;--fa:#6b707c;--grid:#2a2e37;--base:#474b55;
+  --good:#0aac23;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d;--goodtx:#53c556;
+  --s-1:#338ced;--s-2:#e76624;--s-3:#00a888;--s-4:#d28e05;--s-5:#e24d8b;--s-6:#0aac23;--s-7:#9887ef;--s-8:#eb6263;
+  --r:14px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit}
-header{position:sticky;top:0;z-index:5;background:rgba(11,12,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)}
-.top{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.top h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.2px}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--mu);font-weight:600}
-nav a.on{background:var(--card2);color:var(--tx)}
-.upd{margin-left:auto;color:var(--mu);font-size:12px}
-main{max-width:1200px;margin:0 auto;padding:16px}
-h2{font-size:15px;margin:22px 0 10px;color:var(--mu);text-transform:uppercase;letter-spacing:.6px}
-.grid{display:grid;gap:12px}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
-.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
-.kpi span{color:var(--mu);font-size:12px}
-.chs{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
-.ch{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;border-top:4px solid var(--c);cursor:pointer;text-decoration:none;display:block}
-.ch:hover{border-color:#3a3f4b}
-.ch h3{margin:0 0 2px;font-size:16px}
-.mu{color:var(--mu)}
-.sm{font-size:12px}
-.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
-.p-ativo{background:#123b26;color:#5fd498}.p-planejado{background:#2a2410;color:#f5c451}.p-teste{background:#102a45;color:#7cc0ff}.p-encerrado{background:#2b1416;color:#ff8a8d}
-.v-coletando{color:var(--blue)}.v-pivotar{color:var(--bad)}.v-iterar{color:var(--warn)}.v-dobrar{color:var(--ok)}
+button{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(11,12,15,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.top{max-width:1240px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:750;font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--s-1),var(--s-3))}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:7px 11px;border-radius:9px;text-decoration:none;color:var(--mu);font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:7px}
+nav a:hover{background:var(--s2);color:var(--tx)}
+nav a.on{background:var(--s3);color:var(--tx)}
+.sw{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none;display:inline-block}
+.upd{color:var(--fa);font-size:12px;white-space:nowrap}
+main{max-width:1240px;margin:0 auto;padding:18px}
+h2{font-size:13px;margin:28px 0 10px;color:var(--mu);font-weight:650;letter-spacing:.2px}
+h2 small{font-weight:500;color:var(--fa);margin-left:6px}
+.g{display:grid;gap:12px}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:16px}
+.mu{color:var(--mu)}.fa{color:var(--fa)}.sm{font-size:12px}.xs{font-size:11px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
-.pl div{background:var(--card2);border-radius:8px;padding:8px}
-.pl b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--c)}
-.yt{--c:var(--yt)}.ig{--c:var(--ig)}.tt{--c:var(--tt)}
-.regua{margin-top:8px}
-.bar{position:relative;height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:6px 0 2px}
-.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
-.bar .t{position:absolute;top:-2px;bottom:-2px;width:2px;background:#555}
-.list{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
-.li{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--bd)}
-.li:last-child{border-bottom:0}
-.li .t{min-width:58px;font-variant-numeric:tabular-nums;font-weight:700}
+.sp{flex:1}
+.num{font-variant-numeric:tabular-nums}
+/* filtros */
+.filtros{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.seg{display:inline-flex;background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:3px}
+.seg button{background:none;border:0;border-radius:7px;padding:5px 11px;cursor:pointer;color:var(--mu);font-weight:600;font-size:13px}
+.seg button:hover{color:var(--tx)}
+.seg button.on{background:var(--s3);color:var(--tx)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--s1);color:var(--mu);font-weight:600;font-size:13px;cursor:pointer;text-decoration:none}
+.chip:hover{color:var(--tx)}
+.chip.on{background:var(--s3);color:var(--tx);border-color:rgba(255,255,255,.22)}
+/* KPIs */
+.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;min-height:96px}
+.kpi .l{color:var(--mu);font-size:12px;font-weight:600}
+.kpi .v{font-size:28px;font-weight:700;line-height:1.15;margin-top:6px;letter-spacing:-.3px}
+.kpi .v small{font-size:14px;color:var(--mu);font-weight:600;margin-left:3px}
+.kpi .d{font-size:12px;color:var(--mu);margin-top:4px}
+.up{color:var(--goodtx)}.down{color:#ff8a8d}
+/* cards de canal */
+.chs{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.ch{position:relative;cursor:pointer;transition:border-color .15s}
+.ch:hover{border-color:rgba(255,255,255,.18)}
+.ch:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--c)}
+.ch h3{margin:0;font-size:16px;font-weight:700}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:650;padding:2px 7px;border-radius:6px;background:var(--s2);color:var(--mu);white-space:nowrap;text-decoration:none}
+a.tag:hover{color:var(--tx)}
+.st-ativo{color:var(--goodtx)}.st-teste{color:#84b9f3}.st-preparando,.st-planejado{color:#f5c451}.st-encerrado{color:#ff8a8d}
+.big{font-size:26px;font-weight:700;letter-spacing:-.3px}
+.split{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:end;margin:12px 0 4px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.mini div{background:var(--s2);border-radius:9px;padding:8px 10px}
+.mini b{display:block;font-size:16px}
+.mini span{font-size:11px;color:var(--mu)}
+.veredito{display:flex;align-items:center;gap:7px;font-weight:650;font-size:13px;margin-top:4px}
+.veredito .ic{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;color:#0b0b0b;font-weight:800;flex:none}
+/* listas */
+.list{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.li{display:flex;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--bd)}
+.li:first-child{border-top:0}
+.li .t{font-weight:700;min-width:44px}
 .li .ti{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tag{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--card2);color:var(--mu);white-space:nowrap}
-.cal{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-.day{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;min-height:90px}
-.day.hoje{border-color:var(--blue)}
-.day h4{margin:0 0 8px;font-size:13px}
-.ev{display:flex;gap:6px;align-items:flex-start;padding:5px 6px;border-radius:7px;background:var(--card2);margin-bottom:5px;font-size:12px;border-left:3px solid var(--cc)}
-.ev .h{font-weight:700;font-variant-numeric:tabular-nums}
-.ev.feito{opacity:.6}
-.abas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.abas .aba{padding:8px 14px;border-radius:999px;border:1px solid var(--bd);text-decoration:none;color:var(--mu);font-weight:600;font-size:14px;border-left:4px solid var(--c)}
-.abas .aba.on{background:var(--card2);color:var(--tx);border-color:var(--c)}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
-th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}
-th{color:var(--mu);font-size:12px;font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
-td.n{text-align:right;font-variant-numeric:tabular-nums}
-.cap{width:38px;height:68px;object-fit:cover;border-radius:6px;background:var(--card2);display:block}
-.st{font-size:12px;white-space:nowrap}
-.tblw{overflow-x:auto;border-radius:12px}
-.empty{padding:20px;text-align:center;color:var(--mu);background:var(--card);border:1px dashed var(--bd);border-radius:12px}
-svg.sp{width:100%;height:120px;display:block}
-.two{grid-template-columns:2fr 1fr}
-@media(max-width:820px){.two{grid-template-columns:1fr}.hide-m{display:none}}
-.btns{display:flex;gap:6px;margin:8px 0}
-.btns button{background:var(--card2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:12px}
-.btns button.on{border-color:var(--blue);color:#7cc0ff}
+.bar3{width:3px;align-self:stretch;border-radius:3px;background:var(--c);flex:none}
+.dayh{padding:8px 14px;background:var(--s2);font-size:12px;font-weight:700;color:var(--mu);border-top:1px solid var(--bd)}
+.dayh:first-child{border-top:0}
+.two{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi{padding:12px;min-height:0}.kpi .v{font-size:22px}main{padding:12px}.split{grid-template-columns:1fr}}
+@media(max-width:900px){.two{grid-template-columns:1fr}.hide-m{display:none!important}.chs{grid-template-columns:1fr}.upd{display:none}}
+/* gráficos */
+.chart{width:100%;position:relative}
+.chart svg{display:block;max-width:none;overflow:visible}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.lk{width:14px;height:2.5px;border-radius:2px;background:var(--c);display:inline-block}
+.bk{width:10px;height:10px;border-radius:3px;background:var(--c);display:inline-block}
+.ax text{fill:var(--mu);font-size:11px;font-variant-numeric:tabular-nums}
+.chead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.chead h3{margin:0;font-size:14px;font-weight:700}
+.chead .sp{flex:1}
+details.tv{margin-top:10px}
+details.tv summary{cursor:pointer;color:var(--fa);font-size:12px;list-style:none;display:inline-flex;gap:6px;align-items:center}
+details.tv summary::-webkit-details-marker{display:none}
+details.tv summary:before{content:"▸";font-size:10px}
+details.tv[open] summary:before{content:"▾"}
+details.tv summary:hover{color:var(--tx)}
+/* tooltip */
+#tip{position:fixed;z-index:50;pointer-events:none;background:#1f232b;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 11px;font-size:12px;box-shadow:0 8px 28px rgba(0,0,0,.5);max-width:300px;opacity:0;transition:opacity .08s}
+#tip.on{opacity:1}
+#tip .h{color:var(--mu);margin-bottom:5px;font-weight:600}
+#tip .r{display:flex;align-items:center;gap:8px;line-height:1.7}
+#tip .r b{font-variant-numeric:tabular-nums;min-width:44px}
+#tip .r .n{color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tip .lk{flex:none}
+.hit{cursor:pointer}
+.hit:hover,.hit:focus{opacity:.82;outline:none}
+/* tabela */
+.tblw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd);background:var(--s1)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 10px;border-top:1px solid var(--bd);text-align:left;vertical-align:middle}
+thead th{border-top:0;color:var(--mu);font-size:12px;font-weight:650;white-space:nowrap;position:sticky;top:0;background:var(--s1)}
+th[data-k]{cursor:pointer;user-select:none}
+th[data-k]:hover{color:var(--tx)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cap{width:36px;height:64px;object-fit:cover;border-radius:6px;background:var(--s2);display:block}
+.ib{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.ib i{height:6px;border-radius:3px;background:var(--c);display:block}
+.ib .tr{width:70px;display:flex;justify-content:flex-start}
+.empty{padding:26px;text-align:center;color:var(--mu);background:var(--s1);border:1px dashed rgba(255,255,255,.12);border-radius:var(--r)}
+/* calendário */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cal .wd{font-size:11px;font-weight:700;color:var(--fa);text-transform:uppercase;letter-spacing:.6px;padding:0 4px}
+.day{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:8px;min-height:128px;display:flex;flex-direction:column;gap:5px}
+.day.pas{background:#111318}
+.day.hoje{border-color:var(--s-1);box-shadow:0 0 0 1px var(--s-1) inset}
+.day .dn{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mu)}
+.day.hoje .dn{color:var(--tx)}
+.day .dn em{font-style:normal;font-size:10px;background:var(--s-1);color:#fff;border-radius:5px;padding:1px 5px}
+.ev{display:flex;gap:7px;padding:6px 7px;border-radius:8px;background:var(--s2);font-size:12px;line-height:1.3;cursor:default;position:relative}
+.ev:before{content:"";width:3px;border-radius:3px;background:var(--c);flex:none}
+.ev .eh{font-weight:700;font-variant-numeric:tabular-nums}
+.ev .et{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev .em{font-size:11px;color:var(--mu);margin-top:2px}
+.ev.feito{opacity:.72}
+.ev.feito .eh:after{content:" ✓";color:var(--goodtx)}
+.pf{font-size:10px;font-weight:750;color:var(--mu);border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:0 3px;margin-left:3px}
+@media(max-width:900px){
+  .cal{grid-template-columns:1fr}.cal .wd{display:none}
+  .day{min-height:0}.day.vazio{display:none}
+}
 </style>
 </head>
 <body>
 <header><div class="top">
-  <h1>📡 Central de Canais</h1>
+  <div class="brand"><i></i>Central de Canais</div>
   <nav id="nav"></nav>
   <div class="upd" id="upd"></div>
 </div></header>
 <main id="app"><div class="empty">Carregando…</div></main>
+<div id="tip" role="tooltip"></div>
 <script>
-const PL={youtube:{k:'yt',n:'YouTube'},instagram:{k:'ig',n:'Instagram'},tiktok:{k:'tt',n:'TikTok'}};
+/* ---------- base ---------- */
+const PAL=['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263'];
+const PL={youtube:{k:'YT',n:'YouTube'},instagram:{k:'IG',n:'Instagram'},tiktok:{k:'TT',n:'TikTok'}};
+const PLCOR={youtube:PAL[0],instagram:PAL[1],tiktok:PAL[2]};
 const FLAG={pt:'🇧🇷',es:'🇪🇸',en:'🇺🇸'};
-let D=null, sortKey='data', sortDir=-1;
-const fmt=n=>n==null?'–':n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' mi':n>=1e4?Math.round(n/1e3)+' mil':n>=1e3?(n/1e3).toFixed(1).replace('.',',')+' mil':String(Math.round(n));
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TZ='America/Sao_Paulo';
+let D=null,lastGen=null;
+const S={per:7,jan:72,sortKey:'data',sortDir:-1};
+const fmt=n=>n==null||isNaN(n)?'–':Math.abs(n)>=1e6?(n/1e6).toFixed(1).replace('.',',')+' mi':Math.abs(n)>=1e4?Math.round(n/1e3)+' mil':Math.abs(n)>=1e3?(n/1e3).toFixed(1).replace('.',',')+' mil':String(Math.round(n));
+const full=n=>n==null?'–':Math.round(n).toLocaleString('pt-BR');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dt=s=>new Date(s);
 const DIAS=['dom','seg','ter','qua','qui','sex','sáb'];
-const hm=d=>d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
-const dkey=d=>d.toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
-const dlabel=d=>{const k=dkey(d),h=dkey(new Date()),a=dkey(new Date(Date.now()+864e5));const w=DIAS[new Date(k+'T12:00').getDay()];return (k===h?'Hoje':k===a?'Amanhã':w)+' '+k.slice(8)+'/'+k.slice(5,7)};
-const ago=s=>{const m=(Date.now()-dt(s))/6e4;return m<60?Math.round(m)+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' d'};
+const hm=d=>d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
+const dkey=d=>d.toLocaleDateString('sv-SE',{timeZone:TZ});
+const kDate=k=>new Date(k+'T15:00:00Z');
+const dm=k=>k.slice(8)+'/'+k.slice(5,7);
+const wd=k=>DIAS[new Date(k+'T12:00:00Z').getUTCDay()];
+const dlabel=d=>{const k=dkey(d),h=dkey(new Date()),a=dkey(new Date(Date.now()+864e5)),o=dkey(new Date(Date.now()-864e5));return (k===h?'hoje':k===a?'amanhã':k===o?'ontem':wd(k))+' '+dm(k)};
+const ago=s=>{const m=(Date.now()-dt(s))/6e4;return m<1?'agora':m<60?Math.round(m)+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' d'};
 const until=s=>{const m=(dt(s)-Date.now())/6e4;return m<0?'agora':m<60?'em '+Math.round(m)+' min':m<1440?'em '+Math.floor(m/60)+'h'+String(Math.round(m%60)).padStart(2,'0'):'em '+Math.round(m/1440)+' d'};
+const addDays=(k,n)=>dkey(new Date(kDate(k).getTime()+n*864e5));
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const cor=c=>PAL[Math.max(0,D.canais.indexOf(c))%8];
+const trunc=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s};
 
-async function load(){
-  try{const r=await fetch('data.json?t='+Date.now());D=await r.json();render()}
-  catch(e){document.getElementById('app').innerHTML='<div class="empty">Não consegui ler data.json: '+esc(e)+'</div>'}
+/* ---------- tooltip (conteúdo sempre via textContent) ---------- */
+const TIP=document.getElementById('tip');
+function tipShow(ev,head,rows){
+  TIP.replaceChildren();
+  if(head){const h=document.createElement('div');h.className='h';h.textContent=head;TIP.append(h)}
+  for(const r of rows){const d=document.createElement('div');d.className='r';
+    if(r.c){const k=document.createElement('span');k.className=r.box?'bk':'lk';k.style.setProperty('--c',r.c);d.append(k)}
+    const b=document.createElement('b');b.textContent=r.v;d.append(b);
+    if(r.n){const n=document.createElement('span');n.className='n';n.textContent=r.n;d.append(n)}
+    TIP.append(d)}
+  TIP.classList.add('on');tipMove(ev);
 }
+function tipMove(ev){
+  let x,y;
+  if(ev.clientX!=null&&!(ev.type==='focus'||ev.type==='focusin')){x=ev.clientX;y=ev.clientY}
+  else{const r=ev.target.getBoundingClientRect();x=r.left+r.width/2;y=r.top}
+  const w=TIP.offsetWidth,h=TIP.offsetHeight;
+  let l=x+14,t=y-h-12;
+  if(l+w>innerWidth-8)l=x-w-14;if(l<8)l=8;if(t<8)t=y+16;
+  TIP.style.left=l+'px';TIP.style.top=t+'px';
+}
+const tipHide=()=>TIP.classList.remove('on');
+/* marcas com data-tip="id" → TIPS[id] = [head, rows] */
+let TIPS=[];
+const tipId=(head,rows)=>(TIPS.push([head,rows]),TIPS.length-1);
+document.addEventListener('pointerover',e=>{const el=e.target.closest('[data-tip]');if(el){const t=TIPS[+el.dataset.tip];if(t)tipShow(e,t[0],t[1])}});
+document.addEventListener('pointermove',e=>{if(e.target.closest('[data-tip]'))tipMove(e)});
+document.addEventListener('pointerout',e=>{if(e.target.closest('[data-tip]'))tipHide()});
+document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el){const t=TIPS[+el.dataset.tip];if(t)tipShow(e,t[0],t[1])}});
+document.addEventListener('focusout',tipHide);
+
+/* ---------- escalas ---------- */
+function nice(max,n=4){
+  if(!(max>0))return [0,1];
+  const raw=max/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;
+  const st=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p,out=[];
+  for(let v=0;v<=max+st*0.001;v+=st)out.push(v);
+  if(out[out.length-1]<max)out.push(out[out.length-1]+st);
+  return out;
+}
+const rtop=(x,y,w,h,r)=>{r=Math.min(r,w/2,h);return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`};
+const rright=(x,y,w,h,r)=>{r=Math.min(r,h/2,w);return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`};
+
+/* ---------- gráfico de linhas (crosshair + tooltip com todas as séries) ---------- */
+// series:[{nome,cor,pts:[[x,y]],larg?,fraco?}] ; xs: grade de x para o crosshair
+const CH={};let chartSeq=0;
+function lineChart(o){
+  const id='c'+(chartSeq++);CH[id]=o;
+  return `<div class="chart" data-chart="${id}" style="height:${o.h||240}px"></div>`;
+}
+function drawLine(el,o){
+  const W=el.clientWidth,H=o.h||240,m={l:46,r:o.rlab?118:14,t:10,b:26};
+  const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const all=o.series.flatMap(s=>s.pts);
+  if(!all.length){el.innerHTML='<div class="empty sm">Sem dados ainda</div>';return}
+  const x0=o.x0??Math.min(...all.map(p=>p[0])),x1=o.x1??Math.max(...all.map(p=>p[0]));
+  const ticksY=nice(Math.max(...all.map(p=>p[1]),1));const ymax=ticksY[ticksY.length-1];
+  const X=v=>m.l+(v-x0)/((x1-x0)||1)*iw,Y=v=>m.t+ih-v/ymax*ih;
+  let g='<g class="ax">';
+  for(const t of ticksY){g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t?'var(--grid)':'var(--base)'}" stroke-width="1"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${fmt(t)}</text>`}
+  for(const [v,l] of o.xticks(x0,x1,iw))g+=`<text x="${X(v)}" y="${H-6}" text-anchor="middle">${esc(l)}</text>`;
+  g+='</g>';
+  const path=s=>s.pts.filter(p=>p[0]>=x0&&p[0]<=x1).map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+  let ls='';
+  for(const s of o.series.filter(s=>s.fraco))ls+=`<path d="${path(s)}" fill="none" stroke="${s.cor}" stroke-width="${s.larg||1.5}" stroke-linejoin="round" stroke-linecap="round" data-s="${esc(s.nome)}"/>`;
+  for(const s of o.series.filter(s=>!s.fraco)){
+    if(o.area&&o.series.length===1)ls+=`<path d="${path(s)}L${X(Math.min(x1,s.pts[s.pts.length-1][0]))},${Y(0)}L${X(Math.max(x0,s.pts[0][0]))},${Y(0)}Z" fill="${s.cor}" opacity=".12"/>`;
+    ls+=`<path d="${path(s)}" fill="none" stroke="${s.cor}" stroke-width="${s.larg||2}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  // rótulos diretos no fim (seletivos, sem colisão)
+  let lab='';
+  if(o.rlab){
+    const ends=o.series.filter(s=>s.rotulo&&s.pts.length).map(s=>{const p=s.pts.filter(p=>p[0]<=x1).pop()||s.pts[0];return {s,x:X(p[0]),y:Y(p[1]),v:p[1]}}).sort((a,b)=>a.y-b.y);
+    for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<26)ends[i].y=ends[i-1].y+26;
+    const lim=m.t+ih-12;for(let i=ends.length-1;i>=0;i--){const mx=i===ends.length-1?lim:ends[i+1].y-26;if(ends[i].y>mx)ends[i].y=mx}
+    for(const e of ends){lab+=`<circle cx="${e.x}" cy="${Y(e.v)}" r="4" fill="${e.s.cor}" stroke="var(--s1)" stroke-width="2"/>
+      <text x="${m.l+iw+10}" y="${e.y-2}" fill="var(--tx)" font-size="12" font-weight="700">${esc(fmt(e.v))}</text>
+      <text x="${m.l+iw+10}" y="${e.y+11}" fill="var(--mu)" font-size="11">${esc(trunc(e.s.rotulo,17))}</text>`}
+  }
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(o.aria||'')}">${g}${ls}${lab}
+   <g class="hov" style="display:none"><line y1="${m.t}" y2="${m.t+ih}" stroke="var(--mu)" stroke-width="1"/><g class="dots"></g></g>
+   <rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" tabindex="0" aria-label="explorar valores"/></svg>`;
+  const svg=el.querySelector('svg'),hov=svg.querySelector('.hov'),dots=svg.querySelector('.dots'),r=svg.querySelector('rect');
+  const valAt=(s,x)=>{let v=null;for(const p of s.pts){if(p[0]<=x)v=p[1];else break}return v};
+  const move=ev=>{
+    const b=svg.getBoundingClientRect(),px=(ev.clientX??(b.left+m.l+iw))-b.left;
+    let x=x0+(px-m.l)/iw*(x1-x0);x=Math.max(x0,Math.min(x1,x));
+    const xs=o.xs.filter(v=>v>=x0&&v<=x1);if(!xs.length)return;
+    x=xs.reduce((a,v)=>Math.abs(v-x)<Math.abs(a-x)?v:a,xs[0]);
+    hov.style.display='';hov.querySelector('line').setAttribute('x1',X(x));hov.querySelector('line').setAttribute('x2',X(x));
+    if(o.hover){const h=o.hover(x,px,(ev.clientY??0)-b.top,{X,Y,valAt});dots.innerHTML=h.dots||'';tipShow(ev,h.head,h.rows);return}
+    const rows=[];let dd='';
+    for(const s of o.series){const v=valAt(s,x);if(v==null)continue;rows.push({c:s.cor,v:full(v),n:s.nome,_v:v});dd+=`<circle cx="${X(x)}" cy="${Y(v)}" r="4" fill="${s.cor}" stroke="var(--s1)" stroke-width="2"/>`}
+    rows.sort((a,b)=>b._v-a._v);dots.innerHTML=dd;tipShow(ev,o.xlabel(x),rows);
+  };
+  r.addEventListener('pointermove',move);r.addEventListener('focus',move);
+  r.addEventListener('pointerleave',()=>{hov.style.display='none';tipHide()});r.addEventListener('blur',()=>{hov.style.display='none';tipHide()});
+}
+// gráfico desenhado com a largura real do contêiner: fn(largura) → svg
+function svgChart(fn,minW=0){const id='c'+(chartSeq++);CH[id]={fn,minW};return `<div class="chart" data-chart="${id}"></div>`}
+function drawAll(){document.querySelectorAll('[data-chart]').forEach(el=>{const o=CH[el.dataset.chart];if(!o)return;if(o.fn)el.innerHTML=o.fn(Math.max(o.minW,el.clientWidth));else drawLine(el,o)})}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawAll,120)});
+
+/* ---------- dados derivados ---------- */
 function eventos(){
   const ev=[];
-  for(const c of D.canais){for(const it of (c.itens||[])){for(const p in PL){const v=it[p];if(!v)continue;
-    if(v.previsto)ev.push({t:dt(v.previsto),c,it,p,fut:true});
-    else if(v.em)ev.push({t:dt(v.em),c,it,p,fut:false,v});}}}
+  for(const c of D.canais)for(const it of (c.itens||[]))for(const p in PL){const v=it[p];if(!v)continue;
+    if(v.previsto)ev.push({t:dt(v.previsto),c,it,p,fut:true});else if(v.em)ev.push({t:dt(v.em),c,it,p,fut:false,v})}
   return ev.sort((a,b)=>a.t-b.t);
+}
+// agrupa o mesmo vídeo no mesmo horário em várias redes
+function agrupar(ev){const g={};for(const e of ev){const k=e.c.id+'|'+e.it.nome+'|'+dkey(e.t)+'|'+hm(e.t);(g[k]=g[k]||{...e,ps:[]}).ps.push(e)}return Object.values(g).sort((a,b)=>a.t-b.t)}
+const valAt=(s,t,i=1)=>{let v=null;for(const p of s){if(p[0]<=t)v=p[i];else break}return v};
+function ganho(c,horas){const s=c.serie||[];if(s.length<2)return null;const last=s[s.length-1];const base=valAt(s,last[0]-horas*3600)??s[0][1];return last[1]-base}
+function porDia(c,dias){ // views ganhas por dia (BRT) a partir da série acumulada
+  const s=c.serie||[];const out={};if(!s.length)return out;
+  const fim={};for(const p of s)fim[dkey(new Date(p[0]*1000))]=p[1];
+  for(const k of dias){const ant=fim[addDays(k,-1)];const f=fim[k];
+    if(f==null){out[k]=0;continue}
+    const ini=ant??(s.find(p=>dkey(new Date(p[0]*1000))===k)?.[1]??f);out[k]=Math.max(0,f-ini)}
+  return out;
+}
+const tot=i=>['youtube','instagram','tiktok'].reduce((a,p)=>a+(i[p]?.views||0),0);
+const quando=i=>['youtube','instagram','tiktok'].map(p=>i[p]?.em||i[p]?.previsto).filter(Boolean).sort()[0]||'';
+const postado=i=>['youtube','instagram','tiktok'].some(p=>i[p]?.em);
+
+/* ---------- navegação ---------- */
+async function load(){
+  try{const r=await fetch('data.json?t='+Date.now());const d=await r.json();if(d.gerado_em===lastGen&&D)return nav();D=d;lastGen=d.gerado_em;render()}
+  catch(e){if(!D)document.getElementById('app').innerHTML='<div class="empty">Não consegui ler data.json: '+esc(e)+'</div>'}
 }
 function nav(){
   const h=location.hash||'#/';
-  const links=[['#/','Visão geral'],['#/calendario','Calendário'],...D.canais.map(c=>['#/canal/'+c.id,(FLAG[c.idioma]||'')+' '+c.nome])];
-  document.getElementById('nav').innerHTML=links.map(([u,n])=>`<a href="${u}" class="${h===u||(u==='#/calendario'&&h.startsWith('#/calendario'))?'on':''}">${esc(n)}</a>`).join('');
+  const links=[['#/','Visão geral',null],['#/calendario','Calendário',null],...D.canais.map(c=>['#/canal/'+c.id,c.nome,cor(c)])];
+  document.getElementById('nav').innerHTML=links.map(([u,n,c])=>`<a href="${u}" class="${h===u||(u==='#/calendario'&&h.startsWith('#/calendario'))?'on':''}">${c?`<span class="sw" style="--c:${c}"></span>`:''}${esc(n)}</a>`).join('');
   const m=D.canais.map(c=>c.atualizado?.metricas).filter(Boolean).sort().pop();
-  document.getElementById('upd').textContent='métricas há '+(m?ago(m):'–')+' · página há '+ago(D.gerado_em);
+  document.getElementById('upd').textContent='métricas há '+(m?ago(m):'–');
 }
 function render(){
-  nav();const h=location.hash||'#/';const app=document.getElementById('app');
+  nav();TIPS=[];for(const k in CH)delete CH[k];tipHide();
+  const h=location.hash||'#/',app=document.getElementById('app');
   if(h.startsWith('#/canal/'))app.innerHTML=vCanal(D.canais.find(c=>c.id===h.slice(8)));
   else if(h.startsWith('#/calendario'))app.innerHTML=vCal(h.split('/')[2]);
   else app.innerHTML=vHome();
-  app.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortDir=sortKey===k?-sortDir:-1;sortKey=k;render()});
+  app.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;S.sortDir=S.sortKey===k?-S.sortDir:-1;S.sortKey=k;render()});
+  app.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;render()});
+  app.querySelectorAll('[data-jan]').forEach(b=>b.onclick=()=>{S.jan=+b.dataset.jan;render()});
+  drawAll();
 }
-function reguaHTML(c){
-  const r=c.regua;if(!r)return `<div class="regua sm mu">Régua dos 10 primeiros: sem vídeos ainda</div>`;
-  const pos=v=>Math.min(100,Math.max(0,Math.log10(Math.max(v,1))/5*100));
-  const col=r.cod==='dobrar'?'var(--ok)':r.cod==='iterar'?'var(--warn)':r.cod==='pivotar'?'var(--bad)':'var(--blue)';
-  return `<div class="regua"><div class="row sm"><span class="mu">Mediana dos ${r.n} primeiros Shorts:</span><b>${fmt(r.mediana)}</b></div>
-  <div class="bar"><i style="width:${pos(r.mediana)}%;background:${col}"></i><span class="t" style="left:${pos(1000)}%"></span><span class="t" style="left:${pos(10000)}%"></span></div>
-  <div class="row sm" style="justify-content:space-between"><span class="mu">1</span><span class="mu">1 mil</span><span class="mu">10 mil</span><span class="mu">100 mil</span></div>
-  <div class="sm v-${r.cod}" style="font-weight:700;margin-top:4px">${esc(r.txt)}</div></div>`;
+window.addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+/* ---------- componentes ---------- */
+function kpi(l,v,d,extra=''){return `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${d?`<div class="d">${d}</div>`:''}${extra}</div>`}
+const VERED={coletando:{c:'var(--s-1)',i:'…',t:'coletando'},pivotar:{c:'var(--crit)',i:'✕'},iterar:{c:'var(--warn)',i:'↻'},dobrar:{c:'var(--good)',i:'↑'}};
+function regua(c){
+  // faixa log 10 → 100 mil com os 10 primeiros Shorts do YouTube, mediana e as linhas de 1 mil e 10 mil
+  const yt=(c.itens||[]).map(i=>({i,v:i.youtube})).filter(x=>x.v?.em).sort((a,b)=>a.v.em<b.v.em?-1:1).slice(0,10);
+  const r=c.regua;
+  if(!yt.length)return `<div class="sm fa" style="margin-top:12px">Régua dos 10 primeiros Shorts: aguardando o 1º post</div>`;
+  const v=VERED[r?.cod]||VERED.coletando;
+  return `<div style="margin-top:14px"><div class="row sm"><span class="mu">Régua: 10 primeiros Shorts (YouTube)</span><span class="sp"></span><span class="fa xs">${r?r.n:0}/10</span></div>
+   ${svgChart(W=>reguaSvg(c,yt,r,W))}
+   <div class="veredito"><span class="ic" style="background:${v.c}">${v.i}</span>${esc(r?.txt||'Sem dados')}</div></div>`;
 }
+function reguaSvg(c,yt,r,W){
+  const H=58,m={l:8,r:8},iw=W-m.l-m.r;
+  const X=v=>m.l+(Math.log10(Math.max(v,10))-1)/4*iw;
+  let s=`<rect x="${X(10)}" y="14" width="${X(1000)-X(10)}" height="18" rx="4" fill="var(--crit)" opacity=".10"/>
+   <rect x="${X(1000)}" y="14" width="${X(10000)-X(1000)}" height="18" fill="var(--warn)" opacity=".10"/>
+   <rect x="${X(10000)}" y="14" width="${X(100000)-X(10000)}" height="18" rx="4" fill="var(--good)" opacity=".10"/>
+   <line x1="${X(1000)}" x2="${X(1000)}" y1="10" y2="36" stroke="var(--base)"/><line x1="${X(10000)}" x2="${X(10000)}" y1="10" y2="36" stroke="var(--base)"/>
+   <g class="ax"><text x="${X(10)}" y="50">10</text><text x="${X(100)}" y="50" text-anchor="middle">100</text><text x="${X(1000)}" y="50" text-anchor="middle">1 mil</text><text x="${X(10000)}" y="50" text-anchor="middle">10 mil</text><text x="${X(100000)}" y="50" text-anchor="end">100 mil</text></g>`;
+  yt.forEach((x,n)=>{const id=tipId(`#${n+1} · ${dlabel(dt(x.v.em))}`,[{c:cor(c),v:full(x.v.views||0)+' views',n:trunc(x.i.titulo,40)}]);
+    s+=`<g class="hit" data-tip="${id}" tabindex="0"><circle cx="${X(x.v.views||0)}" cy="23" r="12" fill="transparent"/><circle cx="${X(x.v.views||0)}" cy="23" r="5" fill="${cor(c)}" stroke="var(--s1)" stroke-width="2"/></g>`});
+  if(r){const mx=X(r.mediana);s+=`<line x1="${mx}" x2="${mx}" y1="6" y2="40" stroke="var(--tx)" stroke-width="2"/><text x="${mx}" y="3" fill="var(--tx)" font-size="11" font-weight="700" text-anchor="${mx<50?'start':mx>W-50?'end':'middle'}">mediana ${esc(fmt(r.mediana))}</text>`}
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;margin-top:8px;overflow:visible" role="img" aria-label="Views dos primeiros Shorts em escala log">${s}</svg>`;
+}
+function sparkCanal(c){
+  const s=(c.serie||[]).map(p=>[p[0],p[1]]);
+  if(s.length<2)return '<div class="fa sm" style="height:44px;display:flex;align-items:end">sem histórico ainda</div>';
+  const W=200,H=44,x0=s[0][0],x1=s[s.length-1][0],ym=Math.max(...s.map(p=>p[1]))||1;
+  const d=s.map((p,i)=>(i?'L':'M')+((p[0]-x0)/((x1-x0)||1)*W).toFixed(1)+','+(H-2-p[1]/ym*(H-6)).toFixed(1)).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:${H}px;display:block"><path d="${d}L${W},${H}L0,${H}Z" fill="${cor(c)}" opacity=".14"/><path d="${d}" fill="none" stroke="${cor(c)}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function cardCanal(c,clicavel=true){
+  const r=c.resumo||{},plats=c.plataformas||Object.keys(PL);
+  const views=Object.values(r).reduce((a,p)=>a+(p.views||0),0);
+  const posts=r.youtube?.postados||0,g24=ganho(c,24);
+  const prox=(c.itens||[]).map(i=>i.youtube?.previsto).filter(Boolean).sort()[0];
+  const contas=Object.entries(c.contas||{}).map(([p,u])=>`<a class="tag" href="${esc(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(PL[p]?.n||p)} ↗</a>`).join('');
+  return `<div class="card ch" style="--c:${cor(c)}" ${clicavel?`onclick="location.hash='#/canal/${c.id}'"`:''}>
+   <div class="row"><h3>${FLAG[c.idioma]||''} ${esc(c.nome)}</h3><span class="sp"></span><span class="tag st-${esc(c.status)}">● ${esc(c.status)}</span></div>
+   <div class="sm fa" style="margin-top:2px">${esc(c.nicho||'')}${c.criado?' · desde '+dm(c.criado):''} · ${plats.map(p=>PL[p]?.k||p).join(' + ')}</div>
+   ${c.tem_dados?`<div class="split"><div><div class="big">${fmt(views)}</div><div class="xs mu">views totais</div></div>${sparkCanal(c)}</div>
+   <div class="mini"><div><b>${g24==null?'–':(g24>0?'+':'')+fmt(g24)}</b><span>últimas 24h</span></div><div><b>${posts}</b><span>Shorts no ar</span></div><div><b>${c.fila_n||0}</b><span>na fila${c.fila_ate?' até '+dm(dkey(dt(c.fila_ate))):''}</span></div></div>
+   ${regua(c)}
+   ${prox?`<div class="sm mu" style="margin-top:10px">Próximo post: <b style="color:var(--tx)">${dlabel(dt(prox))} ${hm(dt(prox))}</b> · ${until(prox)}</div>`:''}`
+   :`<div class="sm mu" style="margin:14px 0 4px">${esc(c.nota||'Sem dados ainda.')}</div>`}
+   ${contas?`<div class="row" style="margin-top:10px">${contas}</div>`:''}
+  </div>`;
+}
+function filtroPer(){return `<div class="seg" role="group" aria-label="Período">${[[3,'3 dias'],[7,'7 dias'],[14,'14 dias'],[30,'30 dias']].map(([v,l])=>`<button data-per="${v}" class="${S.per===v?'on':''}">${l}</button>`).join('')}</div>`}
+
+/* ---------- visão geral ---------- */
 function vHome(){
-  const ev=eventos(),agora=Date.now();
-  const ativos=D.canais.filter(c=>c.status==='ativo').length;
-  const prox=ev.filter(e=>e.fut&&e.t>agora-36e5).slice(0,12);
-  const hoje=ev.filter(e=>dkey(e.t)===dkey(new Date()));
-  let tv=0,tp=0;D.canais.forEach(c=>{for(const p in (c.resumo||{})){tv+=c.resumo[p].views;tp+=c.resumo[p].postados}});
-  let v24=0;D.canais.forEach(c=>{const s=c.serie||[];if(s.length>1){const last=s[s.length-1];const old=s.find(x=>x[0]>=last[0]-86400)||s[0];v24+=last[1]-old[1]}});
-  const filaMin=D.canais.filter(c=>c.status==='ativo'&&c.fila_ate).map(c=>c.fila_ate).sort()[0];
-  return `<div class="grid kpis">
-   <div class="kpi"><b>${ativos}<span class="mu" style="font-size:14px"> / ${D.canais.length}</span></b><span>canais ativos / total</span></div>
-   <div class="kpi"><b>${fmt(tv)}</b><span>views totais (YT+IG+TT)</span></div>
-   <div class="kpi"><b>${fmt(v24)}</b><span>views nas últimas 24h (YT+IG)</span></div>
-   <div class="kpi"><b>${tp}</b><span>posts publicados</span></div>
-   <div class="kpi"><b>${hoje.length}</b><span>posts hoje (feitos + agendados)</span></div>
-   <div class="kpi"><b>${filaMin?dlabel(dt(filaMin)):'–'}</b><span>fila mais curta acaba</span></div>
+  const agora=Date.now(),hoje=dkey(new Date());
+  const ev=agrupar(eventos());
+  const comS=D.canais.filter(c=>(c.serie||[]).length);
+  const dias=[];for(let i=S.per-1;i>=0;i--)dias.push(addDays(hoje,-i));
+  const pd=Object.fromEntries(comS.map(c=>[c.id,porDia(c,dias)]));
+  const noPer=comS.reduce((a,c)=>a+dias.reduce((s,k)=>s+(pd[c.id][k]||0),0),0);
+  const perAnt=[];for(let i=2*S.per-1;i>=S.per;i--)perAnt.push(addDays(hoje,-i));
+  const ant=comS.reduce((a,c)=>{const p=porDia(c,perAnt);return a+perAnt.reduce((s,k)=>s+(p[k]||0),0)},0);
+  const temAnt=comS.some(c=>c.serie[0][0]*1000<kDate(perAnt[0]).getTime());
+  const tv=D.canais.reduce((a,c)=>a+Object.values(c.resumo||{}).reduce((s,p)=>s+(p.views||0),0),0);
+  const posts=D.canais.reduce((a,c)=>a+(c.resumo?.youtube?.postados||0),0);
+  const prox=ev.find(e=>e.fut&&e.t>agora);
+  const g24=comS.reduce((a,c)=>a+(ganho(c,24)||0),0);
+  const delta=temAnt&&ant>0?Math.round((noPer-ant)/ant*100):null;
+  // gráfico 1: views ganhas por dia, empilhadas por canal
+  const bars=barrasDia(comS,dias,pd);
+  // gráfico 2: acumulado por canal
+  const t0=(agora/1000)-S.per*86400;
+  const series=comS.map(c=>({nome:c.nome,rotulo:c.nome,cor:cor(c),pts:c.serie.filter(p=>p[0]>=t0-3600).map(p=>[p[0],p[1]])})).filter(s=>s.pts.length);
+  const xs=[...new Set(series.flatMap(s=>s.pts.map(p=>p[0])))].sort((a,b)=>a-b);
+  const linha=series.length?lineChart({h:260,series,xs,rlab:true,x0:Math.max(t0,Math.min(...xs)),aria:'Views acumuladas por canal',
+    xticks:tickDias,xlabel:x=>{const d=new Date(x*1000);return dlabel(d)+' '+hm(d)}}):'<div class="empty sm">Sem histórico</div>';
+  const tab=`<details class="tv"><summary>Ver como tabela</summary><div class="tblw" style="margin-top:8px"><table><thead><tr><th>Dia</th>${comS.map(c=>`<th class="n">${esc(c.nome)}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${dias.slice().reverse().map(k=>`<tr><td>${wd(k)} ${dm(k)}</td>${comS.map(c=>`<td class="n">${full(pd[c.id][k]||0)}</td>`).join('')}<td class="n"><b>${full(comS.reduce((a,c)=>a+(pd[c.id][k]||0),0))}</b></td></tr>`).join('')}</tbody></table></div></details>`;
+  const agenda=ev.filter(e=>e.fut&&e.t>agora-36e5).slice(0,10);
+  let ag='',ultimo='';
+  for(const e of agenda){const k=dkey(e.t);if(k!==ultimo){ag+=`<div class="dayh">${esc(dlabel(e.t))}</div>`;ultimo=k}
+    ag+=`<div class="li"><span class="bar3" style="--c:${cor(e.c)}"></span><span class="t num">${hm(e.t)}</span><span class="ti">${esc(e.it.titulo)}<div class="xs mu">${esc(e.c.nome)} ${e.ps.map(x=>`<span class="pf">${PL[x.p].k}</span>`).join('')}</div></span><span class="sm mu hide-m">${until(e.t)}</span></div>`}
+  return `<div class="filtros"><span class="sm mu">Período</span>${filtroPer()}</div>
+  <div class="g kpis">
+   ${kpi(`Views em ${S.per} dias`,fmt(noPer),delta==null?'todas as redes, todos os canais':`<span class="${delta>=0?'up':'down'}">${delta>=0?'▲':'▼'} ${Math.abs(delta)}%</span> vs ${S.per} dias anteriores`)}
+   ${kpi('Views nas últimas 24h',fmt(g24),'YouTube + Instagram')}
+   ${kpi('Views totais',fmt(tv),`${D.canais.filter(c=>c.tem_dados).length} canais com dados`)}
+   ${kpi('Shorts publicados',posts,`${D.canais.reduce((a,c)=>a+(c.fila_n||0),0)} na fila`)}
+   ${kpi('Próximo post',prox?hm(prox.t):'–',prox?`${esc(prox.c.nome)} · ${until(prox.t)}`:'nada agendado')}
   </div>
-  <h2>Canais</h2><div class="grid chs">${D.canais.map(cardCanal).join('')}</div>
-  <div class="grid two" style="margin-top:4px">
-   <div><h2>Próximas postagens</h2>${prox.length?`<div class="list">${prox.map(liEv).join('')}</div>`:'<div class="empty">Nada agendado</div>'}</div>
-   <div><h2>Tarefas</h2><div class="list">${(D.tarefas||[]).map(t=>`<div class="li"><span class="tag">${esc(t.quem)}</span><span class="ti" style="white-space:normal">${esc(t.o_que)}</span><span class="sm mu">${t.prazo?t.prazo.slice(8)+'/'+t.prazo.slice(5,7):''}</span></div>`).join('')||'<div class="li mu">Sem tarefas</div>'}</div>
-   <h2>Experimentos em andamento</h2><div class="list">${(D.experimentos||[]).map(x=>`<div class="li" style="align-items:flex-start"><span class="tag">${x.data.slice(8)}/${x.data.slice(5,7)}</span><div style="flex:1"><div>${esc(x.o_que)}</div><div class="sm mu">desde ${esc(x.a_partir_de||'')} · medir: ${esc(x.medir||'')}</div></div></div>`).join('')||'<div class="li mu">Nenhum</div>'}</div></div>
+  <div class="g two" style="margin-top:12px">
+   <div class="card"><div class="chead"><h3>Views ganhas por dia</h3><span class="fa sm">por canal · hoje é parcial</span></div>${legenda(comS,'bk')}${bars}${tab}</div>
+   <div class="card"><div class="chead"><h3>Views acumuladas</h3><span class="fa sm">últimos ${S.per} dias</span></div>${legenda(comS,'lk')}${linha}</div>
+  </div>
+  <h2>Canais</h2><div class="g chs">${D.canais.map(c=>cardCanal(c)).join('')}</div>
+  <div class="g two" style="margin-top:4px">
+   <div><h2>Próximas postagens</h2>${ag?`<div class="list">${ag}</div>`:'<div class="empty">Nada agendado</div>'}</div>
+   <div><h2>Tarefas</h2><div class="list">${(D.tarefas||[]).map(t=>`<div class="li"><span class="tag">${esc(t.quem)}</span><span class="ti" style="white-space:normal">${esc(t.o_que)}</span><span class="sm mu num">${t.prazo?dm(t.prazo):''}</span></div>`).join('')||'<div class="li mu">Sem tarefas</div>'}</div>
+   ${(D.experimentos||[]).length?`<h2>Experimentos</h2><div class="list">${D.experimentos.map(x=>`<div class="li" style="align-items:flex-start"><span class="tag">${dm(x.data)}</span><div style="flex:1"><div>${esc(x.o_que)}</div><div class="xs mu">desde ${esc(x.a_partir_de||'')} · medir: ${esc(x.medir||'')}</div></div></div>`).join('')}</div>`:''}</div>
   </div>`;
 }
-function cardCanal(c){
-  const r=c.resumo;
-  const contas=Object.entries(c.contas||{}).map(([p,u])=>`<a class="tag" href="${esc(u)}" target="_blank" onclick="event.stopPropagation()">${PL[p]?.n||p} ↗</a>`).join(' ');
-  return `<div class="ch" style="--c:${c.cor||'#888'}" onclick="location.hash='#/canal/${c.id}'">
-   <div class="row" style="justify-content:space-between"><h3>${FLAG[c.idioma]||''} ${esc(c.nome)}</h3><span class="pill p-${c.status}">${esc(c.status)}</span></div>
-   <div class="sm mu">${esc(c.nicho||'')}${c.criado?' · desde '+c.criado.slice(8)+'/'+c.criado.slice(5,7):c.inicio_previsto?' · início previsto '+c.inicio_previsto.slice(8)+'/'+c.inicio_previsto.slice(5,7):''}</div>
-   ${r?`<div class="pl">${Object.entries(PL).map(([p,m])=>`<div class="${m.k}"><span class="sm mu"><span class="dot"></span> ${m.n}</span><b>${fmt(r[p].views)}</b><span class="sm mu">${r[p].postados} posts${r[p].agendados?' · '+r[p].agendados+' na fila':''}</span></div>`).join('')}</div>
-   ${reguaHTML(c)}
-   <div class="sm mu" style="margin-top:8px">Fila até: <b style="color:var(--tx)">${c.fila_ate?dlabel(dt(c.fila_ate))+' '+hm(dt(c.fila_ate)):'vazia'}</b></div>`
-   :`<div class="sm" style="margin:12px 0">${esc(c.nota||'')}</div>`}
-   ${c.nota&&r?`<div class="sm mu" style="margin-top:6px">${esc(c.nota)}</div>`:''}
-   ${contas?`<div class="row" style="margin-top:8px">${contas}</div>`:''}
-  </div>`;
+function legenda(cs,tipo){return cs.length>1?`<div class="legend">${cs.map(c=>`<span><i class="${tipo}" style="--c:${cor(c)}"></i>${esc(c.nome)}</span>`).join('')}</div>`:''}
+function tickDias(x0,x1,iw){
+  const out=[],n=Math.max(1,Math.ceil((x1-x0)/86400/Math.max(1,Math.floor(iw/70))));
+  let k=dkey(new Date(x0*1000)),i=0;
+  for(let guard=0;guard<60;guard++){const t=new Date(k+'T03:00:00Z').getTime()/1000;if(t>x1)break;if(t>=x0&&i++%n===0)out.push([t,wd(k)+' '+dm(k)]);k=addDays(k,1)}
+  return out;
 }
-function liEv(e){
-  return `<div class="li" style="border-left:3px solid ${e.c.cor}"><span class="t">${hm(e.t)}</span><span class="tag">${dlabel(e.t)}</span>
-   <span class="dot ${PL[e.p].k}"></span><span class="ti">${esc(e.it.titulo)}</span><span class="sm mu hide-m">${esc(e.c.nome)}</span><span class="sm mu">${until(e.t)}</span></div>`;
+function barrasDia(cs,dias,pd){
+  if(!cs.length)return '<div class="empty sm">Sem dados</div>';
+  return svgChart(W=>barrasDiaSvg(cs,dias,pd,W));
 }
-function vCal(sel){
-  // um canal por vez (abas); "todos" junta tudo. Mesmo vídeo no mesmo horário em várias redes = 1 linha.
-  const comEv=D.canais.filter(c=>(c.itens||[]).length);
-  if(!sel)sel=(comEv.find(c=>c.fila_n)||comEv[0]||D.canais[0]||{}).id;
-  const canais=sel==='todos'?D.canais:D.canais.filter(c=>c.id===sel);
-  const ev=eventos().filter(e=>canais.includes(e.c));
-  const grup={};
-  for(const e of ev){const k=e.c.id+'|'+e.it.nome+'|'+hm(e.t)+'|'+dkey(e.t);(grup[k]=grup[k]||{...e,ps:[]}).ps.push(e)}
-  const lista=Object.values(grup).sort((a,b)=>a.t-b.t);
-  const dias={};const ini=Date.now()-3*864e5,fim=Date.now()+14*864e5;
-  for(let t=ini;t<=fim;t+=864e5)dias[dkey(new Date(t))]=[];
-  lista.forEach(e=>{const k=dkey(e.t);if(dias[k])dias[k].push(e)});
-  const hoje=dkey(new Date());
-  const abas=[...D.canais.map(c=>[c.id,(FLAG[c.idioma]||'')+' '+c.nome,c.cor]),['todos','Todos os canais','#888']]
-    .map(([id,n,cor])=>`<a href="#/calendario/${id}" class="aba ${id===sel?'on':''}" style="--c:${cor}">${esc(n)}</a>`).join('');
-  const prox=lista.filter(e=>e.fut);
-  const cab=sel==='todos'?'':`<div class="sm mu" style="margin:-4px 0 12px">${prox.length} postagens agendadas${prox.length?` · próxima <b style="color:var(--tx)">${dlabel(prox[0].t)} ${hm(prox[0].t)}</b> · fila até <b style="color:var(--tx)">${dlabel(prox[prox.length-1].t)} ${hm(prox[prox.length-1].t)}</b>`:''}</div>`;
-  return `<div class="abas">${abas}</div>${cab}
-  <div class="row" style="gap:14px;margin-bottom:12px"><span class="row sm"><span class="dot yt"></span>YouTube</span><span class="row sm"><span class="dot ig"></span>Instagram</span><span class="row sm"><span class="dot tt"></span>TikTok</span><span class="row sm mu">esmaecido = já postado</span></div>
-  <div class="grid cal">${Object.entries(dias).map(([k,l])=>`<div class="day ${k===hoje?'hoje':''}"><h4>${dlabel(new Date(k+'T15:00:00Z'))}${l.length?` <span class="mu sm">· ${l.length}</span>`:''}</h4>
-   ${l.map(e=>{const vw=e.ps.reduce((s,x)=>s+(x.v?.views||0),0);return `<div class="ev ${e.fut?'':'feito'}" style="--cc:${e.c.cor}"><span class="h">${hm(e.t)}</span><span class="row" style="gap:2px;margin-top:4px">${e.ps.map(x=>`<span class="dot ${PL[x.p].k}"></span>`).join('')}</span><span style="flex:1">${sel==='todos'?`<b>${esc(e.c.nome)}</b> · `:''}${esc(e.it.titulo)}${!e.fut&&vw?` <span class="mu">· ${fmt(vw)} views</span>`:''}</span></div>`}).join('')||'<div class="sm mu">—</div>'}</div>`).join('')}</div>`;
+function barrasDiaSvg(cs,dias,pd,W){
+  const H=250,m={l:46,r:8,t:16,b:26},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const tots=dias.map(k=>cs.reduce((a,c)=>a+(pd[c.id][k]||0),0));
+  const ticks=nice(Math.max(...tots,1)),ymax=ticks[ticks.length-1];
+  const bw=Math.min(46,iw/dias.length*0.62),step=iw/dias.length;
+  const Y=v=>m.t+ih-v/ymax*ih;
+  let g='<g class="ax">';
+  for(const t of ticks)g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t?'var(--grid)':'var(--base)'}"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${fmt(t)}</text>`;
+  const cada=Math.ceil(dias.length/10);
+  dias.forEach((k,i)=>{if(i%cada===0||i===dias.length-1)g+=`<text x="${m.l+step*i+step/2}" y="${H-6}" text-anchor="middle">${k===dkey(new Date())?'hoje':wd(k)+' '+k.slice(8)}</text>`});
+  g+='</g>';
+  dias.forEach((k,i)=>{
+    const x=m.l+step*i+(step-bw)/2;let y=Y(0);
+    const segs=cs.map(c=>({c,v:pd[c.id][k]||0})).filter(s=>s.v>0);
+    segs.forEach((s,j)=>{
+      const h=s.v/ymax*ih,top=j===segs.length-1;const hh=Math.max(1,h-(j?2:0));y-=h;
+      const id=tipId(`${wd(k)} ${dm(k)}${k===dkey(new Date())?' (parcial)':''}`,[{c:cor(s.c),box:1,v:full(s.v),n:s.c.nome},{v:full(tots[i]),n:'total do dia'}]);
+      g+=`<path class="hit" data-tip="${id}" tabindex="0" d="${top?rtop(x,y,bw,hh,4):`M${x},${y}h${bw}v${hh}h${-bw}Z`}" fill="${cor(s.c)}"/>`;
+    });
+    if(tots[i]&&(i===dias.length-1||tots[i]===Math.max(...tots)))g+=`<text x="${x+bw/2}" y="${Y(tots[i])-5}" text-anchor="middle" fill="var(--tx)" font-size="11" font-weight="700">${fmt(tots[i])}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;overflow:visible" role="img" aria-label="Views ganhas por dia, empilhadas por canal">${g}</svg>`;
 }
-function spark(s){
-  if(!s||s.length<2)return '<div class="empty sm">Sem série ainda</div>';
-  const W=600,H=120,x0=s[0][0],x1=s[s.length-1][0],ymax=Math.max(...s.map(p=>p[1]))||1,ymin=Math.min(...s.map(p=>p[1]));
-  const X=t=>(t-x0)/(x1-x0||1)*W,Y=v=>H-8-(v-ymin)/((ymax-ymin)||1)*(H-20);
-  const d=s.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
-  return `<svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d} L${W},${H} L0,${H}Z" fill="rgba(62,155,255,.12)"/><path d="${d}" fill="none" stroke="#3e9bff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-  <div class="row sm mu" style="justify-content:space-between"><span>${dlabel(new Date(x0*1000))}</span><span>${fmt(ymin)} → <b style="color:var(--tx)">${fmt(ymax)}</b> views (YT+IG)</span><span>agora</span></div>`;
-}
+
+/* ---------- canal ---------- */
 function stCell(v){
-  if(!v||!Object.keys(v).length)return '<span class="mu">–</span>';
-  if(v.em)return `<a href="${esc(v.link||'#')}" target="_blank" class="st"><b>${fmt(v.views)}</b> <span class="mu">· ${dt(v.em).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}${v.retencao!=null?' · '+Math.round(v.retencao)+'%':''}</span></a>`;
-  if(v.previsto)return `<span class="st" style="color:#7cc0ff">⏳ ${dlabel(dt(v.previsto))} ${hm(dt(v.previsto))}</span>`;
-  if(v.manual)return '<span class="st mu">✋ manual</span>';
+  if(!v||!Object.keys(v).length)return '<span class="fa">–</span>';
+  if(v.em)return `<a href="${esc(v.link||'#')}" target="_blank" rel="noopener" style="text-decoration:none"><b>${full(v.views||0)}</b></a>`;
+  if(v.previsto)return `<span class="sm" style="color:#84b9f3;white-space:nowrap">⏳ ${esc(dlabel(dt(v.previsto)))} ${hm(dt(v.previsto))}</span>`;
+  if(v.manual)return '<span class="sm fa">manual</span>';
   return '–';
 }
 function vCanal(c){
   if(!c)return '<div class="empty">Canal não encontrado</div>';
-  const head=`<div class="ch" style="--c:${c.cor};cursor:default">${cardCanal(c).replace(/^<div[^>]*>/,'').replace(/<\/div>$/,'')}</div>`;
-  if(!c.tem_dados)return head+`<h2>Status</h2><div class="empty">Canal ${esc(c.status)}. ${esc(c.nota||'')}</div>`;
-  const tot=i=>['youtube','instagram','tiktok'].reduce((a,p)=>a+(i[p]?.views||0),0);
-  const data=i=>{const p=['youtube','instagram','tiktok'].map(p=>i[p]?.em||i[p]?.previsto).filter(Boolean).sort();return p[0]||''};
-  const K={data:data,titulo:i=>i.titulo||'',yt:i=>i.youtube?.views??-1,ig:i=>i.instagram?.views??-1,tt:i=>i.tiktok?.views??-1,tot:tot,ret:i=>i.youtube?.retencao??-1,vh:i=>i.youtube?.views_1h??-1};
-  const its=[...c.itens].sort((a,b)=>{const x=K[sortKey](a),y=K[sortKey](b);return (x>y?1:x<y?-1:0)*sortDir});
-  const arrow=k=>sortKey===k?(sortDir>0?' ▲':' ▼'):'';
-  const top=[...c.itens].filter(i=>tot(i)>0).sort((a,b)=>tot(b)-tot(a)).slice(0,5);
-  return head+`<div class="grid two"><div><h2>Views acumuladas (7 dias)</h2><div class="kpi">${spark(c.serie)}</div></div>
-   <div><h2>Top 5</h2><div class="list">${top.map((i,n)=>`<div class="li"><span class="t">#${n+1}</span><span class="ti">${esc(i.titulo)}</span><b>${fmt(tot(i))}</b></div>`).join('')||'<div class="li mu">—</div>'}</div></div></div>
-  <h2>Vídeos · ${c.itens.length}</h2>
-  <div class="tblw"><table><thead><tr><th></th><th data-k="titulo">Título${arrow('titulo')}</th><th data-k="data">Data${arrow('data')}</th><th data-k="yt">YouTube${arrow('yt')}</th><th data-k="ig">Instagram${arrow('ig')}</th><th data-k="tt">TikTok${arrow('tt')}</th><th data-k="ret" class="hide-m">Ret. YT${arrow('ret')}</th><th data-k="tot">Total${arrow('tot')}</th></tr></thead>
-  <tbody>${its.map(i=>`<tr><td>${i.capa?`<img class="cap" loading="lazy" src="${esc(i.capa)}">`:'<div class="cap"></div>'}</td>
-   <td style="min-width:180px">${esc(i.titulo)}${i.so_tiktok?' <span class="tag">só TikTok</span>':''}</td>
-   <td class="sm mu" style="white-space:nowrap">${data(i)?dt(data(i)).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''}</td>
-   <td>${stCell(i.youtube)}</td><td>${stCell(i.instagram)}</td><td>${stCell(i.tiktok)}</td>
-   <td class="n hide-m">${i.youtube?.retencao!=null?Math.round(i.youtube.retencao)+'%':'–'}</td><td class="n"><b>${fmt(tot(i))}</b></td></tr>`).join('')}</tbody></table></div>
-  <div class="sm mu" style="margin-top:10px">Métricas: ${c.atualizado?.metricas?'há '+ago(c.atualizado.metricas):'–'}${c.atualizado?.erros&&Object.keys(c.atualizado.erros).length?' · erros: '+esc(JSON.stringify(c.atualizado.erros)):''}</div>`;
+  const head=cardCanal(c,false);
+  if(!c.tem_dados)return `<div style="max-width:560px">${head}</div><h2>Status</h2><div class="empty">Canal ${esc(c.status)}. ${esc(c.nota||'')}</div>`;
+  const its=c.itens||[],pub=its.filter(postado),ytp=pub.filter(i=>i.youtube?.em);
+  const temIG=(c.plataformas||Object.keys(PL)).includes('instagram'),temTT=(c.plataformas||Object.keys(PL)).includes('tiktok');
+  const ytv=ytp.map(i=>i.youtube.views||0);
+  const ret=ytp.map(i=>i.youtube.retencao).filter(v=>v!=null);
+  const lk=ytp.reduce((a,i)=>a+(i.youtube.likes||0)+(i.youtube.comments||0),0),yv=ytv.reduce((a,b)=>a+b,0);
+  const insc=ytp.reduce((a,i)=>a+(i.youtube.inscritos||0),0);
+  const v1h=ytp.map(i=>i.youtube.views_1h).filter(v=>v!=null);
+  const kp=`<div class="g kpis">
+    ${kpi('Views nas últimas 24h',fmt(ganho(c,24)),'YouTube'+(temIG?' + Instagram':''))}
+    ${kpi('Mediana por Short',fmt(median(ytv)),`YouTube · ${ytp.length} Shorts`)}
+    ${kpi('Retenção média',ret.length?Math.round(ret.reduce((a,b)=>a+b,0)/ret.length)+'<small>%</small>':'–',ret.length?'quanto do Short as pessoas assistem':'YouTube ainda não liberou')}
+    ${kpi('Engajamento',yv?(lk/yv*100).toFixed(1).replace('.',',')+'<small>%</small>':'–','likes + comentários / views')}
+    ${kpi('Inscritos ganhos',insc?'+'+full(insc):'–','vindos dos Shorts')}
+    ${kpi('Views na última hora',v1h.length?fmt(v1h.reduce((a,b)=>a+b,0)):'–','YouTube, todos os Shorts')}
+  </div>`;
+  // curvas
+  const cur=ytp.filter(i=>(i.curva||[]).length>1);
+  let curvasHTML='<div class="empty sm">As curvas aparecem depois que a coleta de métricas registrar o 1º Short.</div>';
+  if(cur.length){
+    const jan=S.jan,maxh=Math.max(...cur.map(i=>i.curva[i.curva.length-1][0]));
+    const x1=Math.min(jan,Math.max(maxh,6));
+    const med=[];for(let h=0;h<=x1;h++){const vs=cur.map(i=>interp(i.curva,h)).filter(v=>v!=null);if(vs.length>=Math.min(3,cur.length))med.push([h,median(vs)])}
+    const top=[...cur].sort((a,b)=>(interp(b.curva,x1)??0)-(interp(a.curva,x1)??0))[0];
+    const series=[...cur.map(i=>({nome:i.titulo,cor:'#565c69',fraco:true,larg:1.5,pts:i.curva,item:i})),
+      ...(cur.length>1&&med.length>1?[{nome:'mediana',rotulo:'mediana',cor:cor(c),larg:3,pts:med}]:[]),
+      {nome:top.titulo,rotulo:'melhor: '+top.titulo,cor:'#efefef',larg:2,pts:top.curva}];
+    const xs=[];for(let h=0;h<=x1;h++)xs.push(h);
+    curvasHTML=lineChart({h:280,series,xs,x0:0,x1,rlab:true,aria:'Views por hora desde a postagem de cada Short',
+      xticks:(a,b)=>[0,1,3,6,12,24,48,72,96,120,144,168].filter(h=>h<=b&&(b<=24||h!==1&&h!==3)).map(h=>[h,h+'h']),
+      hover:(h,px,py,{X,Y})=>{
+        let best=null,bd=1e9;for(const i of cur){const v=interp(i.curva,h);if(v==null)continue;const d=Math.abs(Y(v)-py);if(d<bd){bd=d;best={i,v}}}
+        const mv=med.find(p=>p[0]===h)?.[1];
+        const rows=[];let dots='';
+        if(best){rows.push({c:'#efefef',v:full(best.v),n:trunc(best.i.titulo,38)});
+          dots+=`<path d="${best.i.curva.filter(p=>p[0]<=x1).map((p,k)=>(k?'L':'M')+X(p[0])+','+Y(p[1])).join('')}" fill="none" stroke="#efefef" stroke-width="2.5"/><circle cx="${X(h)}" cy="${Y(best.v)}" r="4.5" fill="#efefef" stroke="var(--s1)" stroke-width="2"/>`}
+        if(mv!=null){rows.push({c:cor(c),v:full(mv),n:'mediana do canal'});dots+=`<circle cx="${X(h)}" cy="${Y(mv)}" r="4" fill="${cor(c)}" stroke="var(--s1)" stroke-width="2"/>`}
+        return {head:`${h}h depois de postar`,rows,dots};
+      }});
+  }
+  const janBtns=`<div class="seg" role="group" aria-label="Janela">${[[24,'24h'],[72,'72h'],[168,'7 dias']].map(([v,l])=>`<button data-jan="${v}" class="${S.jan===v?'on':''}">${l}</button>`).join('')}</div>`;
+  // ranking
+  const rank=[...pub].sort((a,b)=>tot(b)-tot(a));
+  const rk=rankBars(c,rank,temIG);
+  // tabela
+  const K={data:quando,titulo:i=>i.titulo||'',yt:i=>i.youtube?.views??-1,ig:i=>i.instagram?.views??-1,tt:i=>i.tiktok?.views??-1,tot:tot,ret:i=>i.youtube?.retencao??-1,dur:i=>i.youtube?.duracao_media??-1,lk:i=>i.youtube?.likes??-1,cm:i=>i.youtube?.comments??-1,vh:i=>i.youtube?.views_1h??-1};
+  const lst=[...its].sort((a,b)=>{const x=K[S.sortKey](a),y=K[S.sortKey](b);return (x>y?1:x<y?-1:0)*S.sortDir});
+  const ar=k=>S.sortKey===k?(S.sortDir>0?' ▲':' ▼'):'';
+  const maxYT=Math.max(1,...its.map(i=>i.youtube?.views||0)),maxIG=Math.max(1,...its.map(i=>i.instagram?.views||0)),maxTT=Math.max(1,...its.map(i=>i.tiktok?.views||0));
+  const ib=(v,mx,cc)=>v==null?'<span class="fa">–</span>':`<div class="ib"><span>${full(v)}</span><span class="tr"><i style="--c:${cc};width:${Math.max(2,v/mx*70)}px"></i></span></div>`;
+  const tabela=`<div class="tblw"><table><thead><tr><th></th><th data-k="titulo">Título${ar('titulo')}</th><th data-k="data">Data${ar('data')}</th>
+    <th data-k="yt" class="n">YouTube${ar('yt')}</th>${temIG?`<th data-k="ig" class="n">Instagram${ar('ig')}</th>`:''}${temTT?`<th data-k="tt" class="n">TikTok${ar('tt')}</th>`:''}<th data-k="ret" class="n hide-m">Retenção${ar('ret')}</th><th data-k="dur" class="n hide-m">Assistido${ar('dur')}</th><th data-k="lk" class="n hide-m">Likes${ar('lk')}</th><th data-k="cm" class="n hide-m">Coment.${ar('cm')}</th><th data-k="vh" class="n hide-m">Últ. hora${ar('vh')}</th>${temIG||temTT?`<th data-k="tot" class="n">Total${ar('tot')}</th>`:''}</tr></thead>
+   <tbody>${lst.map(i=>{const y=i.youtube||{};return `<tr><td>${i.capa?`<img class="cap" loading="lazy" src="${esc(i.capa)}" alt="">`:'<div class="cap"></div>'}</td>
+    <td style="min-width:200px">${esc(i.titulo)}${i.so_tiktok?' <span class="tag">só TikTok</span>':''}</td>
+    <td class="sm mu" style="white-space:nowrap">${quando(i)?esc(dlabel(dt(quando(i))))+' '+hm(dt(quando(i))):''}</td>
+    <td class="n">${y.em?`<a href="${esc(y.link||'#')}" target="_blank" rel="noopener" style="text-decoration:none">${ib(y.views||0,maxYT,PLCOR.youtube)}</a>`:stCell(y)}</td>
+    ${temIG?`<td class="n">${i.instagram?.em?ib(i.instagram.views||0,maxIG,PLCOR.instagram):stCell(i.instagram)}</td>`:''}
+    ${temTT?`<td class="n">${i.tiktok?.em?ib(i.tiktok.views||0,maxTT,PLCOR.tiktok):stCell(i.tiktok)}</td>`:''}
+    <td class="n hide-m">${y.retencao!=null?Math.round(y.retencao)+'%':'<span class="fa">–</span>'}</td>
+    <td class="n hide-m">${y.duracao_media!=null?Math.round(y.duracao_media)+'s':'<span class="fa">–</span>'}</td>
+    <td class="n hide-m">${y.likes!=null?full(y.likes):'<span class="fa">–</span>'}</td>
+    <td class="n hide-m">${y.comments!=null?full(y.comments):'<span class="fa">–</span>'}</td>
+    <td class="n hide-m">${y.views_1h!=null?full(y.views_1h):'<span class="fa">–</span>'}</td>
+    ${temIG||temTT?`<td class="n"><b>${postado(i)?full(tot(i)):''}</b></td>`:''}</tr>`}).join('')}</tbody></table></div>`;
+  return `<div class="g two" style="align-items:start">${head}<div>${kp}</div></div>
+  <div class="filtros" style="margin-top:22px"><span class="sm mu">Janela das curvas</span>${janBtns}</div>
+  <div class="g two">
+   <div class="card"><div class="chead"><h3>Como cada Short cresce</h3><span class="fa sm">views no YouTube por hora desde a postagem</span></div>
+    <div class="legend"><span><i class="lk" style="--c:#565c69"></i>cada Short</span>${cur.length>1?`<span><i class="lk" style="--c:${cor(c)}"></i>mediana do canal</span>`:''}<span><i class="lk" style="--c:#efefef"></i>melhor Short</span></div>${curvasHTML}</div>
+   <div class="card"><div class="chead"><h3>Views por Short</h3><span class="fa sm">${pub.length} publicados</span></div>${rk}</div>
+  </div>
+  <h2>Shorts <small>${its.length} no total · ${its.length-pub.length} na fila</small></h2>${tabela}
+  <div class="sm fa" style="margin-top:10px">Métricas coletadas há ${c.atualizado?.metricas?ago(c.atualizado.metricas):'–'}${c.atualizado?.erros&&Object.keys(c.atualizado.erros).length?' · erros: '+esc(JSON.stringify(c.atualizado.erros)):''}</div>`;
 }
-window.addEventListener('hashchange',render);
+function interp(c,h){if(!c.length||h>c[c.length-1][0])return null;let a=c[0];for(const p of c){if(p[0]===h)return p[1];if(p[0]>h)return a[1]+(p[1]-a[1])*(h-a[0])/((p[0]-a[0])||1);a=p}return a[1]}
+function rankBars(c,rank,temIG){
+  if(!rank.length)return '<div class="empty sm">Nenhum Short publicado ainda</div>';
+  const PLS=(c.plataformas||Object.keys(PL)).filter(p=>PLCOR[p]);
+  const leg=PLS.length>1?`<div class="legend">${PLS.map(p=>`<span><i class="bk" style="--c:${PLCOR[p]}"></i>${PL[p].n}</span>`).join('')}</div>`:'';
+  return leg+svgChart(W=>rankSvg(rank,PLS,W))+(rank.length>12?`<div class="xs fa" style="margin-top:6px">Mostrando os 12 maiores. Todos estão na tabela abaixo.</div>`:'');
+}
+function rankSvg(rank,PLS,W){
+  const rows=rank.slice(0,12),rh=30,lw=Math.min(220,Math.max(110,W*0.38)),m={l:lw,r:52,t:4},H=m.t+rows.length*rh+4,iw=W-m.l-m.r;
+  const nch=Math.floor(lw/6.6);
+  const mx=Math.max(1,...rows.map(tot));
+  let g='';
+  rows.forEach((i,n)=>{
+    const y=m.t+n*rh,bh=16,yb=y+(rh-bh)/2;
+    g+=`<text x="${m.l-10}" y="${yb+12}" text-anchor="end" fill="var(--mu)" font-size="12">${esc(trunc(i.titulo,nch))}</text>`;
+    const segs=PLS.map(p=>[p,i[p]?.views||0]).filter(s=>s[1]>0);
+    let x=m.l;
+    segs.forEach(([p,v],j)=>{const w=v/mx*iw,last=j===segs.length-1;const ww=Math.max(1,w-(j?2:0));const xx=x+(j?2:0);
+      const id=tipId(trunc(i.titulo,48),[{c:PLCOR[p],box:1,v:full(v),n:PL[p].n},...(segs.length>1?[{v:full(tot(i)),n:'total'}]:[])]);
+      g+=`<path class="hit" data-tip="${id}" tabindex="0" d="${last?rright(xx,yb,ww,bh,4):`M${xx},${yb}h${ww}v${bh}h${-ww}Z`}" fill="${PLCOR[p]}"/>`;x+=w});
+    g+=`<text x="${x+8}" y="${yb+12}" fill="var(--tx)" font-size="12" font-weight="700" class="num">${fmt(tot(i))}</text>`;
+  });
+  g+=`<line x1="${m.l}" x2="${m.l}" y1="0" y2="${H}" stroke="var(--base)"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;overflow:visible" role="img" aria-label="Views por Short">${g}</svg>`;
+}
+
+/* ---------- calendário ---------- */
+function vCal(sel){
+  const comEv=D.canais.filter(c=>(c.itens||[]).length);
+  if(!sel)sel=(comEv.find(c=>c.fila_n)||comEv[0]||D.canais[0]||{}).id;
+  const cs=sel==='todos'?D.canais:D.canais.filter(c=>c.id===sel);
+  const lista=agrupar(eventos().filter(e=>cs.includes(e.c)));
+  const hoje=dkey(new Date());
+  // semanas: começa na segunda da semana passada, mostra até cobrir a fila (mín. 3, máx. 6 semanas)
+  const dow=(new Date(hoje+'T12:00:00Z').getUTCDay()+6)%7;
+  const ini=addDays(hoje,-dow-7);
+  const ultimo=lista.length?dkey(lista[lista.length-1].t):hoje;
+  let nsem=3;while(nsem<6&&addDays(ini,nsem*7-1)<ultimo)nsem++;
+  const porDiaEv={};for(const e of lista){const k=dkey(e.t);(porDiaEv[k]=porDiaEv[k]||[]).push(e)}
+  const chips=[...D.canais.map(c=>`<a href="#/calendario/${c.id}" class="chip ${c.id===sel?'on':''}"><span class="sw" style="--c:${cor(c)}"></span>${esc(c.nome)}</a>`),`<a href="#/calendario/todos" class="chip ${sel==='todos'?'on':''}">Todos</a>`].join('');
+  const fut=lista.filter(e=>e.fut),feitos=lista.filter(e=>!e.fut);
+  const resumo=`<div class="g kpis" style="margin-bottom:16px">
+    ${kpi('Agendados',fut.length,sel==='todos'?'todos os canais':'neste canal')}
+    ${kpi('Próximo post',fut[0]?hm(fut[0].t):'–',fut[0]?esc(dlabel(fut[0].t))+' · '+until(fut[0].t):'fila vazia')}
+    ${kpi('Fila acaba',fut.length?esc(dlabel(fut[fut.length-1].t)):'–',fut.length?avisoFila(fut[fut.length-1].t):'')}
+    ${kpi('Já publicados',feitos.length,feitos.length?fmt(feitos.reduce((a,e)=>a+e.ps.reduce((s,x)=>s+(x.v?.views||0),0),0))+' views somadas':'')}
+  </div>`;
+  let grade=`<div class="cal">${['seg','ter','qua','qui','sex','sáb','dom'].map(d=>`<div class="wd">${d}</div>`).join('')}`;
+  for(let i=0;i<nsem*7;i++){
+    const k=addDays(ini,i),l=porDiaEv[k]||[],pas=k<hoje;
+    grade+=`<div class="day ${k===hoje?'hoje':''} ${pas?'pas':''} ${l.length?'':'vazio'}"><div class="dn">${wd(k)} ${dm(k)}${k===hoje?'<em>HOJE</em>':''}${l.length?`<span class="sp"></span><span class="fa xs">${l.length}</span>`:''}</div>
+     ${l.map(e=>{const vw=e.ps.reduce((s,x)=>s+(x.v?.views||0),0);
+       const id=tipId(`${e.c.nome} · ${dlabel(e.t)} ${hm(e.t)}`,[{c:cor(e.c),v:e.fut?until(e.t):full(vw)+' views',n:trunc(e.it.titulo,44)},...e.ps.map(x=>({v:PL[x.p].n,n:x.fut?'agendado':'publicado'}))]);
+       return `<div class="ev ${e.fut?'':'feito'}" style="--c:${cor(e.c)}" data-tip="${id}" tabindex="0"><div style="min-width:0"><div><span class="eh">${hm(e.t)}</span>${e.ps.map(x=>`<span class="pf">${PL[x.p].k}</span>`).join('')}</div>
+        <div class="et">${sel==='todos'?`<b>${esc(e.c.nome)}</b> · `:''}${esc(e.it.titulo)}</div>${!e.fut&&vw?`<div class="em">${fmt(vw)} views</div>`:''}</div></div>`}).join('')}</div>`;
+  }
+  grade+='</div>';
+  return `<div class="filtros"><span class="sm mu">Canal</span><div class="chips">${chips}</div></div>
+   ${filaLanes()}
+   ${resumo}${grade}`;
+}
+function avisoFila(t){const d=(dt(t)-Date.now())/864e5;return d<2?`<span style="color:var(--warn)">⚠ menos de 2 dias de fila</span>`:`${Math.floor(d)} dias de conteúdo`}
+function filaLanes(){
+  // pista por canal: posts publicados (vazados) e agendados (cheios) de -3 a +14 dias
+  const cs=D.canais.filter(c=>(c.itens||[]).length);if(!cs.length)return '';
+  return `<div class="card" style="margin-bottom:16px"><div class="chead"><h3>Fila de cada canal</h3><span class="fa sm">○ publicado · ● agendado · faixa = dias com conteúdo garantido</span></div>
+   <div style="overflow-x:auto">${svgChart(W=>lanesSvg(cs,W),640)}</div></div>`;
+}
+function lanesSvg(cs,W){
+  const rh=34,m={l:150,r:130,t:22},H=m.t+cs.length*rh+4,iw=W-m.l-m.r;
+  const t0=Date.now()-3*864e5,t1=Date.now()+14*864e5,X=t=>m.l+(t-t0)/(t1-t0)*iw;
+  let g='<g class="ax">';
+  for(let d=-3;d<=14;d++){const k=dkey(new Date(Date.now()+d*864e5)),t=new Date(k+'T03:00:00Z').getTime();if(t<t0)continue;
+    g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${m.t-6}" y2="${H}" stroke="var(--grid)"/>`;if(d%2===0||d===0)g+=`<text x="${X(t)+3}" y="12">${d===0?'hoje':dm(k)}</text>`}
+  g+=`</g><line x1="${X(Date.now())}" x2="${X(Date.now())}" y1="${m.t-8}" y2="${H}" stroke="var(--tx)" stroke-width="1.5"/>`;
+  cs.forEach((c,n)=>{
+    const y=m.t+n*rh+rh/2;
+    g+=`<text x="${m.l-12}" y="${y+4}" text-anchor="end" fill="var(--tx)" font-size="12" font-weight="650">${esc(trunc(c.nome,20))}</text>
+      <line x1="${m.l}" x2="${m.l+iw}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="6" stroke-linecap="round"/>`;
+    const evs=agrupar(eventos().filter(e=>e.c===c&&e.t>=t0&&e.t<=t1));
+    const fut=evs.filter(e=>e.fut);
+    if(fut.length)g+=`<line x1="${X(Math.max(Date.now(),t0))}" x2="${X(fut[fut.length-1].t)}" y1="${y}" y2="${y}" stroke="${cor(c)}" stroke-width="6" stroke-linecap="round" opacity=".35"/>`;
+    for(const e of evs){const id=tipId(`${c.nome} · ${dlabel(e.t)} ${hm(e.t)}`,[{c:cor(c),v:e.fut?until(e.t):full(e.ps.reduce((s,x)=>s+(x.v?.views||0),0))+' views',n:trunc(e.it.titulo,44)}]);
+      g+=`<g class="hit" data-tip="${id}" tabindex="0"><circle cx="${X(e.t)}" cy="${y}" r="12" fill="transparent"/><circle cx="${X(e.t)}" cy="${y}" r="4.5" fill="${e.fut?cor(c):'var(--s1)'}" stroke="${e.fut?'var(--s1)':cor(c)}" stroke-width="2"/></g>`}
+    const fim=c.fila_ate?dt(c.fila_ate):null,dias=fim?(fim-Date.now())/864e5:-1;
+    const txt=fim?`fila até ${wd(dkey(fim))} ${dm(dkey(fim))}`:'fila vazia';
+    g+=`<text x="${m.l+iw+12}" y="${y+4}" font-size="12" fill="${dias<2?'var(--warn)':'var(--mu)'}">${dias<2?'⚠ ':''}${esc(txt)}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;overflow:visible" role="img" aria-label="Fila de postagens por canal">${g}</svg>`;
+}
+
 load();setInterval(load,60000);
 </script>
 </body>
