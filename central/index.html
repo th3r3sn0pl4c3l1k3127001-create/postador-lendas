@@ -55,6 +55,9 @@ h2{font-size:15px;margin:22px 0 10px;color:var(--mu);text-transform:uppercase;le
 .ev{display:flex;gap:6px;align-items:flex-start;padding:5px 6px;border-radius:7px;background:var(--card2);margin-bottom:5px;font-size:12px;border-left:3px solid var(--cc)}
 .ev .h{font-weight:700;font-variant-numeric:tabular-nums}
 .ev.feito{opacity:.6}
+.abas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.abas .aba{padding:8px 14px;border-radius:999px;border:1px solid var(--bd);text-decoration:none;color:var(--mu);font-weight:600;font-size:14px;border-left:4px solid var(--c)}
+.abas .aba.on{background:var(--card2);color:var(--tx);border-color:var(--c)}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
 th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}
 th{color:var(--mu);font-size:12px;font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
@@ -106,14 +109,14 @@ function eventos(){
 function nav(){
   const h=location.hash||'#/';
   const links=[['#/','Visão geral'],['#/calendario','Calendário'],...D.canais.map(c=>['#/canal/'+c.id,(FLAG[c.idioma]||'')+' '+c.nome])];
-  document.getElementById('nav').innerHTML=links.map(([u,n])=>`<a href="${u}" class="${h===u?'on':''}">${esc(n)}</a>`).join('');
+  document.getElementById('nav').innerHTML=links.map(([u,n])=>`<a href="${u}" class="${h===u||(u==='#/calendario'&&h.startsWith('#/calendario'))?'on':''}">${esc(n)}</a>`).join('');
   const m=D.canais.map(c=>c.atualizado?.metricas).filter(Boolean).sort().pop();
   document.getElementById('upd').textContent='métricas há '+(m?ago(m):'–')+' · página há '+ago(D.gerado_em);
 }
 function render(){
   nav();const h=location.hash||'#/';const app=document.getElementById('app');
   if(h.startsWith('#/canal/'))app.innerHTML=vCanal(D.canais.find(c=>c.id===h.slice(8)));
-  else if(h==='#/calendario')app.innerHTML=vCal();
+  else if(h.startsWith('#/calendario'))app.innerHTML=vCal(h.split('/')[2]);
   else app.innerHTML=vHome();
   app.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortDir=sortKey===k?-sortDir:-1;sortKey=k;render()});
 }
@@ -167,16 +170,27 @@ function liEv(e){
   return `<div class="li" style="border-left:3px solid ${e.c.cor}"><span class="t">${hm(e.t)}</span><span class="tag">${dlabel(e.t)}</span>
    <span class="dot ${PL[e.p].k}"></span><span class="ti">${esc(e.it.titulo)}</span><span class="sm mu hide-m">${esc(e.c.nome)}</span><span class="sm mu">${until(e.t)}</span></div>`;
 }
-function vCal(){
-  const ev=eventos();const dias={};const ini=Date.now()-3*864e5,fim=Date.now()+14*864e5;
+function vCal(sel){
+  // um canal por vez (abas); "todos" junta tudo. Mesmo vídeo no mesmo horário em várias redes = 1 linha.
+  const comEv=D.canais.filter(c=>(c.itens||[]).length);
+  if(!sel)sel=(comEv.find(c=>c.fila_n)||comEv[0]||D.canais[0]||{}).id;
+  const canais=sel==='todos'?D.canais:D.canais.filter(c=>c.id===sel);
+  const ev=eventos().filter(e=>canais.includes(e.c));
+  const grup={};
+  for(const e of ev){const k=e.c.id+'|'+e.it.nome+'|'+hm(e.t)+'|'+dkey(e.t);(grup[k]=grup[k]||{...e,ps:[]}).ps.push(e)}
+  const lista=Object.values(grup).sort((a,b)=>a.t-b.t);
+  const dias={};const ini=Date.now()-3*864e5,fim=Date.now()+14*864e5;
   for(let t=ini;t<=fim;t+=864e5)dias[dkey(new Date(t))]=[];
-  ev.forEach(e=>{const k=dkey(e.t);if(dias[k])dias[k].push(e)});
+  lista.forEach(e=>{const k=dkey(e.t);if(dias[k])dias[k].push(e)});
   const hoje=dkey(new Date());
-  const leg=D.canais.map(c=>`<span class="row sm"><span class="dot" style="--c:${c.cor}"></span>${esc(c.nome)}</span>`).join('');
-  return `<div class="row" style="gap:14px;margin-bottom:12px">${leg}<span class="row sm"><span class="dot yt"></span>YouTube</span><span class="row sm"><span class="dot ig"></span>Instagram</span><span class="row sm"><span class="dot tt"></span>TikTok</span></div>
+  const abas=[...D.canais.map(c=>[c.id,(FLAG[c.idioma]||'')+' '+c.nome,c.cor]),['todos','Todos os canais','#888']]
+    .map(([id,n,cor])=>`<a href="#/calendario/${id}" class="aba ${id===sel?'on':''}" style="--c:${cor}">${esc(n)}</a>`).join('');
+  const prox=lista.filter(e=>e.fut);
+  const cab=sel==='todos'?'':`<div class="sm mu" style="margin:-4px 0 12px">${prox.length} postagens agendadas${prox.length?` · próxima <b style="color:var(--tx)">${dlabel(prox[0].t)} ${hm(prox[0].t)}</b> · fila até <b style="color:var(--tx)">${dlabel(prox[prox.length-1].t)} ${hm(prox[prox.length-1].t)}</b>`:''}</div>`;
+  return `<div class="abas">${abas}</div>${cab}
+  <div class="row" style="gap:14px;margin-bottom:12px"><span class="row sm"><span class="dot yt"></span>YouTube</span><span class="row sm"><span class="dot ig"></span>Instagram</span><span class="row sm"><span class="dot tt"></span>TikTok</span><span class="row sm mu">esmaecido = já postado</span></div>
   <div class="grid cal">${Object.entries(dias).map(([k,l])=>`<div class="day ${k===hoje?'hoje':''}"><h4>${dlabel(new Date(k+'T15:00:00Z'))}${l.length?` <span class="mu sm">· ${l.length}</span>`:''}</h4>
-   ${l.map(e=>`<div class="ev ${e.fut?'':'feito'}" style="--cc:${e.c.cor}"><span class="h">${hm(e.t)}</span><span class="dot ${PL[e.p].k}" style="margin-top:4px"></span><span style="flex:1">${esc(e.it.titulo)}${!e.fut&&e.v?.views!=null?` <span class="mu">· ${fmt(e.v.views)} views</span>`:''}</span></div>`).join('')||'<div class="sm mu">—</div>'}</div>`).join('')}</div>
-  ${D.canais.some(c=>c.status==='ativo'&&c.fila_ate)?'':''}`;
+   ${l.map(e=>{const vw=e.ps.reduce((s,x)=>s+(x.v?.views||0),0);return `<div class="ev ${e.fut?'':'feito'}" style="--cc:${e.c.cor}"><span class="h">${hm(e.t)}</span><span class="row" style="gap:2px;margin-top:4px">${e.ps.map(x=>`<span class="dot ${PL[x.p].k}"></span>`).join('')}</span><span style="flex:1">${sel==='todos'?`<b>${esc(e.c.nome)}</b> · `:''}${esc(e.it.titulo)}${!e.fut&&vw?` <span class="mu">· ${fmt(vw)} views</span>`:''}</span></div>`}).join('')||'<div class="sm mu">—</div>'}</div>`).join('')}</div>`;
 }
 function spark(s){
   if(!s||s.length<2)return '<div class="empty sm">Sem série ainda</div>';
