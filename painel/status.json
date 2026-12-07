@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-07T12:02:53-03:00",
+ "gerado_em": "2026-12-07T12:09:55-03:00",
  "proxima_execucao": "2026-12-07T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-07T15:02:53+00:00",
@@ -14,7 +14,7 @@
    }
   }
  },
- "metricas_em": "2026-12-07T14:59:44+00:00",
+ "metricas_em": "2026-12-07T15:09:44+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -60,13 +60,13 @@
     "em": "2026-12-04T10:01:52",
     "link": "https://youtube.com/shorts/21m5W_axWKE",
     "metricas": {
-     "views": 2393,
+     "views": 2394,
      "likes": 151,
      "comments": 4,
      "retencao": 51.1,
      "duracao_media": 34,
      "inscritos": 19,
-     "views_1h": 0
+     "views_1h": 1
     }
    },
    "instagram": {
@@ -124,7 +124,7 @@
      "shares": 0,
      "saved": 0,
      "duracao_media": 15.1,
-     "views_1h": 11
+     "views_1h": 5
     }
    },
    "tiktok": {
@@ -147,7 +147,17 @@
    },
    "instagram": {
     "em": "2026-12-07T10:02:50",
-    "link": "https://www.instagram.com/reel/DgptD9wgP_8/"
+    "link": "https://www.instagram.com/reel/DgptD9wgP_8/",
+    "metricas": {
+     "likes": 0,
+     "comments": 1,
+     "views": 0,
+     "reach": 0,
+     "shares": 0,
+     "saved": 0,
+     "duracao_media": 0.0,
+     "views_1h": 0
+    }
    },
    "tiktok": {
     "manual": true
@@ -212,10 +222,10 @@
     "em": "2026-12-06T17:00:21",
     "link": "https://youtube.com/shorts/IDYOH7qZSt8",
     "metricas": {
-     "views": 692,
-     "likes": 58,
+     "views": 697,
+     "likes": 59,
      "comments": 1,
-     "views_1h": 12
+     "views_1h": 8
     }
    },
    "instagram": {
@@ -231,7 +241,13 @@
    "capa": "capas/008_03_kuchisake_onna.jpg",
    "youtube": {
     "em": "2026-12-07T10:01:50",
-    "link": "https://youtube.com/shorts/Q25RBWx3Gss"
+    "link": "https://youtube.com/shorts/Q25RBWx3Gss",
+    "metricas": {
+     "views": 7,
+     "likes": 1,
+     "comments": 1,
+     "views_1h": 0
+    }
    },
    "instagram": {
     "previsto": "2026-12-08T09:00:00-03:00"
