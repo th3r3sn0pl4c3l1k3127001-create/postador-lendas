@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-06T22:11:13-03:00",
+ "gerado_em": "2026-12-06T22:21:41-03:00",
  "proxima_execucao": "2026-12-07T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-06T22:00:22+00:00",
@@ -15,7 +15,7 @@
    }
   }
  },
- "metricas_em": "2026-12-07T01:11:07+00:00",
+ "metricas_em": "2026-12-07T01:21:35+00:00",
  "metricas_erros": {
   "instagram": "400 Client Error: Bad Request for url: https://graph.facebook.com/v21.0/17993881827073782?fields=like_count%2Ccomments_count&access_token=EAAgsoZAH1VdEBTIZA2BxVAxeIFLBLKLiOlsu6vynAbhGNnnNAkp7YrvwYP3AG"
  },
@@ -34,7 +34,7 @@
      "retencao": 55.1,
      "duracao_media": 33,
      "inscritos": 0,
-     "views_1h": 1
+     "views_1h": 0
     }
    },
    "instagram": {
@@ -87,7 +87,7 @@
     "link": "https://youtube.com/shorts/V9hBGpSqqsM",
     "metricas": {
      "views": 578,
-     "likes": 33,
+     "likes": 34,
      "comments": 1,
      "retencao": 38.3,
      "duracao_media": 29,
@@ -155,7 +155,7 @@
      "views": 300,
      "likes": 18,
      "comments": 1,
-     "views_1h": 1
+     "views_1h": 0
     }
    },
    "instagram": {
@@ -182,10 +182,10 @@
     "em": "2026-12-06T17:00:21",
     "link": "https://youtube.com/shorts/IDYOH7qZSt8",
     "metricas": {
-     "views": 254,
-     "likes": 31,
+     "views": 272,
+     "likes": 36,
      "comments": 1,
-     "views_1h": 144
+     "views_1h": 119
     }
    },
    "instagram": {
