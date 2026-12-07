@@ -125,6 +125,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ib i{height:6px;border-radius:3px;background:var(--c);display:block}
 .ib .tr{width:70px;display:flex;justify-content:flex-start}
 .empty{padding:26px;text-align:center;color:var(--mu);background:var(--s1);border:1px dashed rgba(255,255,255,.12);border-radius:var(--r)}
+/* hoje */
+.ph{display:flex;gap:12px;padding:12px 0 2px;border-top:1px solid var(--bd);margin-top:12px}
+.ph .pb{flex:1;min-width:0}
+.ph .pt{font-weight:650;line-height:1.3}
+.ph.fut{opacity:.75}
+.ph .big{font-size:24px}
 /* calendário */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .cal .wd{font-size:11px;font-weight:700;color:var(--fa);text-transform:uppercase;letter-spacing:.6px;padding:0 4px}
@@ -164,7 +170,7 @@ const PLCOR={youtube:PAL[0],instagram:PAL[1],tiktok:PAL[2]};
 const FLAG={pt:'🇧🇷',es:'🇪🇸',en:'🇺🇸'};
 const TZ='America/Sao_Paulo';
 let D=null,lastGen=null;
-const S={per:7,jan:72,sortKey:'data',sortDir:-1};
+const S={per:7,jan:72,dia:0,sortKey:'data',sortDir:-1};
 const fmt=n=>n==null||isNaN(n)?'–':Math.abs(n)>=1e6?(n/1e6).toFixed(1).replace('.',',')+' mi':Math.abs(n)>=1e4?Math.round(n/1e3)+' mil':Math.abs(n)>=1e3?(n/1e3).toFixed(1).replace('.',',')+' mil':String(Math.round(n));
 const full=n=>n==null?'–':Math.round(n).toLocaleString('pt-BR');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -316,7 +322,7 @@ async function load(){
 }
 function nav(){
   const h=location.hash||'#/';
-  const links=[['#/','Visão geral',null],['#/calendario','Calendário',null],...D.canais.map(c=>['#/canal/'+c.id,c.nome,cor(c)])];
+  const links=[['#/hoje','Hoje',null],['#/','Visão geral',null],['#/calendario','Calendário',null],...D.canais.map(c=>['#/canal/'+c.id,c.nome,cor(c)])];
   document.getElementById('nav').innerHTML=links.map(([u,n,c])=>`<a href="${u}" class="${h===u||(u==='#/calendario'&&h.startsWith('#/calendario'))?'on':''}">${c?`<span class="sw" style="--c:${c}"></span>`:''}${esc(n)}</a>`).join('');
   const m=D.canais.map(c=>c.atualizado?.metricas).filter(Boolean).sort().pop();
   document.getElementById('upd').textContent='métricas há '+(m?ago(m):'–');
@@ -324,12 +330,14 @@ function nav(){
 function render(){
   nav();TIPS=[];for(const k in CH)delete CH[k];tipHide();
   const h=location.hash||'#/',app=document.getElementById('app');
-  if(h.startsWith('#/canal/'))app.innerHTML=vCanal(D.canais.find(c=>c.id===h.slice(8)));
+  if(h.startsWith('#/hoje'))app.innerHTML=vHoje();
+  else if(h.startsWith('#/canal/'))app.innerHTML=vCanal(D.canais.find(c=>c.id===h.slice(8)));
   else if(h.startsWith('#/calendario'))app.innerHTML=vCal(h.split('/')[2]);
   else app.innerHTML=vHome();
   app.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;S.sortDir=S.sortKey===k?-S.sortDir:-1;S.sortKey=k;render()});
   app.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;render()});
   app.querySelectorAll('[data-jan]').forEach(b=>b.onclick=()=>{S.jan=+b.dataset.jan;render()});
+  app.querySelectorAll('[data-dia]').forEach(b=>b.onclick=()=>{S.dia=+b.dataset.dia;render()});
   drawAll();
 }
 window.addEventListener('hashchange',()=>{render();scrollTo(0,0)});
@@ -578,6 +586,95 @@ function rankSvg(rank,PLS,W){
   });
   g+=`<line x1="${m.l}" x2="${m.l}" y1="0" y2="${H}" stroke="var(--base)"/>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;overflow:visible" role="img" aria-label="Views por Short">${g}</svg>`;
+}
+
+/* ---------- hoje ---------- */
+// compara um Short com os outros do mesmo canal na mesma idade (horas desde a postagem)
+function vsMediana(c,it){
+  const cv=it.curva||[];if(cv.length<2)return null;
+  const h=cv[cv.length-1][0],v=cv[cv.length-1][1];
+  const outros=(c.itens||[]).filter(i=>i!==it&&(i.curva||[]).length>1&&i.curva[i.curva.length-1][0]>=h);
+  if(outros.length<2)return {h,v,n:outros.length};
+  const med=median(outros.map(i=>interp(i.curva,h)));
+  return {h,v,n:outros.length,med,x:med>0?v/med:null,outros};
+}
+const VS=x=>x==null?null:x>=1.5?{c:'var(--good)',i:'↑',t:'acima'}:x>=0.67?{c:'var(--warn)',i:'≈',t:'na média'}:{c:'var(--crit)',i:'↓',t:'abaixo'};
+function postHoje(c,e){
+  const it=e.it,fut=e.fut,t=e.t,y=it.youtube||{},plats=(c.plataformas||Object.keys(PL)).filter(p=>PL[p]);
+  const capa=it.capa?`<img class="cap" style="width:54px;height:96px" loading="lazy" src="${esc(it.capa)}" alt="">`:'<div class="cap" style="width:54px;height:96px"></div>';
+  if(fut)return `<div class="ph fut">${capa}<div class="pb"><div class="pt">${esc(it.titulo)}</div>
+    <div class="sm mu">Agendado ${hm(t)} · ${until(t.toISOString())} · ${e.hj.map(x=>PL[x.p].k).join(' + ')}</div></div></div>`;
+  const vm=vsMediana(c,it),st=VS(vm?.x);
+  const pl=plats.filter(p=>it[p]?.em).map(p=>`<span><i class="bk" style="--c:${PLCOR[p]}"></i>${PL[p].k} <b class="num">${full(it[p].views||0)}</b></span>`).join('');
+  const ext=[y.likes!=null?full(y.likes)+' likes':null,y.comments!=null?full(y.comments)+' coment.':null,y.views_1h!=null?full(y.views_1h)+' na última hora':null,y.retencao!=null?Math.round(y.retencao)+'% retenção':null].filter(Boolean).join(' · ');
+  let comp='<div class="sm fa">Aguardando a 1ª coleta de métricas</div>';
+  if(vm&&vm.med!=null)comp=`<div class="veredito" style="margin-top:0"><span class="ic" style="background:${st.c}">${st.i}</span>${vm.x.toFixed(1).replace('.',',')}× a mediana do canal com ${vm.h}h <span class="fa sm" style="font-weight:500">(mediana ${fmt(vm.med)}, ${vm.n} Shorts)</span></div>`;
+  else if(vm)comp=`<div class="sm fa">Com ${vm.h}h de vida · poucos Shorts antigos para comparar</div>`;
+  let graf='';
+  if((it.curva||[]).length>1){
+    const x1=Math.max(24,it.curva[it.curva.length-1][0]);
+    const outros=(c.itens||[]).filter(i=>i!==it&&(i.curva||[]).length>1);
+    const med=[];for(let h=0;h<=x1;h++){const vs=outros.map(i=>interp(i.curva,h)).filter(v=>v!=null);if(vs.length>=2)med.push([h,median(vs)])}
+    const xs=[];for(let h=0;h<=x1;h++)xs.push(h);
+    graf=lineChart({h:150,x0:0,x1,xs,aria:'Views por hora deste Short e mediana do canal',
+      series:[...(med.length>1?[{nome:'mediana do canal',cor:'#6b707c',larg:2,pts:med}]:[]),{nome:'este Short',cor:cor(c),larg:2.5,pts:it.curva}],
+      xticks:(a,b)=>(b>36?[0,12,24,48,72,96,120,144,168]:[0,3,6,12,24]).filter(h=>h<=b).map(h=>[h,h+'h']),xlabel:h=>h+'h depois de postar'});
+  }
+  return `<div class="ph">${capa}<div class="pb">
+    <div class="row"><div class="pt" style="flex:1">${y.link?`<a href="${esc(y.link)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(it.titulo)} ↗</a>`:esc(it.titulo)}</div></div>
+    <div class="sm mu">${linhaDia(it,e.hj)}</div>
+    <div class="row" style="gap:14px;margin:6px 0 2px"><span class="big num">${fmt(tot(it))}</span><span class="xs mu">views</span><span class="legend" style="margin:0">${pl}</span></div>
+    ${comp}${ext?`<div class="xs mu" style="margin-top:4px">${ext}</div>`:''}
+    ${graf?`<div class="legend" style="margin:10px 0 2px">${(it.curva&&(c.itens||[]).filter(i=>i!==it&&(i.curva||[]).length>1).length>=2)?'<span><i class="lk" style="--c:#6b707c"></i>mediana do canal</span>':''}<span><i class="lk" style="--c:${cor(c)}"></i>este Short</span></div>${graf}`:''}
+  </div></div>`;
+}
+function repost(e){
+  return `<div class="li" style="padding:6px 0;border-top:1px solid var(--bd)"><div class="ti sm">${esc(e.it.titulo)}</div>
+   ${e.hj.map(x=>`<span class="sm num" style="white-space:nowrap"><i class="bk" style="--c:${PLCOR[x.p]}"></i> ${PL[x.p].k} ${x.fut?'<span class="fa">agendado '+hm(x.t)+'</span>':hm(x.t)+' · <b>'+full(e.it[x.p]?.views||0)+'</b>'}</span>`).join('')}</div>`;
+}
+function linhaDia(it,hj){
+  const hoje=hj.map(x=>`${PL[x.p].k} ${x.fut?'agendado '+hm(x.t):hm(x.t)+' ✓'}`).join(' · ');
+  const antes=Object.keys(PL).filter(p=>it[p]?.em&&!hj.some(x=>x.p===p)).map(p=>[p,dt(it[p].em)]).sort((a,b)=>a[1]-b[1])[0];
+  const prim=hj.find(x=>!x.fut);
+  return esc(hoje)+(antes?` <span class="fa">· no ${PL[antes[0]].n} desde ${esc(dlabel(antes[1]))}</span>`:prim?` <span class="fa">· há ${ago(prim.t.toISOString())}</span>`:'');
+}
+function vHoje(){
+  const dia=addDays(dkey(new Date()),S.dia);
+  // um Short entra no dia se teve (ou tem previsto) post em alguma rede nesse dia; repost em outra rede aparece como tal
+  const ev=[];
+  for(const c of D.canais)for(const it of (c.itens||[])){
+    const hj=Object.keys(PL).map(p=>{const v=it[p]||{},s=v.em||v.previsto;return s&&dkey(dt(s))===dia?{p,t:dt(s),fut:!v.em}:null}).filter(Boolean).sort((a,b)=>a.t-b.t);
+    if(!hj.length)continue;
+    const novo=hj.some(x=>x.p==='youtube')||!Object.keys(PL).some(p=>it[p]?.em&&dkey(dt(it[p].em))<dia);  // YouTube é a rede principal
+    ev.push({c,it,hj,t:hj[0].t,fut:!postado(it),feito:hj.some(x=>!x.fut),novo})}
+  ev.sort((a,b)=>a.t-b.t);
+  const porCanal=new Map();
+  for(const e of ev){if(!porCanal.has(e.c))porCanal.set(e.c,[]);porCanal.get(e.c).push(e)}
+  const feitos=ev.filter(e=>e.feito);
+  const comS=D.canais.filter(c=>(c.serie||[]).length);
+  const vd=comS.reduce((a,c)=>a+(porDia(c,[dia])[dia]||0),0);
+  const melhor=[...feitos].sort((a,b)=>tot(b.it)-tot(a.it))[0];
+  const prox=S.dia===0?agrupar(eventos()).find(e=>e.fut&&e.t>Date.now()):null;
+  const kp=`<div class="g kpis">
+    ${kpi(S.dia===0?'Posts hoje':'Posts ontem',`${feitos.length}<small>de ${ev.length}</small>`,'Shorts com post feito / previsto no dia (inclui reposts)')}
+    ${kpi('Views ganhas no dia',fmt(vd),'todos os canais, todos os Shorts')}
+    ${kpi('Melhor post do dia',melhor?fmt(tot(melhor.it)):'–',melhor?esc(trunc(melhor.it.titulo,34))+' · '+esc(melhor.c.nome):'nenhum postado ainda')}
+    ${kpi('Próximo post',prox?hm(prox.t):'–',prox?esc(prox.c.nome)+' · '+until(prox.t.toISOString()):S.dia===0?'nada agendado':'')}
+  </div>`;
+  const seg=`<div class="seg" role="group" aria-label="Dia">${[[0,'Hoje'],[-1,'Ontem']].map(([v,l])=>`<button data-dia="${v}" class="${S.dia===v?'on':''}">${l}</button>`).join('')}</div>`;
+  const ordem=D.canais.filter(c=>porCanal.has(c));
+  const sem=D.canais.filter(c=>!porCanal.has(c)&&c.tem_dados);
+  const blocos=ordem.map(c=>{
+    const l=porCanal.get(c).sort((a,b)=>a.t-b.t);
+    const g=porDia(c,[dia])[dia];
+    return `<div class="card ch" style="--c:${cor(c)};cursor:default">
+      <div class="row"><h3><a href="#/canal/${esc(c.id)}" style="text-decoration:none">${FLAG[c.idioma]||''} ${esc(c.nome)}</a></h3><span class="sp"></span>${(c.serie||[]).length?`<span class="sm mu">canal no dia: <b style="color:var(--tx)">${g>0?'+':''}${fmt(g||0)}</b></span>`:''}</div>
+      ${l.filter(e=>e.novo).map(e=>postHoje(c,e)).join('')||'<div class="sm fa" style="margin-top:10px">Nenhum Short novo neste dia.</div>'}
+      ${l.some(e=>!e.novo)?`<div class="xs mu" style="margin:14px 0 4px;font-weight:650">Repostados em outra rede</div>${l.filter(e=>!e.novo).map(e=>repost(e)).join('')}`:''}</div>`}).join('');
+  return `<div class="filtros">${seg}<span class="sm mu">${dlabel(kDate(dia))}</span></div>${kp}
+   <h2>Por canal</h2>
+   ${ordem.length?`<div class="g chs" style="grid-template-columns:repeat(auto-fill,minmax(420px,1fr))">${blocos}</div>`:'<div class="empty">Nenhum post previsto neste dia.</div>'}
+   ${sem.length?`<div class="sm fa" style="margin-top:12px">Sem post neste dia: ${sem.map(c=>esc(c.nome)).join(', ')}</div>`:''}`;
 }
 
 /* ---------- calendário ---------- */
