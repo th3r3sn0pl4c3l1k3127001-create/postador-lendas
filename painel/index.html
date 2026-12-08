@@ -81,8 +81,6 @@
       <div class="sub">Painel do postador automático</div>
       <div class="redes">
         <a href="https://www.youtube.com/@lendasurbanasdomedo/shorts" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.instagram.com/lendasurbanasdomedo/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.tiktok.com/@lendas_urbanas7" target="_blank" rel="noopener">TikTok</a>
       </div>
     </div>
   </header>
@@ -113,9 +111,9 @@ function contagem() {
 
 function render(d) {
   dados = d;
-  const feito = i => i.youtube.em && i.instagram.em;
+  const feito = i => i.youtube.em;
   const postados = d.itens.filter(feito).reverse(), fila = d.itens.filter(i => !feito(i));
-  const nYt = d.itens.filter(i => i.youtube.em).length, nIg = d.itens.filter(i => i.instagram.em).length;
+  const nYt = d.itens.filter(i => i.youtube.em).length;
   const soma = (pl, k = "views") => d.itens.reduce((s, i) => s + (((i[pl] || {}).metricas || {})[k] || 0), 0);
   const ttSoma = (k = "views") => soma("tiktok", k) + (d.tiktok_extra || []).reduce((s, t) => s + (t.metricas[k] || 0), 0);
   const nTt = d.itens.filter(i => i.tiktok && i.tiktok.em).length + (d.tiktok_extra || []).length;
@@ -127,17 +125,17 @@ function render(d) {
   else if (res.length) alerta = `<div class="alerta ok">✅ Última execução (${fmt(ult.em)}) postou sem erro.</div>`;
   const prox = fila[0];
   const fim = fila.length ? fila[fila.length - 1] : null;
-  const acaba = fim ? [fim.youtube.previsto, fim.instagram.previsto].filter(Boolean).sort().pop() : null;
+  const acaba = fim ? fim.youtube.previsto : null;
   document.getElementById("app").innerHTML = `
     ${alerta}
     <div class="grid">
       <div class="stat yt"><b>${num(soma("youtube"))}</b><span>views Shorts</span></div>
-      <div class="stat ig"><b>${num(soma("instagram"))}</b><span>views Reels</span></div>
-      <div class="stat tt"><b>${num(ttSoma())}</b><span>views TikTok</span></div>
+      <div class="stat"><b>${num(soma("youtube", "likes"))}</b><span>curtidas</span></div>
+      <div class="stat"><b>${nYt}</b><span>Shorts postados</span></div>
     </div>
     <div class="grid">
-      <div class="stat"><b>${num(soma("youtube", "likes") + soma("instagram", "likes") + ttSoma("likes"))}</b><span>curtidas</span></div>
-      <div class="stat"><b>${nYt} · ${nIg} · ${nTt}</b><span>postados YT · IG · TT</span></div>
+      <div class="stat"><b>${num(soma("youtube", "comments"))}</b><span>comentários</span></div>
+      <div class="stat"><b>${num(soma("youtube", "inscritos"))}</b><span>inscritos ganhos</span></div>
       <div class="stat"><b>${fila.length}</b><span>na fila${acaba ? " · até " + new Date(acaba).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) : ""}</span></div>
     </div>
     ${ranking(d)}
@@ -145,12 +143,12 @@ function render(d) {
     <div class="prox">
       ${prox.capa ? `<img src="${esc(prox.capa)}" alt="">` : ""}
       <div><div class="t">${esc(prox.titulo)}</div><div class="cont" id="cont"></div>
-      <div class="tags">${tag("youtube", prox.youtube)}${tag("instagram", prox.instagram)}</div></div>
+      <div class="tags">${tag("youtube", prox.youtube)}</div></div>
     </div>` : `<h2>Fila</h2><div class="alerta erro">A fila acabou — rode o enfileirar.py com vídeos novos.</div>`}
     ${fila.length > 1 ? `<h2>Na fila (${fila.length - 1})</h2><div class="lista">${fila.slice(1).map(item).join("")}</div>` : ""}
     <h2>Postados (${postados.length})</h2>
     <div class="lista">${postados.length ? postados.map(item).join("") : `<div class="vazio">Nada ainda.</div>`}</div>
-    ${(d.tiktok_extra || []).length ? `<h2>Só no TikTok (${d.tiktok_extra.length})</h2><div class="lista">${d.tiktok_extra.map(extra).join("")}</div>` : ""}`;
+`;
   document.getElementById("rodape").textContent = `Números de ${d.metricas_em ? fmt(d.metricas_em) : "—"} (atualiza a cada 10 min) · postagens às 12h e 19h (Brasília)`;
   contagem();
 }
@@ -170,12 +168,11 @@ function nums(pl, d) {
 }
 
 const item = i => `<div class="item">${i.capa ? `<img src="${esc(i.capa)}" alt="" loading="lazy">` : ""}
-  <div class="info"><div class="t">${esc(i.titulo)}</div><div class="tags">${tag("youtube", i.youtube)}${tag("instagram", i.instagram)}${tag("tiktok", i.tiktok)}</div>
-  ${nums("youtube", i.youtube)}${nums("instagram", i.instagram)}${i.tiktok ? nums("tiktok", i.tiktok) : ""}</div></div>`;
-// ranking: views somadas nas 3 redes por hora desde a 1ª postagem — mostra quais ganchos estão funcionando
+  <div class="info"><div class="t">${esc(i.titulo)}</div><div class="tags">${tag("youtube", i.youtube)}</div>
+  ${nums("youtube", i.youtube)}</div></div>`;
+// ranking: views do Shorts por hora desde a 1ª postagem — mostra quais ganchos estão funcionando
 function ranking(d) {
-  const linhas = [...d.itens.map(i => ({ titulo: i.titulo, plats: [i.youtube, i.instagram, i.tiktok] })),
-                  ...(d.tiktok_extra || []).map(t => ({ titulo: t.titulo, plats: [t] }))]
+  const linhas = d.itens.map(i => ({ titulo: i.titulo, plats: [i.youtube] }))
     .map(l => {
       const feitas = l.plats.filter(p => p && p.em);
       if (!feitas.length) return null;
