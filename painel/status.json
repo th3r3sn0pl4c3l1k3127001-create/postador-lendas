@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-08T12:36:32-03:00",
+ "gerado_em": "2026-12-08T12:46:33-03:00",
  "proxima_execucao": "2026-12-08T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-08T15:01:58+00:00",
@@ -15,7 +15,7 @@
    }
   }
  },
- "metricas_em": "2026-12-08T15:36:17+00:00",
+ "metricas_em": "2026-12-08T15:46:20+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -42,10 +42,10 @@
      "likes": 18,
      "comments": 1,
      "views": 117,
-     "reach": 98,
+     "reach": 100,
      "shares": 3,
      "saved": 1,
-     "duracao_media": 14.7,
+     "duracao_media": 14.9,
      "views_1h": 2
     }
    },
@@ -77,10 +77,10 @@
      "likes": 8,
      "comments": 1,
      "views": 142,
-     "reach": 121,
+     "reach": 123,
      "shares": 0,
      "saved": 0,
-     "duracao_media": 17.2,
+     "duracao_media": 17.5,
      "views_1h": 2
     }
    },
@@ -121,10 +121,10 @@
      "likes": 8,
      "comments": 1,
      "views": 140,
-     "reach": 111,
+     "reach": 113,
      "shares": 0,
      "saved": 0,
-     "duracao_media": 15.5,
+     "duracao_media": 15.3,
      "views_1h": 2
     }
    },
@@ -160,7 +160,7 @@
      "shares": 17,
      "saved": 3,
      "duracao_media": 20.9,
-     "views_1h": 13
+     "views_1h": 11
     }
    },
    "tiktok": {
@@ -190,12 +190,12 @@
     "metricas": {
      "likes": 10,
      "comments": 1,
-     "views": 122,
+     "views": 123,
      "reach": 96,
      "shares": 2,
      "saved": 1,
      "duracao_media": 18.3,
-     "views_1h": 22
+     "views_1h": 20
     }
    },
    "tiktok": {
@@ -222,12 +222,12 @@
     "metricas": {
      "likes": 11,
      "comments": 1,
-     "views": 149,
+     "views": 150,
      "reach": 119,
      "shares": 2,
      "saved": 0,
      "duracao_media": 13.0,
-     "views_1h": 8
+     "views_1h": 9
     }
    },
    "tiktok": {
@@ -261,14 +261,14 @@
     "em": "2026-12-08T07:02:11",
     "link": "https://www.instagram.com/reel/Dgr9Lusgfe4/",
     "metricas": {
-     "likes": 85,
+     "likes": 91,
      "comments": 1,
-     "views": 944,
+     "views": 1068,
      "reach": 445,
      "shares": 0,
-     "saved": 7,
+     "saved": 8,
      "duracao_media": 21.7,
-     "views_1h": 729
+     "views_1h": 778
     }
    },
    "tiktok": {
@@ -343,8 +343,8 @@
     "em": "2026-12-08T10:01:08",
     "link": "https://youtube.com/shorts/tXW6bZxgsPI",
     "metricas": {
-     "views": 60,
-     "likes": 5,
+     "views": 72,
+     "likes": 6,
      "comments": 1,
      "views_1h": 0
     }
