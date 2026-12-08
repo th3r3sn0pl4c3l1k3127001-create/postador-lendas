@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-07T21:43:47-03:00",
+ "gerado_em": "2026-12-07T21:53:53-03:00",
  "proxima_execucao": "2026-12-08T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-07T22:02:12+00:00",
@@ -14,7 +14,7 @@
    }
   }
  },
- "metricas_em": "2026-12-08T00:43:34+00:00",
+ "metricas_em": "2026-12-08T00:53:39+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -155,10 +155,10 @@
      "likes": 1,
      "comments": 1,
      "views": 20,
-     "reach": 14,
+     "reach": 15,
      "shares": 0,
      "saved": 0,
-     "duracao_media": 18.4,
+     "duracao_media": 18.0,
      "views_1h": 1
     }
    },
@@ -189,7 +189,7 @@
     "metricas": {
      "likes": 0,
      "comments": 1,
-     "views": 19,
+     "views": 20,
      "reach": 16,
      "shares": 0,
      "saved": 0,
@@ -221,24 +221,24 @@
     "metricas": {
      "likes": 8,
      "comments": 1,
-     "views": 117,
+     "views": 119,
      "reach": 100,
      "shares": 1,
      "saved": 0,
      "duracao_media": 11.7,
-     "views_1h": 25
+     "views_1h": 23
     }
    },
    "tiktok": {
     "em": "2026-12-03T23:31:26+00:00",
     "link": "https://www.tiktok.com/@lendas_urbanas7/video/7715224431836138770",
     "metricas": {
-     "views": 483,
+     "views": 484,
      "likes": 42,
      "comments": 0,
      "shares": 3,
      "saved": 6,
-     "views_1h": 21
+     "views_1h": 16
     }
    }
   },
@@ -250,10 +250,10 @@
     "em": "2026-12-06T17:00:21",
     "link": "https://youtube.com/shorts/IDYOH7qZSt8",
     "metricas": {
-     "views": 758,
+     "views": 759,
      "likes": 65,
      "comments": 1,
-     "views_1h": 13
+     "views_1h": 14
     }
    },
    "instagram": {
@@ -271,10 +271,10 @@
     "em": "2026-12-07T10:01:50",
     "link": "https://youtube.com/shorts/Q25RBWx3Gss",
     "metricas": {
-     "views": 1202,
-     "likes": 76,
+     "views": 1213,
+     "likes": 77,
      "comments": 3,
-     "views_1h": 0
+     "views_1h": 11
     }
    },
    "instagram": {
@@ -301,10 +301,10 @@
     "em": "2026-12-07T17:01:08",
     "link": "https://youtube.com/shorts/K7UDNYr0Rwc",
     "metricas": {
-     "views": 460,
+     "views": 481,
      "likes": 31,
      "comments": 2,
-     "views_1h": 175
+     "views_1h": 181
     }
    },
    "instagram": {
