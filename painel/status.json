@@ -1,12 +1,17 @@
 {
- "gerado_em": "2026-12-08T18:57:57-03:00",
- "proxima_execucao": "2026-12-08T19:00:00-03:00",
+ "gerado_em": "2026-12-08T19:02:44-03:00",
+ "proxima_execucao": "2026-12-09T12:00:00-03:00",
  "ultima_execucao": {
-  "em": "2026-12-08T18:31:41+00:00",
+  "em": "2026-12-08T22:02:44+00:00",
   "resultados": {
-   "instagram": {
+   "youtube": {
     "ok": true,
-    "item": "008_03_kuchisake_onna"
+    "item": "011_09_curupira"
+   },
+   "instagram": {
+    "ok": false,
+    "item": "009_08_saci",
+    "erro": "upload: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
    }
   }
  },
@@ -332,7 +337,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-08T19:00:00-03:00"
+    "previsto": "2026-12-08T22:00:00-03:00"
    },
    "tiktok": {
     "em": "2026-12-06T00:02:13+00:00",
@@ -362,7 +367,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-08T22:00:00-03:00"
+    "previsto": "2026-12-09T09:00:00-03:00"
    },
    "tiktok": {
     "em": "2026-12-03T02:48:04+00:00",
@@ -382,10 +387,11 @@
    "titulo": "Achou pegadas na mata? CORRE PRO OUTRO LADO 😱",
    "capa": "capas/011_09_curupira.jpg",
    "youtube": {
-    "previsto": "2026-12-08T19:00:00-03:00"
+    "em": "2026-12-08T17:00:20",
+    "link": "https://youtube.com/shorts/uBO3EcBDmEY"
    },
    "instagram": {
-    "previsto": "2026-12-09T09:00:00-03:00"
+    "previsto": "2026-12-09T12:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -399,7 +405,7 @@
     "previsto": "2026-12-09T12:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-09T12:00:00-03:00"
+    "previsto": "2026-12-09T15:30:00-03:00"
    },
    "tiktok": {
     "manual": true
