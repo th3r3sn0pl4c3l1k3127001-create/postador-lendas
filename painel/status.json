@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-08T12:01:58-03:00",
+ "gerado_em": "2026-12-08T12:06:25-03:00",
  "proxima_execucao": "2026-12-08T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-08T15:01:58+00:00",
@@ -15,7 +15,7 @@
    }
   }
  },
- "metricas_em": "2026-12-08T14:56:07+00:00",
+ "metricas_em": "2026-12-08T15:06:10+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -153,14 +153,14 @@
     "em": "2026-12-07T10:02:50",
     "link": "https://www.instagram.com/reel/DgptD9wgP_8/",
     "metricas": {
-     "likes": 28,
+     "likes": 29,
      "comments": 1,
-     "views": 387,
+     "views": 392,
      "reach": 285,
-     "shares": 4,
+     "shares": 17,
      "saved": 3,
      "duracao_media": 21.1,
-     "views_1h": 21
+     "views_1h": 22
     }
    },
    "tiktok": {
@@ -190,12 +190,12 @@
     "metricas": {
      "likes": 10,
      "comments": 1,
-     "views": 103,
-     "reach": 80,
+     "views": 110,
+     "reach": 83,
      "shares": 2,
      "saved": 1,
-     "duracao_media": 17.8,
-     "views_1h": 18
+     "duracao_media": 18.0,
+     "views_1h": 19
     }
    },
    "tiktok": {
@@ -222,12 +222,12 @@
     "metricas": {
      "likes": 10,
      "comments": 1,
-     "views": 142,
+     "views": 144,
      "reach": 115,
      "shares": 2,
      "saved": 0,
      "duracao_media": 13.0,
-     "views_1h": 2
+     "views_1h": 4
     }
    },
    "tiktok": {
@@ -261,14 +261,14 @@
     "em": "2026-12-08T07:02:11",
     "link": "https://www.instagram.com/reel/Dgr9Lusgfe4/",
     "metricas": {
-     "likes": 27,
+     "likes": 37,
      "comments": 1,
-     "views": 345,
-     "reach": 195,
+     "views": 434,
+     "reach": 287,
      "shares": 0,
      "saved": 5,
      "duracao_media": 19.9,
-     "views_1h": 258
+     "views_1h": 334
     }
    },
    "tiktok": {
@@ -341,7 +341,13 @@
    "capa": "capas/010_04_la_llorona.jpg",
    "youtube": {
     "em": "2026-12-08T10:01:08",
-    "link": "https://youtube.com/shorts/tXW6bZxgsPI"
+    "link": "https://youtube.com/shorts/tXW6bZxgsPI",
+    "metricas": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "views_1h": 0
+    }
    },
    "instagram": {
     "previsto": "2026-12-08T22:00:00-03:00"
