@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-08T08:45:40-03:00",
+ "gerado_em": "2026-12-08T08:55:47-03:00",
  "proxima_execucao": "2026-12-08T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-08T01:04:10+00:00",
@@ -11,7 +11,7 @@
    }
   }
  },
- "metricas_em": "2026-12-08T11:45:27+00:00",
+ "metricas_em": "2026-12-08T11:55:31+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -22,13 +22,13 @@
     "em": "2026-12-03T18:26:25",
     "link": "https://youtube.com/shorts/g9Ii6bl8Xmk",
     "metricas": {
-     "views": 188,
+     "views": 190,
      "likes": 19,
      "comments": 1,
      "retencao": 60,
      "duracao_media": 36,
      "inscritos": 1,
-     "views_1h": 0
+     "views_1h": 2
     }
    },
    "instagram": {
@@ -57,13 +57,13 @@
     "em": "2026-12-04T10:01:52",
     "link": "https://youtube.com/shorts/21m5W_axWKE",
     "metricas": {
-     "views": 2438,
+     "views": 2439,
      "likes": 156,
      "comments": 4,
      "retencao": 53.5,
      "duracao_media": 36,
      "inscritos": 51,
-     "views_1h": 0
+     "views_1h": 1
     }
    },
    "instagram": {
@@ -101,13 +101,13 @@
     "em": "2026-12-04T17:01:52",
     "link": "https://youtube.com/shorts/V9hBGpSqqsM",
     "metricas": {
-     "views": 598,
+     "views": 600,
      "likes": 37,
      "comments": 1,
      "retencao": 44.3,
      "duracao_media": 33,
      "inscritos": 7,
-     "views_1h": 0
+     "views_1h": 2
     }
    },
    "instagram": {
@@ -149,14 +149,14 @@
     "em": "2026-12-07T10:02:50",
     "link": "https://www.instagram.com/reel/DgptD9wgP_8/",
     "metricas": {
-     "likes": 12,
+     "likes": 13,
      "comments": 1,
-     "views": 203,
-     "reach": 147,
+     "views": 211,
+     "reach": 151,
      "shares": 1,
-     "saved": 0,
-     "duracao_media": 20.5,
-     "views_1h": 33
+     "saved": 1,
+     "duracao_media": 20.4,
+     "views_1h": 39
     }
    },
    "tiktok": {
@@ -191,7 +191,7 @@
      "shares": 0,
      "saved": 0,
      "duracao_media": 15.5,
-     "views_1h": 8
+     "views_1h": 7
     }
    },
    "tiktok": {
