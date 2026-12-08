@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-08T03:24:44-03:00",
+ "gerado_em": "2026-12-08T03:34:45-03:00",
  "proxima_execucao": "2026-12-08T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-08T01:04:10+00:00",
@@ -11,7 +11,7 @@
    }
   }
  },
- "metricas_em": "2026-12-08T06:24:30+00:00",
+ "metricas_em": "2026-12-08T06:34:32+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -60,7 +60,7 @@
      "views": 2438,
      "likes": 155,
      "comments": 4,
-     "retencao": 53.6,
+     "retencao": 53.5,
      "duracao_media": 36,
      "inscritos": 51,
      "views_1h": 5
@@ -104,7 +104,7 @@
      "views": 597,
      "likes": 36,
      "comments": 1,
-     "retencao": 44.5,
+     "retencao": 44.3,
      "duracao_media": 33,
      "inscritos": 7,
      "views_1h": 0
@@ -151,12 +151,12 @@
     "metricas": {
      "likes": 7,
      "comments": 1,
-     "views": 117,
+     "views": 126,
      "reach": 75,
      "shares": 0,
      "saved": 0,
      "duracao_media": 18.1,
-     "views_1h": 45
+     "views_1h": 46
     }
    },
    "tiktok": {
@@ -184,14 +184,14 @@
     "em": "2026-12-07T13:31:51",
     "link": "https://www.instagram.com/reel/DgqE-s-gIIL/",
     "metricas": {
-     "likes": 1,
+     "likes": 2,
      "comments": 1,
-     "views": 43,
+     "views": 45,
      "reach": 34,
      "shares": 0,
      "saved": 0,
      "duracao_media": 15.2,
-     "views_1h": 6
+     "views_1h": 8
     }
    },
    "tiktok": {
@@ -301,7 +301,7 @@
      "views": 810,
      "likes": 41,
      "comments": 2,
-     "views_1h": 3
+     "views_1h": 17
     }
    },
    "instagram": {
