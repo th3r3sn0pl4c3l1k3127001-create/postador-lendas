@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-08T14:56:54-03:00",
+ "gerado_em": "2026-12-08T15:06:55-03:00",
  "proxima_execucao": "2026-12-08T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-08T15:01:58+00:00",
@@ -15,7 +15,7 @@
    }
   }
  },
- "metricas_em": "2026-12-08T17:56:37+00:00",
+ "metricas_em": "2026-12-08T18:06:37+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -61,13 +61,13 @@
     "em": "2026-12-04T10:01:52",
     "link": "https://youtube.com/shorts/21m5W_axWKE",
     "metricas": {
-     "views": 2439,
+     "views": 2441,
      "likes": 157,
      "comments": 5,
      "retencao": 53.5,
      "duracao_media": 36,
      "inscritos": 52,
-     "views_1h": 0
+     "views_1h": 2
     }
    },
    "instagram": {
@@ -175,13 +175,13 @@
     "em": "2026-12-05T17:00:31",
     "link": "https://youtube.com/shorts/S-TtUfvUmcQ",
     "metricas": {
-     "views": 59,
+     "views": 61,
      "likes": 7,
      "comments": 1,
      "retencao": 67.3,
      "duracao_media": 41,
      "inscritos": 0,
-     "views_1h": 0
+     "views_1h": 2
     }
    },
    "instagram": {
@@ -190,12 +190,12 @@
     "metricas": {
      "likes": 13,
      "comments": 1,
-     "views": 150,
+     "views": 152,
      "reach": 119,
      "shares": 2,
      "saved": 1,
      "duracao_media": 17.7,
-     "views_1h": 4
+     "views_1h": 5
     }
    },
    "tiktok": {
@@ -263,12 +263,12 @@
     "metricas": {
      "likes": 130,
      "comments": 1,
-     "views": 1326,
-     "reach": 1066,
-     "shares": 4,
+     "views": 1329,
+     "reach": 1068,
+     "shares": 29,
      "saved": 10,
      "duracao_media": 21.8,
-     "views_1h": 20
+     "views_1h": 19
     }
    },
    "tiktok": {
@@ -283,10 +283,10 @@
     "em": "2026-12-07T10:01:50",
     "link": "https://youtube.com/shorts/Q25RBWx3Gss",
     "metricas": {
-     "views": 1275,
+     "views": 1277,
      "likes": 81,
      "comments": 3,
-     "views_1h": 0
+     "views_1h": 2
     }
    },
    "instagram": {
@@ -343,10 +343,10 @@
     "em": "2026-12-08T10:01:08",
     "link": "https://youtube.com/shorts/tXW6bZxgsPI",
     "metricas": {
-     "views": 391,
-     "likes": 37,
+     "views": 433,
+     "likes": 38,
      "comments": 3,
-     "views_1h": 244
+     "views_1h": 257
     }
    },
    "instagram": {
