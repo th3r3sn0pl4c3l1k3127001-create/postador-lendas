@@ -1,12 +1,17 @@
 {
- "gerado_em": "2026-12-08T11:56:22-03:00",
- "proxima_execucao": "2026-12-08T12:00:00-03:00",
+ "gerado_em": "2026-12-08T12:01:58-03:00",
+ "proxima_execucao": "2026-12-08T19:00:00-03:00",
  "ultima_execucao": {
-  "em": "2026-12-08T12:02:14+00:00",
+  "em": "2026-12-08T15:01:58+00:00",
   "resultados": {
-   "instagram": {
+   "youtube": {
     "ok": true,
-    "item": "007_12_bloop"
+    "item": "010_04_la_llorona"
+   },
+   "instagram": {
+    "ok": false,
+    "item": "008_03_kuchisake_onna",
+    "erro": "upload: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"{\\\"success\\\":false,\\\"error\\\":{\\\"message\\\":\\\"The ig container is not in the status to upload a video\\\"}}\"}}"
    }
   }
  },
@@ -285,7 +290,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-08T12:00:00-03:00"
+    "previsto": "2026-12-08T15:30:00-03:00"
    },
    "tiktok": {
     "em": "2026-12-02T01:52:29+00:00",
@@ -315,7 +320,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-08T15:30:00-03:00"
+    "previsto": "2026-12-08T19:00:00-03:00"
    },
    "tiktok": {
     "em": "2026-12-06T00:02:13+00:00",
@@ -335,10 +340,11 @@
    "titulo": "Se ouvir esse choro à noite… CORRA 😭",
    "capa": "capas/010_04_la_llorona.jpg",
    "youtube": {
-    "previsto": "2026-12-08T12:00:00-03:00"
+    "em": "2026-12-08T10:01:08",
+    "link": "https://youtube.com/shorts/tXW6bZxgsPI"
    },
    "instagram": {
-    "previsto": "2026-12-08T19:00:00-03:00"
+    "previsto": "2026-12-08T22:00:00-03:00"
    },
    "tiktok": {
     "em": "2026-12-03T02:48:04+00:00",
@@ -361,7 +367,7 @@
     "previsto": "2026-12-08T19:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-08T22:00:00-03:00"
+    "previsto": "2026-12-09T09:00:00-03:00"
    },
    "tiktok": {
     "manual": true
