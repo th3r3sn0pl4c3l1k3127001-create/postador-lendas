@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-08T20:48:18-03:00",
+ "gerado_em": "2026-12-08T20:52:46-03:00",
  "proxima_execucao": "2026-12-09T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-08T22:02:44+00:00",
@@ -7,11 +7,6 @@
    "youtube": {
     "ok": true,
     "item": "011_09_curupira"
-   },
-   "instagram": {
-    "ok": false,
-    "item": "009_08_saci",
-    "erro": "upload: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
    }
   }
  },
