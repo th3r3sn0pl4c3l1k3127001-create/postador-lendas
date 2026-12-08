@@ -1,16 +1,13 @@
 {
- "gerado_em": "2026-12-07T22:04:00-03:00",
+ "gerado_em": "2026-12-07T22:04:10-03:00",
  "proxima_execucao": "2026-12-08T12:00:00-03:00",
  "ultima_execucao": {
-  "em": "2026-12-07T22:02:12+00:00",
+  "em": "2026-12-08T01:04:10+00:00",
   "resultados": {
-   "youtube": {
-    "ok": true,
-    "item": "009_08_saci"
-   },
    "instagram": {
-    "ok": true,
-    "item": "006_05_homem_do_saco"
+    "ok": false,
+    "item": "007_12_bloop",
+    "erro": "upload: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"{\\\"success\\\":false,\\\"error\\\":{\\\"message\\\":\\\"The ig container is not in the status to upload a video\\\"}}\"}}"
    }
   }
  },
