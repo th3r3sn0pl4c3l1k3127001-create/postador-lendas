@@ -426,7 +426,7 @@ function vHome(){
   return `<div class="filtros"><span class="sm mu">Período</span>${filtroPer()}</div>
   <div class="g kpis">
    ${kpi(`Views em ${S.per} dias`,fmt(noPer),delta==null?'todas as redes, todos os canais':`<span class="${delta>=0?'up':'down'}">${delta>=0?'▲':'▼'} ${Math.abs(delta)}%</span> vs ${S.per} dias anteriores`)}
-   ${kpi('Views nas últimas 24h',fmt(g24),'YouTube + Instagram')}
+   ${kpi('Views nas últimas 24h',fmt(g24),'YouTube Shorts')}
    ${kpi('Views totais',fmt(tv),`${D.canais.filter(c=>c.tem_dados).length} canais com dados`)}
    ${kpi('Shorts publicados',posts,`${D.canais.reduce((a,c)=>a+(c.fila_n||0),0)} na fila`)}
    ${kpi('Próximo post',prox?hm(prox.t):'–',prox?`${esc(prox.c.nome)} · ${until(prox.t)}`:'nada agendado')}
