@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-09T13:45:48-03:00",
+ "gerado_em": "2026-12-09T13:55:56-03:00",
  "proxima_execucao": "2026-12-09T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-09T15:02:17+00:00",
@@ -10,10 +10,8 @@
    }
   }
  },
- "metricas_em": "2026-12-09T16:45:34+00:00",
- "metricas_erros": {
-  "tiktok": "ERROR: [tiktok:user] lendas_urbanas7: Unable to extract secondary user ID. If you are able to get the channel_id from a video posted by this user, try using \"tiktokuser:channel_id\" as the input URL (r"
- },
+ "metricas_em": "2026-12-09T16:55:40+00:00",
+ "metricas_erros": {},
  "itens": [
   {
    "nome": "001_14_exorcista_real",
@@ -192,7 +190,7 @@
      "shares": 3,
      "saved": 1,
      "duracao_media": 17.0,
-     "views_1h": 1
+     "views_1h": 0
     }
    },
    "tiktok": {
@@ -299,7 +297,7 @@
      "likes": 20,
      "comments": 1,
      "views": 261,
-     "reach": 210,
+     "reach": 211,
      "shares": 5,
      "saved": 1,
      "duracao_media": 19.6,
@@ -408,10 +406,10 @@
     "em": "2026-12-09T10:02:16",
     "link": "https://youtube.com/shorts/H-4oC1kUHrA",
     "metricas": {
-     "views": 136,
-     "likes": 10,
+     "views": 146,
+     "likes": 11,
      "comments": 2,
-     "views_1h": 82
+     "views_1h": 73
     }
    },
    "instagram": {
