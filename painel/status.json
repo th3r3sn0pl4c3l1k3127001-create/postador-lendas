@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-09T19:01:12-03:00",
+ "gerado_em": "2026-12-09T19:07:32-03:00",
  "proxima_execucao": "2026-12-10T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-09T22:01:12+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-09T21:57:15+00:00",
+ "metricas_em": "2026-12-09T22:07:15+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -431,7 +431,13 @@
    "capa": "capas/013_01_loira_do_banheiro.jpg",
    "youtube": {
     "em": "2026-12-09T17:01:11",
-    "link": "https://youtube.com/shorts/wx6dGjMy9ac"
+    "link": "https://youtube.com/shorts/wx6dGjMy9ac",
+    "metricas": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "views_1h": 0
+    }
    },
    "instagram": {
     "previsto": "2026-12-10T19:00:00-03:00"
