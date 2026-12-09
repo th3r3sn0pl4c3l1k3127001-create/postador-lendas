@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-09T08:54:03-03:00",
+ "gerado_em": "2026-12-09T09:04:03-03:00",
  "proxima_execucao": "2026-12-09T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-08T22:02:44+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-09T11:53:48+00:00",
+ "metricas_em": "2026-12-09T12:03:48+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -249,13 +249,13 @@
     "em": "2026-12-06T17:00:21",
     "link": "https://youtube.com/shorts/IDYOH7qZSt8",
     "metricas": {
-     "views": 841,
-     "likes": 72,
+     "views": 842,
+     "likes": 73,
      "comments": 1,
      "retencao": 56.2,
      "duracao_media": 38,
      "inscritos": 9,
-     "views_1h": 0
+     "views_1h": 1
     }
    },
    "instagram": {
@@ -296,12 +296,12 @@
     "metricas": {
      "likes": 19,
      "comments": 1,
-     "views": 249,
+     "views": 251,
      "reach": 201,
      "shares": 5,
      "saved": 1,
      "duracao_media": 20.1,
-     "views_1h": 0
+     "views_1h": 2
     }
    },
    "tiktok": {
@@ -332,7 +332,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-09T09:00:00-03:00"
+    "previsto": "2026-12-09T12:00:00-03:00"
    },
    "tiktok": {
     "em": "2026-12-06T00:02:13+00:00",
@@ -355,14 +355,14 @@
     "em": "2026-12-08T10:01:08",
     "link": "https://youtube.com/shorts/tXW6bZxgsPI",
     "metricas": {
-     "views": 942,
-     "likes": 56,
+     "views": 944,
+     "likes": 57,
      "comments": 3,
-     "views_1h": 4
+     "views_1h": 6
     }
    },
    "instagram": {
-    "previsto": "2026-12-09T12:00:00-03:00"
+    "previsto": "2026-12-09T15:30:00-03:00"
    },
    "tiktok": {
     "em": "2026-12-03T02:48:04+00:00",
@@ -392,7 +392,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-09T15:30:00-03:00"
+    "previsto": "2026-12-09T19:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -406,7 +406,7 @@
     "previsto": "2026-12-09T12:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-09T19:00:00-03:00"
+    "previsto": "2026-12-09T22:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -420,7 +420,7 @@
     "previsto": "2026-12-09T19:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-09T22:00:00-03:00"
+    "previsto": "2026-12-10T09:00:00-03:00"
    },
    "tiktok": {
     "manual": true
