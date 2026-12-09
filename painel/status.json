@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-09T14:26:04-03:00",
+ "gerado_em": "2026-12-09T14:36:07-03:00",
  "proxima_execucao": "2026-12-09T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-09T15:02:17+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-09T17:25:48+00:00",
+ "metricas_em": "2026-12-09T17:35:50+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -100,13 +100,13 @@
     "em": "2026-12-04T17:01:52",
     "link": "https://youtube.com/shorts/V9hBGpSqqsM",
     "metricas": {
-     "views": 613,
+     "views": 611,
      "likes": 37,
      "comments": 1,
      "retencao": 46.0,
      "duracao_media": 34,
      "inscritos": 7,
-     "views_1h": 0
+     "views_1h": -2
     }
    },
    "instagram": {
@@ -355,10 +355,10 @@
     "em": "2026-12-08T10:01:08",
     "link": "https://youtube.com/shorts/tXW6bZxgsPI",
     "metricas": {
-     "views": 998,
-     "likes": 62,
+     "views": 1000,
+     "likes": 64,
      "comments": 3,
-     "views_1h": 13
+     "views_1h": 15
     }
    },
    "instagram": {
@@ -385,10 +385,10 @@
     "em": "2026-12-08T17:00:20",
     "link": "https://youtube.com/shorts/uBO3EcBDmEY",
     "metricas": {
-     "views": 180,
+     "views": 182,
      "likes": 15,
      "comments": 1,
-     "views_1h": 0
+     "views_1h": 2
     }
    },
    "instagram": {
@@ -406,10 +406,10 @@
     "em": "2026-12-09T10:02:16",
     "link": "https://youtube.com/shorts/H-4oC1kUHrA",
     "metricas": {
-     "views": 155,
+     "views": 157,
      "likes": 11,
      "comments": 2,
-     "views_1h": 46
+     "views_1h": 32
     }
    },
    "instagram": {
@@ -454,6 +454,90 @@
      "saved": 0,
      "views_1h": 0
     }
+   }
+  },
+  {
+   "nome": "015_15_gato_natal",
+   "titulo": "Se não ganhar roupa nova no Natal… ESCONDE 🐈‍⬛😱",
+   "capa": "capas/015_15_gato_natal.jpg",
+   "youtube": {
+    "previsto": "2026-12-10T19:00:00-03:00"
+   },
+   "instagram": {
+    "previsto": "2026-12-10T19:00:00-03:00"
+   },
+   "tiktok": {
+    "manual": true
+   }
+  },
+  {
+   "nome": "016_16_dama_de_branco",
+   "titulo": "Se uma moça de branco pedir carona… NÃO PARA 👻🚛",
+   "capa": "capas/016_16_dama_de_branco.jpg",
+   "youtube": {
+    "previsto": "2026-12-11T12:00:00-03:00"
+   },
+   "instagram": {
+    "previsto": "2026-12-11T12:00:00-03:00"
+   },
+   "tiktok": {
+    "manual": true
+   }
+  },
+  {
+   "nome": "017_17_gryla",
+   "titulo": "Se fizer birra em dezembro… ELA OUVE 👹🎄",
+   "capa": "capas/017_17_gryla.jpg",
+   "youtube": {
+    "previsto": "2026-12-11T19:00:00-03:00"
+   },
+   "instagram": {
+    "previsto": "2026-12-11T19:00:00-03:00"
+   },
+   "tiktok": {
+    "manual": true
+   }
+  },
+  {
+   "nome": "018_18_aka_manto",
+   "titulo": "Se uma voz no banheiro perguntar a cor… NÃO RESPONDE 🧻😱",
+   "capa": "capas/018_18_aka_manto.jpg",
+   "youtube": {
+    "previsto": "2026-12-12T12:00:00-03:00"
+   },
+   "instagram": {
+    "previsto": "2026-12-12T12:00:00-03:00"
+   },
+   "tiktok": {
+    "manual": true
+   }
+  },
+  {
+   "nome": "019_19_mari_lwyd",
+   "titulo": "Se uma caveira de cavalo bater na porta… NÃO DEIXA ENTRAR 💀🐴",
+   "capa": "capas/019_19_mari_lwyd.jpg",
+   "youtube": {
+    "previsto": "2026-12-12T19:00:00-03:00"
+   },
+   "instagram": {
+    "previsto": "2026-12-12T19:00:00-03:00"
+   },
+   "tiktok": {
+    "manual": true
+   }
+  },
+  {
+   "nome": "020_20_mula_sem_cabeca",
+   "titulo": "Se ouvir galope numa quinta à noite… DEITA NO CHÃO 🔥🐴",
+   "capa": "capas/020_20_mula_sem_cabeca.jpg",
+   "youtube": {
+    "previsto": "2026-12-13T12:00:00-03:00"
+   },
+   "instagram": {
+    "previsto": "2026-12-13T12:00:00-03:00"
+   },
+   "tiktok": {
+    "manual": true
    }
   }
  ],
