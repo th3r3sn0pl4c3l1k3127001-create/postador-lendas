@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-09T12:35:17-03:00",
+ "gerado_em": "2026-12-09T12:45:25-03:00",
  "proxima_execucao": "2026-12-09T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-09T15:02:17+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-09T15:35:03+00:00",
+ "metricas_em": "2026-12-09T15:45:11+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -264,7 +264,7 @@
     "metricas": {
      "likes": 148,
      "comments": 1,
-     "views": 1440,
+     "views": 1441,
      "reach": 1157,
      "shares": 29,
      "saved": 10,
@@ -297,11 +297,11 @@
      "likes": 20,
      "comments": 1,
      "views": 260,
-     "reach": 209,
+     "reach": 210,
      "shares": 5,
      "saved": 1,
-     "duracao_media": 19.7,
-     "views_1h": 3
+     "duracao_media": 19.6,
+     "views_1h": 2
     }
    },
    "tiktok": {
@@ -355,10 +355,10 @@
     "em": "2026-12-08T10:01:08",
     "link": "https://youtube.com/shorts/tXW6bZxgsPI",
     "metricas": {
-     "views": 970,
-     "likes": 60,
+     "views": 984,
+     "likes": 61,
      "comments": 3,
-     "views_1h": 0
+     "views_1h": 14
     }
    },
    "instagram": {
@@ -406,8 +406,8 @@
     "em": "2026-12-09T10:02:16",
     "link": "https://youtube.com/shorts/H-4oC1kUHrA",
     "metricas": {
-     "views": 40,
-     "likes": 4,
+     "views": 54,
+     "likes": 6,
      "comments": 2,
      "views_1h": 0
     }
