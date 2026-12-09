@@ -1,748 +1,603 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Central de Canais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:dark;
-  --page:#0b0c0f;--s1:#14161b;--s2:#1b1e25;--s3:#232731;--bd:rgba(255,255,255,.08);
-  --tx:#efefef;--mu:#9c9c9c;--fa:#6b707c;--grid:#2a2e37;--base:#474b55;
-  --good:#0aac23;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d;--goodtx:#53c556;
-  --s-1:#338ced;--s-2:#e76624;--s-3:#00a888;--s-4:#d28e05;--s-5:#e24d8b;--s-6:#0aac23;--s-7:#9887ef;--s-8:#eb6263;
-  --r:14px;
+  --bg:#07090E; --card:rgba(255,255,255,.035); --card2:rgba(255,255,255,.06); --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.13);
+  --tx:#ECEEF5; --mu:#8C93A8; --mu2:#5D6478; --ok:#34D399; --warn:#FBBF24; --bad:#F87171; --info:#60A5FA; --acc:#8B5CF6;
+  --r:18px; --fn:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; --fd:'Space Grotesk','Inter',system-ui,sans-serif;
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--page);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:inherit}
-button{font:inherit;color:inherit}
-header{position:sticky;top:0;z-index:20;background:rgba(11,12,15,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
-.top{max-width:1240px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:16px}
-.brand{font-weight:750;font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:8px}
-.brand i{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--s-1),var(--s-3))}
-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
-nav::-webkit-scrollbar{display:none}
-nav a{padding:7px 11px;border-radius:9px;text-decoration:none;color:var(--mu);font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:7px}
-nav a:hover{background:var(--s2);color:var(--tx)}
-nav a.on{background:var(--s3);color:var(--tx)}
-.sw{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none;display:inline-block}
-.upd{color:var(--fa);font-size:12px;white-space:nowrap}
-main{max-width:1240px;margin:0 auto;padding:18px}
-h2{font-size:13px;margin:28px 0 10px;color:var(--mu);font-weight:650;letter-spacing:.2px}
-h2 small{font-weight:500;color:var(--fa);margin-left:6px}
-.g{display:grid;gap:12px}
-.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:16px}
-.mu{color:var(--mu)}.fa{color:var(--fa)}.sm{font-size:12px}.xs{font-size:11px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.sp{flex:1}
-.num{font-variant-numeric:tabular-nums}
-/* filtros */
-.filtros{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
-.seg{display:inline-flex;background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:3px}
-.seg button{background:none;border:0;border-radius:7px;padding:5px 11px;cursor:pointer;color:var(--mu);font-weight:600;font-size:13px}
-.seg button:hover{color:var(--tx)}
-.seg button.on{background:var(--s3);color:var(--tx)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--s1);color:var(--mu);font-weight:600;font-size:13px;cursor:pointer;text-decoration:none}
-.chip:hover{color:var(--tx)}
-.chip.on{background:var(--s3);color:var(--tx);border-color:rgba(255,255,255,.22)}
-/* KPIs */
-.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.kpi{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;min-height:96px}
-.kpi .l{color:var(--mu);font-size:12px;font-weight:600}
-.kpi .v{font-size:28px;font-weight:700;line-height:1.15;margin-top:6px;letter-spacing:-.3px}
-.kpi .v small{font-size:14px;color:var(--mu);font-weight:600;margin-left:3px}
-.kpi .d{font-size:12px;color:var(--mu);margin-top:4px}
-.up{color:var(--goodtx)}.down{color:#ff8a8d}
-/* cards de canal */
-.chs{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
-.ch{position:relative;cursor:pointer;transition:border-color .15s}
-.ch:hover{border-color:rgba(255,255,255,.18)}
-.ch:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--c)}
-.ch h3{margin:0;font-size:16px;font-weight:700}
-.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:650;padding:2px 7px;border-radius:6px;background:var(--s2);color:var(--mu);white-space:nowrap;text-decoration:none}
-a.tag:hover{color:var(--tx)}
-.st-ativo{color:var(--goodtx)}.st-teste{color:#84b9f3}.st-preparando,.st-planejado{color:#f5c451}.st-encerrado{color:#ff8a8d}
-.big{font-size:26px;font-weight:700;letter-spacing:-.3px}
-.split{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:end;margin:12px 0 4px}
-.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.mini div{background:var(--s2);border-radius:9px;padding:8px 10px}
-.mini b{display:block;font-size:16px}
-.mini span{font-size:11px;color:var(--mu)}
-.veredito{display:flex;align-items:center;gap:7px;font-weight:650;font-size:13px;margin-top:4px}
-.veredito .ic{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;color:#0b0b0b;font-weight:800;flex:none}
-/* listas */
-.list{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
-.li{display:flex;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--bd)}
-.li:first-child{border-top:0}
-.li .t{font-weight:700;min-width:44px}
-.li .ti{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar3{width:3px;align-self:stretch;border-radius:3px;background:var(--c);flex:none}
-.dayh{padding:8px 14px;background:var(--s2);font-size:12px;font-weight:700;color:var(--mu);border-top:1px solid var(--bd)}
-.dayh:first-child{border-top:0}
-.two{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
-@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi{padding:12px;min-height:0}.kpi .v{font-size:22px}main{padding:12px}.split{grid-template-columns:1fr}}
-@media(max-width:900px){.two{grid-template-columns:1fr}.hide-m{display:none!important}.chs{grid-template-columns:1fr}.upd{display:none}}
-/* gráficos */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--tx);font-family:var(--fn);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:
+  radial-gradient(1100px 600px at -10% -10%,rgba(139,92,246,.16),transparent 60%),
+  radial-gradient(900px 500px at 110% -5%,rgba(20,184,166,.11),transparent 60%),
+  radial-gradient(800px 600px at 50% 120%,rgba(59,130,246,.07),transparent 60%),var(--bg);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.num{font-family:var(--fd);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.mu{color:var(--mu)} .mu2{color:var(--mu2)}
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 16px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(12,15,23,.85),rgba(7,9,14,.7));backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 22px}
+.logo{width:36px;height:36px;border-radius:11px;background:conic-gradient(from 210deg,#8B5CF6,#14B8A6,#F59E0B,#EC4899,#8B5CF6);display:grid;place-items:center;box-shadow:0 6px 24px rgba(139,92,246,.35);flex:none}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--bg)}
+.brand b{font-family:var(--fd);font-size:16px;letter-spacing:-.01em;display:block}
+.brand span{font-size:11.5px;color:var(--mu)}
+.navg{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu2);padding:16px 10px 8px;font-weight:600}
+.nl{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:11px;color:#C4C9D8;font-weight:500;transition:.15s;position:relative}
+.nl:hover{background:var(--card2);color:var(--tx)}
+.nl.on{background:linear-gradient(90deg,rgba(139,92,246,.22),rgba(139,92,246,.04));color:#fff}
+.nl.on::before{content:'';position:absolute;left:-16px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--acc)}
+.nl svg{opacity:.85;flex:none}
+.nl .dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.04)}
+.nl .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nl .side{font-size:11.5px;color:var(--mu);font-family:var(--fd)}
+.nl.on .side{color:#d8d2ff}
+main{min-width:0;padding:26px 34px 60px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.top h1{font-family:var(--fd);font-size:27px;letter-spacing:-.025em;font-weight:600}
+.top .sub{color:var(--mu);font-size:13px;margin-top:2px}
+.top .grow{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12px;color:#C9CEDC;white-space:nowrap}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pu 2s infinite}
+.pulse.old{background:var(--warn);animation:none}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.seg{display:inline-flex;padding:3px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.seg button{padding:6px 12px;border-radius:9px;font-size:12.5px;color:var(--mu);font-weight:500;transition:.15s}
+.seg button.on{background:rgba(255,255,255,.1);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
+.seg button:hover:not(.on){color:var(--tx)}
+.grid{display:grid;gap:16px}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;position:relative;overflow:hidden;backdrop-filter:blur(8px)}
+.card h3{font-size:13.5px;font-weight:600;letter-spacing:-.005em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 small{font-weight:400;color:var(--mu);font-size:12px}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ch .grow{flex:1}
+.sec{margin:28px 0 14px;display:flex;align-items:baseline;gap:10px}
+.sec h2{font-family:var(--fd);font-size:18px;font-weight:600;letter-spacing:-.015em}
+.sec span{color:var(--mu);font-size:12.5px}
+.kpi .l{color:var(--mu);font-size:12px;font-weight:500}
+.kpi .v{font-family:var(--fd);font-size:30px;font-weight:600;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;color:var(--mu);position:relative;z-index:1}
+.kpi .spark{position:absolute;right:14px;top:14px;opacity:.95}
+.up{color:var(--ok)} .dn{color:var(--bad)}
+.delta{display:inline-flex;align-items:center;gap:3px;font-weight:600;font-size:12px;padding:1px 7px;border-radius:999px}
+.delta.up{background:rgba(52,211,153,.12)} .delta.dn{background:rgba(248,113,113,.12)} .delta.eq{background:rgba(255,255,255,.07);color:var(--mu)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#C3C8D6}
+.legend span{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;transition:.15s}
+.legend span.off{opacity:.35}
+.legend i{width:10px;height:10px;border-radius:3px;background:var(--c)}
 .chart{width:100%;position:relative}
-.chart svg{display:block;max-width:none;overflow:visible}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin:0 0 8px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.lk{width:14px;height:2.5px;border-radius:2px;background:var(--c);display:inline-block}
-.bk{width:10px;height:10px;border-radius:3px;background:var(--c);display:inline-block}
-.ax text{fill:var(--mu);font-size:11px;font-variant-numeric:tabular-nums}
-.chead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.chead h3{margin:0;font-size:14px;font-weight:700}
-.chead .sp{flex:1}
-details.tv{margin-top:10px}
-details.tv summary{cursor:pointer;color:var(--fa);font-size:12px;list-style:none;display:inline-flex;gap:6px;align-items:center}
-details.tv summary::-webkit-details-marker{display:none}
-details.tv summary:before{content:"▸";font-size:10px}
-details.tv[open] summary:before{content:"▾"}
-details.tv summary:hover{color:var(--tx)}
-/* tooltip */
-#tip{position:fixed;z-index:50;pointer-events:none;background:#1f232b;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 11px;font-size:12px;box-shadow:0 8px 28px rgba(0,0,0,.5);max-width:300px;opacity:0;transition:opacity .08s}
-#tip.on{opacity:1}
-#tip .h{color:var(--mu);margin-bottom:5px;font-weight:600}
-#tip .r{display:flex;align-items:center;gap:8px;line-height:1.7}
-#tip .r b{font-variant-numeric:tabular-nums;min-width:44px}
-#tip .r .n{color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tip .lk{flex:none}
-.hit{cursor:pointer}
-.hit:hover,.hit:focus{opacity:.82;outline:none}
-/* tabela */
-.tblw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd);background:var(--s1)}
-table{width:100%;border-collapse:collapse}
-th,td{padding:9px 10px;border-top:1px solid var(--bd);text-align:left;vertical-align:middle}
-thead th{border-top:0;color:var(--mu);font-size:12px;font-weight:650;white-space:nowrap;position:sticky;top:0;background:var(--s1)}
-th[data-k]{cursor:pointer;user-select:none}
-th[data-k]:hover{color:var(--tx)}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cap{width:36px;height:64px;object-fit:cover;border-radius:6px;background:var(--s2);display:block}
-.ib{display:flex;align-items:center;gap:8px;justify-content:flex-end}
-.ib i{height:6px;border-radius:3px;background:var(--c);display:block}
-.ib .tr{width:70px;display:flex;justify-content:flex-start}
-.empty{padding:26px;text-align:center;color:var(--mu);background:var(--s1);border:1px dashed rgba(255,255,255,.12);border-radius:var(--r)}
-/* hoje */
-.ph{display:flex;gap:12px;padding:12px 0 2px;border-top:1px solid var(--bd);margin-top:12px}
-.ph .pb{flex:1;min-width:0}
-.ph .pt{font-weight:650;line-height:1.3}
-.ph.fut{opacity:.75}
-.ph .big{font-size:24px}
-/* calendário */
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.cal .wd{font-size:11px;font-weight:700;color:var(--fa);text-transform:uppercase;letter-spacing:.6px;padding:0 4px}
-.day{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:8px;min-height:128px;display:flex;flex-direction:column;gap:5px}
-.day.pas{background:#111318}
-.day.hoje{border-color:var(--s-1);box-shadow:0 0 0 1px var(--s-1) inset}
-.day .dn{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mu)}
-.day.hoje .dn{color:var(--tx)}
-.day .dn em{font-style:normal;font-size:10px;background:var(--s-1);color:#fff;border-radius:5px;padding:1px 5px}
-.ev{display:flex;gap:7px;padding:6px 7px;border-radius:8px;background:var(--s2);font-size:12px;line-height:1.3;cursor:default;position:relative}
-.ev:before{content:"";width:3px;border-radius:3px;background:var(--c);flex:none}
-.ev .eh{font-weight:700;font-variant-numeric:tabular-nums}
-.ev .et{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ev .em{font-size:11px;color:var(--mu);margin-top:2px}
-.ev.feito{opacity:.72}
-.ev.feito .eh:after{content:" ✓";color:var(--goodtx)}
-.pf{font-size:10px;font-weight:750;color:var(--mu);border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:0 3px;margin-left:3px}
-@media(max-width:900px){
-  .cal{grid-template-columns:1fr}.cal .wd{display:none}
-  .day{min-height:0}.day.vazio{display:none}
+.chart svg{display:block;overflow:visible}
+.ax text{fill:var(--mu2);font-size:11px;font-family:var(--fn)}
+.ax line{stroke:rgba(255,255,255,.06)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.08);color:#D5D9E5}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.ativo{color:var(--ok);background:rgba(52,211,153,.1)} .st.teste{color:var(--warn);background:rgba(251,191,36,.1)} .st.planejado,.st.pausado{color:var(--mu);background:rgba(255,255,255,.06)} .st.encerrado{color:var(--bad);background:rgba(248,113,113,.1)}
+.cc{cursor:pointer;transition:transform .18s,border-color .18s,background .18s;padding:0}
+.cc:hover{transform:translateY(-2px);border-color:var(--line2);background:rgba(255,255,255,.05)}
+.cc .hd{padding:16px 18px 12px;display:flex;gap:12px;align-items:flex-start;position:relative}
+.cc .hd::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--c),transparent 70%);opacity:.16}
+.av{width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-family:var(--fd);font-weight:700;font-size:16px;background:var(--c);color:#0b0b10;flex:none;box-shadow:0 8px 24px -8px var(--c);position:relative}
+.cc .nm{font-weight:600;font-size:14.5px;line-height:1.25;position:relative}
+.cc .meta{font-size:11.5px;color:var(--mu);margin-top:3px;position:relative}
+.cc .bd{padding:4px 18px 16px}
+.cc .row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.cc .big{font-family:var(--fd);font-size:28px;font-weight:600;letter-spacing:-.03em}
+.cc .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.cc .mini div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:11px;padding:7px 9px}
+.cc .mini b{display:block;font-family:var(--fd);font-size:15px;font-weight:600}
+.cc .mini span{font-size:10.5px;color:var(--mu)}
+.cc .ft{border-top:1px solid var(--line);padding:10px 18px;font-size:12px;color:var(--mu);display:flex;justify-content:space-between;gap:8px}
+.warnline{color:var(--warn)} .badline{color:var(--bad)}
+.regua{margin-top:12px}
+.regua .lab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu);margin-bottom:6px}
+.regua .lab b{color:var(--tx);font-weight:600}
+.verd{font-size:12px;margin-top:6px;font-weight:500}
+.verd.pivotar{color:var(--bad)} .verd.iterar{color:var(--warn)} .verd.dobrar{color:var(--ok)} .verd.coletando{color:var(--mu)}
+.vl{display:flex;flex-direction:column}
+.vi{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.vi:last-child{border-bottom:0}
+.th{width:40px;height:60px;border-radius:9px;object-fit:cover;background:#151927;flex:none;border:1px solid var(--line)}
+.th.sm{width:30px;height:44px;border-radius:7px}
+.vi .tt{flex:1;min-width:0}
+.vi .tt b{display:block;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vi .tt span{font-size:11.5px;color:var(--mu)}
+.vi .vv{text-align:right;font-family:var(--fd);font-weight:600;font-size:15px;white-space:nowrap}
+.vi .vv small{display:block;font-family:var(--fn);font-weight:500;font-size:11px}
+.cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu2);font-weight:600;text-align:right;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th.on{color:var(--tx)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr:hover td{background:rgba(255,255,255,.025)}
+.tbl td.t{text-align:left;white-space:normal}
+.tbl .vid{display:flex;align-items:center;gap:10px;min-width:260px}
+.tbl .vid b{font-weight:500;display:block;max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl .vid span{font-size:11.5px;color:var(--mu)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.chip.g{color:var(--ok);background:rgba(52,211,153,.1)} .chip.r{color:var(--bad);background:rgba(248,113,113,.1)} .chip.n{color:var(--mu);background:rgba(255,255,255,.06)} .chip.y{color:var(--warn);background:rgba(251,191,36,.1)}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden;min-width:60px;margin-top:5px}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--c,var(--acc))}
+.fchips{display:flex;flex-wrap:wrap;gap:7px}
+.fchip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;color:#C9CEDC;transition:.15s}
+.fchip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.fchip.off{opacity:.4}
+.fchip:hover{border-color:var(--line2)}
+.search{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 12px;color:var(--tx);font:inherit;min-width:220px;outline:none}
+.search:focus{border-color:rgba(139,92,246,.6)}
+.calhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.calhd h2{font-family:var(--fd);font-size:22px;font-weight:600;letter-spacing:-.02em;min-width:220px}
+.ib{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);transition:.15s}
+.ib:hover{border-color:var(--line2);background:var(--card2)}
+.btn{padding:8px 13px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:500;transition:.15s}
+.btn:hover{border-color:var(--line2);background:var(--card2)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.cal .wd{padding:10px 12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu2);font-weight:600;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.day{min-height:124px;padding:8px 8px 6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;position:relative;transition:background .15s;display:flex;flex-direction:column;gap:4px;min-width:0}
+.day:nth-child(7n){border-right:0}
+.day:hover{background:rgba(255,255,255,.03)}
+.day.out{opacity:.38}
+.day.sel{background:rgba(139,92,246,.1);box-shadow:inset 0 0 0 1.5px rgba(139,92,246,.55)}
+.day .dn{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:#C9CEDC}
+.day .dn b{width:24px;height:24px;display:grid;place-items:center;border-radius:8px;font-family:var(--fd)}
+.day.today .dn b{background:var(--acc);color:#fff;box-shadow:0 4px 14px -2px rgba(139,92,246,.6)}
+.day .vw{font-size:10.5px;color:var(--ok);font-family:var(--fd)}
+.heat{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#8B5CF6,#14B8A6);opacity:var(--h,0)}
+.ev{display:flex;align-items:center;gap:5px;font-size:11px;padding:3px 6px;border-radius:7px;background:color-mix(in srgb,var(--c) 14%,transparent);border-left:2.5px solid var(--c);white-space:nowrap;overflow:hidden;color:#E3E6EF}
+.ev .tm{font-family:var(--fd);font-weight:600;opacity:.85;flex:none}
+.ev .ti{overflow:hidden;text-overflow:ellipsis}
+.ev.agendado{background:transparent;border:1px dashed color-mix(in srgb,var(--c) 60%,transparent);border-left:2.5px solid var(--c)}
+.ev.atrasado{border-left-color:var(--bad);background:rgba(248,113,113,.12)}
+.more{font-size:10.5px;color:var(--mu);padding-left:4px}
+.gap{font-size:10px;color:rgba(251,191,36,.7);padding-left:3px}
+.calwrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.drawer{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.dsec{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu2);font-weight:600;margin:16px 0 8px}
+.ecard{display:flex;gap:11px;padding:10px;border-radius:13px;background:rgba(255,255,255,.03);border:1px solid var(--line);margin-bottom:8px;align-items:center}
+.ecard .tt{flex:1;min-width:0}
+.ecard b{display:block;font-size:12.5px;font-weight:500;line-height:1.3}
+.ecard span{font-size:11.5px;color:var(--mu)}
+.week{display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.week .wh{padding:10px 8px;font-size:11.5px;color:var(--mu);border-bottom:1px solid var(--line);text-align:center;font-weight:600;cursor:pointer}
+.week .wh b{display:block;font-family:var(--fd);font-size:18px;color:var(--tx)}
+.week .wh.today b{color:#c4b5fd}
+.week .hr{font-size:10.5px;color:var(--mu2);text-align:right;padding:0 8px;height:46px;border-bottom:1px solid var(--line)}
+.week .col{position:relative;border-left:1px solid var(--line)}
+.week .slot{height:46px;border-bottom:1px solid var(--line)}
+.week .wev{position:absolute;left:4px;right:4px;border-radius:8px;padding:4px 6px;font-size:10.5px;line-height:1.25;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,#0c0f17);border-left:3px solid var(--c);cursor:pointer}
+.week .wev.agendado{background:color-mix(in srgb,var(--c) 9%,#0c0f17);border:1px dashed color-mix(in srgb,var(--c) 55%,transparent);border-left:3px solid var(--c)}
+.week .wev.atrasado{border-left-color:var(--bad)}
+.nowline{position:absolute;left:0;right:0;height:2px;background:var(--bad);z-index:3}
+.nowline::before{content:'';position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.lane{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.lane:last-child{border-bottom:0}
+.lane .ln{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;min-width:0}
+.lane .ln span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{position:relative;height:30px;border-radius:9px;background:rgba(255,255,255,.025)}
+.tk{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--c);color:#0b0b10;box-shadow:0 0 0 3px var(--bg),0 4px 14px -4px var(--c);cursor:pointer}
+.tk.agendado{background:var(--bg);color:var(--c);border:2px dashed var(--c)}
+.tk.atrasado{background:var(--bad);color:#fff}
+.hours{position:relative;height:18px;margin-left:202px}
+.hours span{position:absolute;transform:translateX(-50%);font-size:10.5px;color:var(--mu2)}
+.hero{border-radius:24px;padding:26px 28px;position:relative;overflow:hidden;border:1px solid var(--line);margin-bottom:18px;background:var(--card)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(600px 260px at 0% 0%,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%),radial-gradient(500px 300px at 100% 100%,color-mix(in srgb,var(--c) 18%,transparent),transparent 70%);opacity:.75}
+.hero>*{position:relative}
+.hero .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nl .dot.img{width:22px;height:22px;margin:-6px 0;background-size:cover;background-position:center;box-shadow:0 0 0 2px var(--c)}
+.hero .av{width:72px;height:72px;box-shadow:0 0 0 3px var(--c),0 14px 40px -12px var(--c);font-size:24px;box-shadow:0 14px 40px -12px var(--c)}
+.hero h1{font-family:var(--fd);font-size:28px;letter-spacing:-.025em;font-weight:600}
+.hero .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;color:#C9CEDC;font-size:12.5px}
+.hero .note{margin-top:14px;font-size:12.5px;color:#C2C7D6;max-width:900px;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hero .grow{flex:1}
+.lnk{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid var(--line2);font-weight:500;font-size:12.5px}
+.lnk:hover{background:rgba(255,255,255,.13)}
+.empty{padding:34px 10px;text-align:center;color:var(--mu);font-size:13px}
+.empty b{display:block;color:var(--tx);font-size:14px;margin-bottom:4px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:rgba(14,17,26,.96);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:12px;min-width:150px;max-width:320px;box-shadow:0 18px 50px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#tip.on{opacity:1;transform:none}
+#tip .h{font-weight:600;margin-bottom:6px;color:#fff}
+#tip .r{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:1.5px 0;color:#C9CEDC}
+#tip .r span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tip .r i{width:8px;height:8px;border-radius:2px;background:var(--c);display:inline-block;margin-right:6px}
+#tip .r b{font-family:var(--fd);color:#fff;font-weight:600}
+#tip .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:dr 1.1s cubic-bezier(.4,.1,.2,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.grow-up{transform-origin:bottom;transform-box:fill-box;animation:gu .7s cubic-bezier(.3,.8,.3,1) both}
+@keyframes gu{from{transform:scaleY(0)}}
+.fade{animation:fd .35s ease both}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+.skel{height:260px;border-radius:var(--r);background:linear-gradient(90deg,rgba(255,255,255,.03),rgba(255,255,255,.06),rgba(255,255,255,.03));background-size:200% 100%;animation:sk 1.4s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media (max-width:1280px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.calwrap{grid-template-columns:1fr}.drawer{position:static;max-height:none}}
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr} aside{position:sticky;height:auto;z-index:20;padding:10px 12px;display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);align-items:center}
+  .brand{padding:0 8px 0 0}.brand div{display:none}.navg{display:none}.nl{flex:none;padding:7px 10px}.nl.on::before{display:none}.nl .side{display:none}
+  main{padding:18px 14px 50px}.g4,.g3,.g2,.g21{grid-template-columns:1fr}.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .day{min-height:84px}.ev .ti{display:none}.lane{grid-template-columns:110px 1fr}.hours{margin-left:122px}.tbl .vid b{max-width:200px}
 }
 </style>
 </head>
 <body>
-<header><div class="top">
-  <div class="brand"><i></i>Central de Canais</div>
-  <nav id="nav"></nav>
-  <div class="upd" id="upd"></div>
-</div></header>
-<main id="app"><div class="empty">Carregando…</div></main>
-<div id="tip" role="tooltip"></div>
+<div class="shell">
+  <aside id="nav"></aside>
+  <main id="app"><div class="skel"></div></main>
+</div>
+<div id="tip"></div>
 <script>
-/* ---------- base ---------- */
-const PAL=['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263'];
-const PL={youtube:{k:'YT',n:'YouTube'},instagram:{k:'IG',n:'Instagram'},tiktok:{k:'TT',n:'TikTok'}};
-const PLCOR={youtube:PAL[0],instagram:PAL[1],tiktok:PAL[2]};
-const FLAG={pt:'🇧🇷',es:'🇪🇸',en:'🇺🇸'};
+'use strict';
+/* ============ utilidades ============ */
 const TZ='America/Sao_Paulo';
-let D=null,lastGen=null;
-const S={per:7,jan:72,dia:0,sortKey:'data',sortDir:-1};
-const fmt=n=>n==null||isNaN(n)?'–':Math.abs(n)>=1e6?(n/1e6).toFixed(1).replace('.',',')+' mi':Math.abs(n)>=1e4?Math.round(n/1e3)+' mil':Math.abs(n)>=1e3?(n/1e3).toFixed(1).replace('.',',')+' mil':String(Math.round(n));
-const full=n=>n==null?'–':Math.round(n).toLocaleString('pt-BR');
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dt=s=>new Date(s);
-const DIAS=['dom','seg','ter','qua','qui','sex','sáb'];
-const hm=d=>d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
-const dkey=d=>d.toLocaleDateString('sv-SE',{timeZone:TZ});
-const kDate=k=>new Date(k+'T15:00:00Z');
-const dm=k=>k.slice(8)+'/'+k.slice(5,7);
-const wd=k=>DIAS[new Date(k+'T12:00:00Z').getUTCDay()];
-const dlabel=d=>{const k=dkey(d),h=dkey(new Date()),a=dkey(new Date(Date.now()+864e5)),o=dkey(new Date(Date.now()-864e5));return (k===h?'hoje':k===a?'amanhã':k===o?'ontem':wd(k))+' '+dm(k)};
-const ago=s=>{const m=(Date.now()-dt(s))/6e4;return m<1?'agora':m<60?Math.round(m)+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' d'};
-const until=s=>{const m=(dt(s)-Date.now())/6e4;return m<0?'agora':m<60?'em '+Math.round(m)+' min':m<1440?'em '+Math.floor(m/60)+'h'+String(Math.round(m%60)).padStart(2,'0'):'em '+Math.round(m/1440)+' d'};
-const addDays=(k,n)=>dkey(new Date(kDate(k).getTime()+n*864e5));
-const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
-const cor=c=>PAL[Math.max(0,D.canais.indexOf(c))%8];
-const trunc=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s};
+const nf=new Intl.NumberFormat('pt-BR');
+function fmt(n,d=1){if(n==null||isNaN(n))return '–';const a=Math.abs(n);
+  if(a>=1e6)return (n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:d})+' mi';
+  if(a>=1e4)return (n/1e3).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil';
+  if(a>=1e3)return (n/1e3).toLocaleString('pt-BR',{maximumFractionDigits:d})+' mil';
+  return nf.format(Math.round(n))}
+const pct=(n,d=1)=>n==null||isNaN(n)?'–':n.toLocaleString('pt-BR',{maximumFractionDigits:d})+'%';
+const dkFmt=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'});
+const hmFmt=new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false});
+const dk=d=>dkFmt.format(d);
+const hm=d=>hmFmt.format(d);
+const td=s=>new Date(s);
+const kd=k=>new Date(k+'T12:00:00-03:00');
+const addD=(k,n)=>{const d=kd(k);d.setUTCDate(d.getUTCDate()+n);return dk(d)};
+const hourBRT=d=>{const [h,m]=hm(d).split(':').map(Number);return h+m/60};
+const WD=['dom','seg','ter','qua','qui','sex','sáb'];
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const wd=k=>WD[kd(k).getUTCDay()];
+const dshort=k=>`${k.slice(8)}/${k.slice(5,7)}`;
+const today=()=>dk(new Date());
+function dayLabel(k){const t=today();if(k===t)return 'hoje';if(k===addD(t,1))return 'amanhã';if(k===addD(t,-1))return 'ontem';return `${wd(k)} ${dshort(k)}`}
+function rel(t){const s=(td(t)-Date.now())/1000,a=Math.abs(s);let x;
+  if(a<60)return 'agora';if(a<3600)x=Math.round(a/60)+' min';else if(a<86400){const h=Math.floor(a/3600),m=Math.round(a%3600/60);x=h+'h'+String(m).padStart(2,'0')}else x=Math.round(a/86400)+' d';
+  return s>0?'em '+x:'há '+x}
+const range=n=>{const t=today();return Array.from({length:n},(_,i)=>addD(t,i-n+1))};
+const ini=n=>(n||'?').replace(/[¿¡?…!.,]/g,'').trim().split(/\s+/).filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+const LANG={pt:'PT',es:'ES',en:'EN'};
+const avImg=c=>c.avatar?`<img src="${esc(c.avatar)}" alt="" onerror="this.remove()">`:'';
+const statusTxt={ativo:'ativo',teste:'em teste',planejado:'planejado',pausado:'pausado',encerrado:'encerrado'};
+const median=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 
-/* ---------- tooltip (conteúdo sempre via textContent) ---------- */
-const TIP=document.getElementById('tip');
-function tipShow(ev,head,rows){
-  TIP.replaceChildren();
-  if(head){const h=document.createElement('div');h.className='h';h.textContent=head;TIP.append(h)}
-  for(const r of rows){const d=document.createElement('div');d.className='r';
-    if(r.c){const k=document.createElement('span');k.className=r.box?'bk':'lk';k.style.setProperty('--c',r.c);d.append(k)}
-    const b=document.createElement('b');b.textContent=r.v;d.append(b);
-    if(r.n){const n=document.createElement('span');n.className='n';n.textContent=r.n;d.append(n)}
-    TIP.append(d)}
-  TIP.classList.add('on');tipMove(ev);
-}
-function tipMove(ev){
-  let x,y;
-  if(ev.clientX!=null&&!(ev.type==='focus'||ev.type==='focusin')){x=ev.clientX;y=ev.clientY}
-  else{const r=ev.target.getBoundingClientRect();x=r.left+r.width/2;y=r.top}
-  const w=TIP.offsetWidth,h=TIP.offsetHeight;
-  let l=x+14,t=y-h-12;
-  if(l+w>innerWidth-8)l=x-w-14;if(l<8)l=8;if(t<8)t=y+16;
-  TIP.style.left=l+'px';TIP.style.top=t+'px';
-}
-const tipHide=()=>TIP.classList.remove('on');
-/* marcas com data-tip="id" → TIPS[id] = [head, rows] */
-let TIPS=[];
-const tipId=(head,rows)=>(TIPS.push([head,rows]),TIPS.length-1);
-document.addEventListener('pointerover',e=>{const el=e.target.closest('[data-tip]');if(el){const t=TIPS[+el.dataset.tip];if(t)tipShow(e,t[0],t[1])}});
-document.addEventListener('pointermove',e=>{if(e.target.closest('[data-tip]'))tipMove(e)});
-document.addEventListener('pointerout',e=>{if(e.target.closest('[data-tip]'))tipHide()});
-document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el){const t=TIPS[+el.dataset.tip];if(t)tipShow(e,t[0],t[1])}});
-document.addEventListener('focusout',tipHide);
+/* ============ estado ============ */
+let D=null,lastGen=null;
+const S=Object.assign({per:7,calMode:'mes',calOff:[],vidSort:'views',vidDir:-1,vidOff:[],hide:[]},JSON.parse(localStorage.getItem('central_v2')||'{}'),{calMonth:null,calSel:null,vidQ:'',cvSort:'views',cvDir:-1});
+const save=()=>localStorage.setItem('central_v2',JSON.stringify({per:S.per,calMode:S.calMode,calOff:S.calOff,vidSort:S.vidSort,vidDir:S.vidDir,vidOff:S.vidOff,hide:S.hide}));
+const canal=id=>D.canais.find(c=>c.id===id)||{id,nome:id,cor:'#888'};
+const comDados=()=>D.canais.filter(c=>c.tem_dados);
+const cor=c=>c.cor||'#8B5CF6';
+const K=c=>c.kpis||{total:0,v24h:0,v7d:0,v7d_ant:0,publicados:0,media:0,likes:0,comentarios:0,melhor:0};
+const yts=c=>(c.itens||[]).filter(i=>i.youtube&&i.youtube.em);
+const winSum=(c,days)=>days.reduce((a,k)=>a+((c.diario||{})[k]||0),0);
 
-/* ---------- escalas ---------- */
-function nice(max,n=4){
-  if(!(max>0))return [0,1];
-  const raw=max/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;
-  const st=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p,out=[];
-  for(let v=0;v<=max+st*0.001;v+=st)out.push(v);
-  if(out[out.length-1]<max)out.push(out[out.length-1]+st);
-  return out;
-}
-const rtop=(x,y,w,h,r)=>{r=Math.min(r,w/2,h);return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`};
-const rright=(x,y,w,h,r)=>{r=Math.min(r,h/2,w);return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`};
+/* ============ tooltip ============ */
+const tip=$('#tip');
+function showTip(e,head,rows,tot){tip.innerHTML=`<div class="h">${head}</div>`+rows.map(r=>`<div class="r"><span>${r.c?`<i style="--c:${r.c}"></i>`:''}${esc(r.l)}</span><b>${r.v}</b></div>`).join('')+(tot?`<div class="r tot"><span>${tot[0]}</span><b>${tot[1]}</b></div>`:'');tip.classList.add('on');moveTip(e)}
+function moveTip(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px'}
+const hideTip=()=>tip.classList.remove('on');
 
-/* ---------- gráfico de linhas (crosshair + tooltip com todas as séries) ---------- */
-// series:[{nome,cor,pts:[[x,y]],larg?,fraco?}] ; xs: grade de x para o crosshair
-const CH={};let chartSeq=0;
-function lineChart(o){
-  const id='c'+(chartSeq++);CH[id]=o;
-  return `<div class="chart" data-chart="${id}" style="height:${o.h||240}px"></div>`;
-}
-function drawLine(el,o){
-  const W=el.clientWidth,H=o.h||240,m={l:46,r:o.rlab?118:14,t:10,b:26};
-  const iw=W-m.l-m.r,ih=H-m.t-m.b;
-  const all=o.series.flatMap(s=>s.pts);
-  if(!all.length){el.innerHTML='<div class="empty sm">Sem dados ainda</div>';return}
-  const x0=o.x0??Math.min(...all.map(p=>p[0])),x1=o.x1??Math.max(...all.map(p=>p[0]));
-  const ticksY=nice(Math.max(...all.map(p=>p[1]),1));const ymax=ticksY[ticksY.length-1];
-  const X=v=>m.l+(v-x0)/((x1-x0)||1)*iw,Y=v=>m.t+ih-v/ymax*ih;
-  let g='<g class="ax">';
-  for(const t of ticksY){g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t?'var(--grid)':'var(--base)'}" stroke-width="1"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${fmt(t)}</text>`}
-  for(const [v,l] of o.xticks(x0,x1,iw))g+=`<text x="${X(v)}" y="${H-6}" text-anchor="middle">${esc(l)}</text>`;
-  g+='</g>';
-  const path=s=>s.pts.filter(p=>p[0]>=x0&&p[0]<=x1).map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
-  let ls='';
-  for(const s of o.series.filter(s=>s.fraco))ls+=`<path d="${path(s)}" fill="none" stroke="${s.cor}" stroke-width="${s.larg||1.5}" stroke-linejoin="round" stroke-linecap="round" data-s="${esc(s.nome)}"/>`;
-  for(const s of o.series.filter(s=>!s.fraco)){
-    if(o.area&&o.series.length===1)ls+=`<path d="${path(s)}L${X(Math.min(x1,s.pts[s.pts.length-1][0]))},${Y(0)}L${X(Math.max(x0,s.pts[0][0]))},${Y(0)}Z" fill="${s.cor}" opacity=".12"/>`;
-    ls+=`<path d="${path(s)}" fill="none" stroke="${s.cor}" stroke-width="${s.larg||2}" stroke-linejoin="round" stroke-linecap="round"/>`;
-  }
-  // rótulos diretos no fim (seletivos, sem colisão)
-  let lab='';
-  if(o.rlab){
-    const ends=o.series.filter(s=>s.rotulo&&s.pts.length).map(s=>{const p=s.pts.filter(p=>p[0]<=x1).pop()||s.pts[0];return {s,x:X(p[0]),y:Y(p[1]),v:p[1]}}).sort((a,b)=>a.y-b.y);
-    for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<26)ends[i].y=ends[i-1].y+26;
-    const lim=m.t+ih-12;for(let i=ends.length-1;i>=0;i--){const mx=i===ends.length-1?lim:ends[i+1].y-26;if(ends[i].y>mx)ends[i].y=mx}
-    for(const e of ends){lab+=`<circle cx="${e.x}" cy="${Y(e.v)}" r="4" fill="${e.s.cor}" stroke="var(--s1)" stroke-width="2"/>
-      <text x="${m.l+iw+10}" y="${e.y-2}" fill="var(--tx)" font-size="12" font-weight="700">${esc(fmt(e.v))}</text>
-      <text x="${m.l+iw+10}" y="${e.y+11}" fill="var(--mu)" font-size="11">${esc(trunc(e.s.rotulo,17))}</text>`}
-  }
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(o.aria||'')}">${g}${ls}${lab}
-   <g class="hov" style="display:none"><line y1="${m.t}" y2="${m.t+ih}" stroke="var(--mu)" stroke-width="1"/><g class="dots"></g></g>
-   <rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" tabindex="0" aria-label="explorar valores"/></svg>`;
-  const svg=el.querySelector('svg'),hov=svg.querySelector('.hov'),dots=svg.querySelector('.dots'),r=svg.querySelector('rect');
-  const valAt=(s,x)=>{let v=null;for(const p of s.pts){if(p[0]<=x)v=p[1];else break}return v};
-  const move=ev=>{
-    const b=svg.getBoundingClientRect(),px=(ev.clientX??(b.left+m.l+iw))-b.left;
-    let x=x0+(px-m.l)/iw*(x1-x0);x=Math.max(x0,Math.min(x1,x));
-    const xs=o.xs.filter(v=>v>=x0&&v<=x1);if(!xs.length)return;
-    x=xs.reduce((a,v)=>Math.abs(v-x)<Math.abs(a-x)?v:a,xs[0]);
-    hov.style.display='';hov.querySelector('line').setAttribute('x1',X(x));hov.querySelector('line').setAttribute('x2',X(x));
-    if(o.hover){const h=o.hover(x,px,(ev.clientY??0)-b.top,{X,Y,valAt});dots.innerHTML=h.dots||'';tipShow(ev,h.head,h.rows);return}
-    const rows=[];let dd='';
-    for(const s of o.series){const v=valAt(s,x);if(v==null)continue;rows.push({c:s.cor,v:full(v),n:s.nome,_v:v});dd+=`<circle cx="${X(x)}" cy="${Y(v)}" r="4" fill="${s.cor}" stroke="var(--s1)" stroke-width="2"/>`}
-    rows.sort((a,b)=>b._v-a._v);dots.innerHTML=dd;tipShow(ev,o.xlabel(x),rows);
-  };
-  r.addEventListener('pointermove',move);r.addEventListener('focus',move);
-  r.addEventListener('pointerleave',()=>{hov.style.display='none';tipHide()});r.addEventListener('blur',()=>{hov.style.display='none';tipHide()});
-}
-// gráfico desenhado com a largura real do contêiner: fn(largura) → svg
-function svgChart(fn,minW=0){const id='c'+(chartSeq++);CH[id]={fn,minW};return `<div class="chart" data-chart="${id}"></div>`}
-function drawAll(){document.querySelectorAll('[data-chart]').forEach(el=>{const o=CH[el.dataset.chart];if(!o)return;if(o.fn)el.innerHTML=o.fn(Math.max(o.minW,el.clientWidth));else drawLine(el,o)})}
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawAll,120)});
+/* ============ gráficos SVG ============ */
+const CH={};let chSeq=0;const seen=new Set();
+function chart(fn,h){const id='c'+(chSeq++);CH[id]={fn,h};return `<div class="chart" data-c="${id}" style="height:${h}px"></div>`}
+function drawCharts(anim){for(const el of $$('[data-c]')){const o=CH[el.dataset.c];if(!o)continue;const w=el.clientWidth;if(!w)continue;const r=o.fn(w,o.h,anim);el.innerHTML=r.svg;if(r.bind)r.bind(el)}}
+let rzT;new ResizeObserver(()=>{clearTimeout(rzT);rzT=setTimeout(()=>drawCharts(false),120)}).observe(document.body);
+function nice(max,n=4){if(max<=0)return [0,1];const raw=max/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p,st=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;const out=[];for(let v=0;v<=max+st*.001;v+=st)out.push(v);if(out[out.length-1]<max)out.push(out[out.length-1]+st);return out}
+function smooth(pts){if(pts.length<2)return pts.length?`M${pts[0][0]},${pts[0][1]}`:'';
+  const n=pts.length,dx=[],m=[],t=[];for(let i=0;i<n-1;i++){dx[i]=pts[i+1][0]-pts[i][0];m[i]=dx[i]?(pts[i+1][1]-pts[i][1])/dx[i]:0}
+  t[0]=m[0];t[n-1]=m[n-2];for(let i=1;i<n-1;i++)t[i]=m[i-1]*m[i]<=0?0:(m[i-1]+m[i])/2;
+  for(let i=0;i<n-1;i++){if(!m[i]){t[i]=t[i+1]=0;continue}const a=t[i]/m[i],b=t[i+1]/m[i],s=a*a+b*b;if(s>9){const k=3/Math.sqrt(s);t[i]=k*a*m[i];t[i+1]=k*b*m[i]}}
+  let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;for(let i=0;i<n-1;i++){const h=dx[i]/3;d+=`C${(pts[i][0]+h).toFixed(1)},${(pts[i][1]+h*t[i]).toFixed(1)} ${(pts[i+1][0]-h).toFixed(1)},${(pts[i+1][1]-h*t[i+1]).toFixed(1)} ${pts[i+1][0].toFixed(1)},${pts[i+1][1].toFixed(1)}`}return d}
+function yAxis(ticks,y,W,pl,pr){return `<g class="ax">${ticks.map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`).join('')}</g>`}
+let uid=0;
+function stackBars(days,series,opt={}){return (W,H,anim)=>{
+  const pl=46,pr=8,pt=24,pb=26,iw=W-pl-pr,ih=H-pt-pb;
+  const tots=days.map((k,i)=>series.reduce((a,s)=>a+s.v[i],0)),mxT=Math.max(...tots);
+  const ticks=nice(Math.max(1,mxT)),max=ticks[ticks.length-1],y=v=>pt+ih-v/max*ih;
+  const step=iw/days.length,bw=Math.min(46,step*.62),id='hp'+(uid++);
+  let s=`<svg width="${W}" height="${H}"><defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(7,9,14,.45)" stroke-width="2.5"/></pattern></defs>`+yAxis(ticks,y,W,pl,pr);
+  days.forEach((k,i)=>{const x=pl+step*i+(step-bw)/2;let acc=0;const vis=series.filter(se=>se.v[i]>0);
+    vis.forEach((se,j)=>{const h=se.v[i]/max*ih,yy=y(acc+se.v[i]);acc+=se.v[i];const top=j===vis.length-1,hh=Math.max(0,h-(top?0:2));
+      s+=`<rect class="${anim?'grow-up':''}" style="animation-delay:${i*35}ms" x="${x}" y="${yy}" width="${bw}" height="${hh}" rx="${top?5:1.5}" fill="${se.c}"/>`;
+      if(opt.partial&&k===today())s+=`<rect x="${x}" y="${yy}" width="${bw}" height="${hh}" rx="${top?5:1.5}" fill="url(#${id})"/>`});
+    if(tots[i]>0&&(k===today()||tots[i]===mxT))s+=`<text x="${x+bw/2}" y="${y(tots[i])-8}" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600" font-family="Space Grotesk">${fmt(tots[i])}</text>`;
+    const lab=days.length>16?(i%Math.ceil(days.length/10)===0||i===days.length-1):true;
+    if(lab)s+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle" fill="${k===today()?'#c4b5fd':'#5D6478'}" font-size="11" font-weight="${k===today()?600:400}">${k===today()?'hoje':(days.length>10?dshort(k):wd(k)+' '+k.slice(8))}</text>`;
+    s+=`<rect data-i="${i}" x="${pl+step*i}" y="${pt}" width="${step}" height="${ih}" fill="transparent"/>`});
+  return {svg:s+'</svg>',bind:el=>el.querySelectorAll('rect[data-i]').forEach(r=>{r.onmousemove=e=>{const i=+r.dataset.i;showTip(e,`${dayLabel(days[i])} · ${dshort(days[i])}${opt.partial&&days[i]===today()?' (parcial)':''}`,series.filter(se=>se.v[i]>0).sort((a,b)=>b.v[i]-a.v[i]).map(se=>({c:se.c,l:se.n,v:nf.format(se.v[i])})),series.length>1?['Total',nf.format(tots[i])]:null)};r.onmouseleave=hideTip})}}}
+function multiLine(series,opt={}){return (W,H,anim)=>{
+  const labW=opt.labels===false?12:124,pl=46,pr=labW,pt=14,pb=26,iw=W-pl-pr,ih=H-pt-pb;
+  const all=series.flatMap(s=>s.p);if(!all.length)return {svg:`<div class="empty"><b>Sem histórico ainda</b>As métricas chegam a cada 10 min.</div>`};
+  const x0=opt.x0??Math.min(...all.map(p=>p[0])),x1=opt.x1??Math.max(...all.map(p=>p[0]));
+  const ticks=nice(Math.max(1,...all.map(p=>p[1]))),max=ticks[ticks.length-1];
+  const x=t=>pl+(x1===x0?iw:(t-x0)/(x1-x0)*iw),y=v=>pt+ih-v/max*ih;
+  const gid='lg'+(uid++);
+  let s=`<svg width="${W}" height="${H}"><defs>${series.map((se,i)=>`<linearGradient id="${gid}_${i}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${se.c}" stop-opacity="${series.length>2?.08:.28}"/><stop offset="1" stop-color="${se.c}" stop-opacity="0"/></linearGradient>`).join('')}</defs>`+yAxis(ticks,y,W,pl,pr);
+  const xt=[];
+  if(opt.hours){for(let h=0;h<=x1;h+=opt.step||12)xt.push(h)}
+  else{const span=(x1-x0)/86400,st=span>20?5:span>9?2:1;let k=dk(new Date(x0*1000)),g=0;for(let n=0;n<80;n++){const t=new Date(k+'T00:00:00-03:00').getTime()/1000;if(t>x1)break;if(t>=x0){if(g%st===0)xt.push(t);g++}k=addD(k,1)}}
+  s+=`<g class="ax">${xt.map(t=>`<text x="${x(t)}" y="${H-6}" text-anchor="middle">${opt.hours?t+'h':(dk(new Date(t*1000))===today()?'hoje':dshort(dk(new Date(t*1000))))}</text>`).join('')}</g>`;
+  const ends=[];
+  series.forEach((se,i)=>{if(!se.p.length)return;const pts=se.p.map(p=>[x(p[0]),y(p[1])]);const d=smooth(pts);
+    if(series.length<=3||opt.area)s+=`<path d="${d}L${pts[pts.length-1][0]},${pt+ih}L${pts[0][0]},${pt+ih}Z" fill="url(#${gid}_${i})"/>`;
+    s+=`<path d="${d}" fill="none" stroke="${se.c}" stroke-width="${se.w||2.2}" stroke-linecap="round" ${se.dash?`stroke-dasharray="${se.dash}"`:''} ${anim&&!se.dash?'class="draw" style="--len:5000"':''}/>`;
+    const lp=pts[pts.length-1];if(!se.nolab){ends.push({y:lp[1],se,v:se.p[se.p.length-1][1]});s+=`<circle cx="${lp[0]}" cy="${lp[1]}" r="3.5" fill="${se.c}" stroke="#07090E" stroke-width="2"/>`}});
+  if(opt.labels!==false){ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<27)ends[i].y=ends[i-1].y+27;const over=ends.length?ends[ends.length-1].y-(pt+ih-4):0;if(over>0)ends.forEach(e=>e.y-=over);
+    ends.forEach(e=>{s+=`<text x="${W-pr+12}" y="${e.y-1}" fill="#fff" font-size="12.5" font-weight="600" font-family="Space Grotesk">${fmt(e.v)}</text><text x="${W-pr+12}" y="${e.y+12}" fill="${e.se.c}" font-size="10.5">${esc(e.se.n.length>17?e.se.n.slice(0,16)+'…':e.se.n)}</text>`})}
+  s+=`<line class="xh" x1="0" x2="0" y1="${pt}" y2="${pt+ih}" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 3" opacity="0"/><rect class="ov" x="${pl}" y="${pt}" width="${iw}" height="${ih}" fill="transparent"/></svg>`;
+  return {svg:s,bind:el=>{const ov=el.querySelector('.ov'),xh=el.querySelector('.xh');if(!ov)return;
+    ov.onmousemove=e=>{const r=ov.getBoundingClientRect(),t=x0+(e.clientX-r.left)/r.width*(x1-x0);xh.setAttribute('x1',x(t));xh.setAttribute('x2',x(t));xh.setAttribute('opacity',1);
+      const rows=series.filter(se=>!se.notip).map(se=>{let v=null;for(const p of se.p){if(p[0]<=t)v=p[1];else break}return {c:se.c,l:se.n,v:v==null?'–':nf.format(Math.round(v)),raw:v??-1}}).filter(r=>r.raw>=0).sort((a,b)=>b.raw-a.raw).slice(0,8);
+      const head=opt.hours?`${Math.round(t)}h após postar`:opt.daily?`${dayLabel(dk(new Date(t*1000)))}`:`${dayLabel(dk(new Date(t*1000)))} · ${hm(new Date(t*1000))}`;
+      if(rows.length)showTip(e,head,rows);else hideTip()};
+    ov.onmouseleave=()=>{xh.setAttribute('opacity',0);hideTip()}}}}}
+function donut(segs,label){return (W,H)=>{const tot=segs.reduce((a,s)=>a+s.v,0),nz=segs.filter(x=>x.v).length;const R=Math.min(W,H)/2-6,r=R*.68,cx=W/2,cy=H/2;let a0=-Math.PI/2,s=`<svg width="${W}" height="${H}">`;
+  if(!tot)s+=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="${R-r}"/>`;
+  else if(nz===1){const g=segs.find(x=>x.v);s+=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${g.c}" stroke-width="${R-r}"/>`}
+  else segs.forEach((g,i)=>{if(!g.v)return;const sw=g.v/tot*Math.PI*2,a1=a0+Math.max(.001,sw-.03);const lg=a1-a0>Math.PI?1:0;
+    const P=(rr,a)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];const [x1,y1]=P(R,a0),[x2,y2]=P(R,a1),[x3,y3]=P(r,a1),[x4,y4]=P(r,a0);
+    s+=`<path data-i="${i}" d="M${x1},${y1}A${R},${R} 0 ${lg} 1 ${x2},${y2}L${x3},${y3}A${r},${r} 0 ${lg} 0 ${x4},${y4}Z" fill="${g.c}" style="cursor:pointer"/>`;a0+=sw});
+  s+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" fill="#fff" font-size="24" font-weight="600" font-family="Space Grotesk">${fmt(tot)}</text><text x="${cx}" y="${cy+17}" text-anchor="middle" fill="#8C93A8" font-size="11.5">${label}</text></svg>`;
+  return {svg:s,bind:el=>el.querySelectorAll('path[data-i]').forEach(p=>{const g=segs[+p.dataset.i];p.onmousemove=e=>showTip(e,esc(g.n),[{c:g.c,l:'views',v:nf.format(g.v)},{l:'participação',v:pct(g.v/tot*100)}]);p.onmouseleave=hideTip})}}}
+function spark(v,c,w=96,h=34){if(!v.length||v.every(x=>!x))return `<svg width="${w}" height="${h}"><line x1="2" x2="${w-2}" y1="${h-3}" y2="${h-3}" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 3"/></svg>`;
+  const mx=Math.max(...v,1),pts=v.map((y,i)=>[2+i/(v.length-1||1)*(w-4),h-3-y/mx*(h-8)]),d=smooth(pts),id='sp'+(uid++);
+  return `<svg width="${w}" height="${h}"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${pts[pts.length-1][0]},${h}L${pts[0][0]},${h}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/><circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="2.6" fill="${c}"/></svg>`}
+function reguaBar(c){const W=300,r=c.regua;const vs=yts(c).sort((a,b)=>a.youtube.em<b.youtube.em?-1:1).slice(0,10).map(i=>i.youtube.views||0);
+  const lx=v=>Math.max(0,Math.min(1,(Math.log10(Math.max(v,10))-1)/4))*W;
+  let s=`<svg width="100%" viewBox="0 0 ${W} 30" preserveAspectRatio="none" style="height:30px;display:block"><rect x="0" y="11" width="${lx(1000)}" height="8" rx="4" fill="rgba(248,113,113,.28)"/><rect x="${lx(1000)}" y="11" width="${lx(10000)-lx(1000)}" height="8" fill="rgba(251,191,36,.28)"/><rect x="${lx(10000)}" y="11" width="${W-lx(10000)}" height="8" rx="4" fill="rgba(52,211,153,.28)"/>`;
+  vs.forEach(v=>s+=`<circle cx="${lx(v)}" cy="15" r="3" fill="rgba(255,255,255,.55)"/>`);
+  if(r)s+=`<rect x="${lx(r.mediana)-1.5}" y="4" width="3" height="22" rx="1.5" fill="#fff"/>`;
+  return s+'</svg><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--mu2);margin-top:2px"><span>10</span><span>100</span><span>1 mil</span><span>10 mil</span><span>100 mil</span></div>'}
 
-/* ---------- dados derivados ---------- */
-function eventos(){
-  const ev=[];
-  for(const c of D.canais)for(const it of (c.itens||[]))for(const p in PL){const v=it[p];if(!v)continue;
-    if(v.previsto)ev.push({t:dt(v.previsto),c,it,p,fut:true});else if(v.em)ev.push({t:dt(v.em),c,it,p,fut:false,v})}
-  return ev.sort((a,b)=>a.t-b.t);
-}
-// agrupa o mesmo vídeo no mesmo horário em várias redes
-function agrupar(ev){const g={};for(const e of ev){const k=e.c.id+'|'+e.it.nome+'|'+dkey(e.t)+'|'+hm(e.t);(g[k]=g[k]||{...e,ps:[]}).ps.push(e)}return Object.values(g).sort((a,b)=>a.t-b.t)}
-const valAt=(s,t,i=1)=>{let v=null;for(const p of s){if(p[0]<=t)v=p[i];else break}return v};
-function ganho(c,horas){const s=c.serie||[];if(s.length<2)return null;const last=s[s.length-1];const base=valAt(s,last[0]-horas*3600)??s[0][1];return last[1]-base}
-function porDia(c,dias){ // views ganhas por dia (BRT) a partir da série acumulada
-  const s=c.serie||[];const out={};if(!s.length)return out;
-  const fim={};for(const p of s)fim[dkey(new Date(p[0]*1000))]=p[1];
-  for(const k of dias){const ant=fim[addDays(k,-1)];const f=fim[k];
-    if(f==null){out[k]=0;continue}
-    const ini=ant??(s.find(p=>dkey(new Date(p[0]*1000))===k)?.[1]??f);out[k]=Math.max(0,f-ini)}
-  return out;
-}
-const tot=i=>['youtube','instagram','tiktok'].reduce((a,p)=>a+(i[p]?.views||0),0);
-const quando=i=>['youtube','instagram','tiktok'].map(p=>i[p]?.em||i[p]?.previsto).filter(Boolean).sort()[0]||'';
-const postado=i=>['youtube','instagram','tiktok'].some(p=>i[p]?.em);
+/* ============ ícones ============ */
+const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',today:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',vid:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',cmp:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',l:'<path d="M15 6l-6 6 6 6"/>',r:'<path d="M9 6l6 6-6 6"/>'};
+const ic=(k,s=17)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 
-/* ---------- navegação ---------- */
-async function load(){
-  try{const r=await fetch('data.json?t='+Date.now());const d=await r.json();if(d.gerado_em===lastGen&&D)return nav();D=d;lastGen=d.gerado_em;render()}
-  catch(e){if(!D)document.getElementById('app').innerHTML='<div class="empty">Não consegui ler data.json: '+esc(e)+'</div>'}
+/* ============ navegação ============ */
+const route=()=>{const h=location.hash.replace(/^#\/?/,'').split('/');return {p:h[0]||'geral',a:decodeURIComponent(h[1]||'')}};
+function navHtml(){const r=route();const L=(h,k,t,side='')=>`<a class="nl ${r.p===h?'on':''}" href="#/${h}">${ic(k)}<span class="nm">${t}</span>${side!==''?`<span class="side">${side}</span>`:''}</a>`;
+  const atras=D.eventos.filter(e=>e.status==='atrasado').length,hojeN=D.eventos.filter(e=>dk(td(e.t))===today()).length;
+  return `<div class="brand"><div class="logo"><i></i></div><div><b>Central de Canais</b><span>portfólio de Shorts</span></div></div>
+  <div class="navg">Visões</div>
+  ${L('geral','home','Visão geral')}${L('hoje','today','Hoje',atras?`<span style="color:var(--bad)">${atras} atrasado${atras>1?'s':''}</span>`:hojeN)}${L('calendario','cal','Calendário')}${L('comparar','cmp','Comparar canais')}${L('videos','vid','Todos os vídeos',D.eventos.filter(e=>e.status==='publicado').length)}${L('lab','lab','Experimentos e tarefas')}
+  <div class="navg">Canais</div>
+  ${D.canais.map(c=>`<a class="nl ${r.p==='canal'&&r.a===c.id?'on':''}" href="#/canal/${c.id}"><i class="dot ${c.avatar?'img':''}" style="--c:${cor(c)};background:${c.avatar?`url(${esc(c.avatar)}) center/cover`:cor(c)}"></i><span class="nm">${esc(c.nome)}</span><span class="side">${c.tem_dados?fmt(K(c).total):'–'}</span></a>`).join('')}`}
+function topbar(title,sub,right=''){const age=(Date.now()-td(D.gerado_em))/60000;
+  return `<div class="top"><div><h1>${title}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div><div class="grow"></div>${right}<span class="pill" title="Dados gerados em ${new Date(D.gerado_em).toLocaleString('pt-BR',{timeZone:TZ})}"><i class="pulse ${age>20?'old':''}"></i>atualizado ${rel(D.gerado_em)}</span></div>`}
+const perSeg=()=>`<div class="seg">${[[3,'3d'],[7,'7d'],[14,'14d'],[30,'30d']].map(([v,l])=>`<button data-per="${v}" class="${S.per===v?'on':''}">${l}</button>`).join('')}</div>`;
+let extra=null;
+function render(anim=true){chSeq=0;for(const k in CH)delete CH[k];extra=null;const r=route();$('#nav').innerHTML=navHtml();
+  const v={geral:vGeral,hoje:vHoje,calendario:vCal,comparar:vComparar,videos:vVideos,lab:vLab,canal:vCanal}[r.p]||vGeral;
+  $('#app').innerHTML=`<div class="${anim?'fade':''}">${v(r.a)}</div>`;bind();requestAnimationFrame(()=>drawCharts(anim))}
+function bind(){
+  $$('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();render()});
+  $$('[data-go]').forEach(b=>b.onclick=e=>{if(e.target.closest('a'))return;location.hash=b.dataset.go});
+  $$('[data-hide]').forEach(b=>b.onclick=()=>{const id=b.dataset.hide;S.hide=S.hide.includes(id)?S.hide.filter(x=>x!==id):[...S.hide,id];save();render(false)});
+  if(extra)extra();
 }
-function nav(){
-  const h=location.hash||'#/';
-  const links=[['#/hoje','Hoje',null],['#/','Visão geral',null],['#/calendario','Calendário',null],...D.canais.map(c=>['#/canal/'+c.id,c.nome,cor(c)])];
-  document.getElementById('nav').innerHTML=links.map(([u,n,c])=>`<a href="${u}" class="${h===u||(u==='#/calendario'&&h.startsWith('#/calendario'))?'on':''}">${c?`<span class="sw" style="--c:${c}"></span>`:''}${esc(n)}</a>`).join('');
-  const m=D.canais.map(c=>c.atualizado?.metricas).filter(Boolean).sort().pop();
-  document.getElementById('upd').textContent='métricas há '+(m?ago(m):'–');
-}
-function render(){
-  nav();TIPS=[];for(const k in CH)delete CH[k];tipHide();
-  const h=location.hash||'#/',app=document.getElementById('app');
-  if(h.startsWith('#/hoje'))app.innerHTML=vHoje();
-  else if(h.startsWith('#/canal/'))app.innerHTML=vCanal(D.canais.find(c=>c.id===h.slice(8)));
-  else if(h.startsWith('#/calendario'))app.innerHTML=vCal(h.split('/')[2]);
-  else app.innerHTML=vHome();
-  app.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;S.sortDir=S.sortKey===k?-S.sortDir:-1;S.sortKey=k;render()});
-  app.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;render()});
-  app.querySelectorAll('[data-jan]').forEach(b=>b.onclick=()=>{S.jan=+b.dataset.jan;render()});
-  app.querySelectorAll('[data-dia]').forEach(b=>b.onclick=()=>{S.dia=+b.dataset.dia;render()});
-  drawAll();
-}
-window.addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{render();scrollTo({top:0})});
 
-/* ---------- componentes ---------- */
-function kpi(l,v,d,extra=''){return `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${d?`<div class="d">${d}</div>`:''}${extra}</div>`}
-const VERED={coletando:{c:'var(--s-1)',i:'…',t:'coletando'},pivotar:{c:'var(--crit)',i:'✕'},iterar:{c:'var(--warn)',i:'↻'},dobrar:{c:'var(--good)',i:'↑'}};
-function regua(c){
-  // faixa log 10 → 100 mil com os 10 primeiros Shorts do YouTube, mediana e as linhas de 1 mil e 10 mil
-  const yt=(c.itens||[]).map(i=>({i,v:i.youtube})).filter(x=>x.v?.em).sort((a,b)=>a.v.em<b.v.em?-1:1).slice(0,10);
+/* ============ componentes ============ */
+function kpi(l,v,d,sp=''){return `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d||'&nbsp;'}</div>${sp?`<div class="spark">${sp}</div>`:''}</div>`}
+function delta(a,b){if(!b&&!a)return '<span class="delta eq">—</span>';if(!b)return '<span class="delta up">novo</span>';const p=(a-b)/b*100;const c=Math.abs(p)<1?'eq':p>0?'up':'dn';return `<span class="delta ${c}">${p>0?'▲':p<0?'▼':''} ${pct(Math.abs(p),0)}</span>`}
+const pend=c=>D.eventos.filter(e=>e.canal===c.id&&e.status!=='publicado');
+const agend=c=>D.eventos.filter(e=>e.canal===c.id&&e.status==='agendado');
+function filaDias(c){const f=agend(c);return f.length?Math.max(0,(td(f[f.length-1].t)-Date.now())/864e5):0}
+function cardCanal(c){const k=K(c),sp=range(7).map(x=>(c.diario||{})[x]||0),n=pend(c)[0],fila=agend(c).length,fd=filaDias(c),r=c.regua;
+  const err=c.atualizado&&c.atualizado.erros&&Object.keys(c.atualizado.erros).length;
+  return `<div class="card cc" style="--c:${cor(c)}" data-go="#/canal/${c.id}">
+   <div class="hd"><div class="av">${ini(c.nome)}${avImg(c)}</div><div style="flex:1;min-width:0"><div class="nm">${esc(c.nome)}</div><div class="meta"><span class="tag">${LANG[c.idioma]||'?'}</span> ${esc(c.nicho||'')}</div></div><span class="st ${c.status}" style="position:relative">${statusTxt[c.status]||c.status}</span></div>
+   <div class="bd"><div class="row"><div><div class="big">${c.tem_dados?fmt(k.total):'–'}</div><div class="mu" style="font-size:11.5px">views totais · <span class="${k.v24h?'up':''}">+${fmt(k.v24h)} em 24h</span></div></div>${spark(sp,cor(c))}</div>
+   <div class="mini"><div><b>${k.publicados||0}</b><span>Shorts no ar</span></div><div><b>${fmt(k.media)}</b><span>média/Short</span></div><div><b class="${fila===0?'badline':fd<2?'warnline':''}">${fila}</b><span>${fila?`na fila · ${Math.floor(fd)}d`:'fila vazia'}</span></div></div>
+   ${r?`<div class="regua"><div class="lab"><span>Régua · 10 primeiros (${r.n}/10)</span><b>mediana ${fmt(r.mediana)}</b></div>${reguaBar(c)}<div class="verd ${r.cod}">${esc(r.txt.replace(/\s*\(provisório[^)]*\)/,' · provisório'))}</div></div>`:''}</div>
+   <div class="ft"><span>${n?`${n.status==='atrasado'?'<span class="badline">⚠ atrasado</span>':'Próximo'} · ${dayLabel(dk(td(n.t)))} ${hm(td(n.t))}`:'<span class="warnline">Sem post agendado</span>'}</span><span>${err?'<span class="badline">erro nas métricas</span>':n?rel(n.t):''}</span></div></div>`}
+function videoRow(i,c,ex){const y=i.youtube||{};return `<div class="vi"><img class="th" loading="lazy" src="${esc(i.capa||'')}" onerror="this.style.visibility='hidden'"><div class="tt"><b title="${esc(i.titulo)}">${esc(i.titulo||i.nome)}</b><span><i class="cdot" style="--c:${cor(c)}"></i>${esc(c.nome)} · ${y.em?dayLabel(dk(td(y.em)))+' '+hm(td(y.em)):''}</span></div>${ex}</div>`}
+const vsChip=(vs,ok=true)=>vs==null||!ok?'<span class="chip n">–</span>':`<span class="chip ${vs>=1.5?'g':vs<=.5?'r':'n'}">${vs.toLocaleString('pt-BR',{maximumFractionDigits:1})}×</span>`;
+
+/* ============ VISÃO GERAL ============ */
+function vGeral(){const cs=comDados(),days=range(S.per),prev=days.map(k=>addD(k,-S.per));
+  const vis=cs.filter(c=>!S.hide.includes(c.id));
+  const vPer=vis.reduce((a,c)=>a+winSum(c,days),0),vPrev=vis.reduce((a,c)=>a+winSum(c,prev),0);
+  const v24=vis.reduce((a,c)=>a+K(c).v24h,0),tot=vis.reduce((a,c)=>a+K(c).total,0);
+  const pubPer=D.eventos.filter(e=>e.status==='publicado'&&days.includes(dk(td(e.t)))&&!S.hide.includes(e.canal)).length;
+  const fila=D.eventos.filter(e=>e.status==='agendado').length,atras=D.eventos.filter(e=>e.status==='atrasado');
+  const prox=D.eventos.find(e=>e.status==='agendado'&&td(e.t)>Date.now());
+  const daySeries=vis.map(c=>({id:c.id,n:c.nome,c:cor(c),v:days.map(k=>(c.diario||{})[k]||0)}));
+  const totDays=days.map((k,i)=>daySeries.reduce((a,s)=>a+s.v[i],0));
+  const t0=new Date(days[0]+'T00:00:00-03:00').getTime()/1000;
+  const cum=vis.map(c=>({id:c.id,n:c.nome,c:cor(c),p:(c.serie||[]).filter(p=>p[0]>=t0).map(p=>[p[0],p[1]])})).filter(s=>s.p.length);
+  const share=vis.map(c=>({n:c.nome,c:cor(c),v:winSum(c,days)})).sort((a,b)=>b.v-a.v);
+  const pool=vis.flatMap(c=>yts(c).map(i=>({i,c})));
+  const hot=[...pool].filter(x=>x.i.youtube.v24h>0).sort((a,b)=>b.i.youtube.v24h-a.i.youtube.v24h).slice(0,6);
+  const best=[...pool].sort((a,b)=>(b.i.youtube.views||0)-(a.i.youtube.views||0)).slice(0,6);
+  const leg=`<div class="legend">${cs.map(c=>`<span data-hide="${c.id}" class="${S.hide.includes(c.id)?'off':''}" title="clique para mostrar/ocultar"><i style="--c:${cor(c)}"></i>${esc(c.nome)}</span>`).join('')}</div>`;
+  const nA=D.canais.filter(c=>c.status==='ativo').length,nT=D.canais.filter(c=>c.status==='teste').length;
+  return topbar('Visão geral',`${D.canais.length} canais · ${nA} ativo${nA!==1?'s':''}, ${nT} em teste · só YouTube Shorts por enquanto`,perSeg())
+  +(atras.length?`<div class="card" style="border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.07);margin-bottom:16px;padding:12px 16px"><b class="badline">⚠ ${atras.length} post${atras.length>1?'s':''} atrasado${atras.length>1?'s':''}:</b> ${atras.map(e=>`${esc(canal(e.canal).nome)} (${dayLabel(dk(td(e.t)))} ${hm(td(e.t))})`).join(', ')}</div>`:'')
+  +`<div class="grid g5">
+    ${kpi(`Views · ${S.per} dias`,fmt(vPer),`${delta(vPer,vPrev)} vs ${S.per} dias antes`,spark(totDays,'#8B5CF6',80,30))}
+    ${kpi('Últimas 24 horas',fmt(v24),tot?`${pct(v24/tot*100,0)} do total veio nas últimas 24h`:'')}
+    ${kpi('Views acumuladas',fmt(tot),`${nf.format(tot)} no total`)}
+    ${kpi('Shorts publicados',pubPer,`em ${S.per} dias · <b style="color:var(--tx)">${fila}</b> na fila`)}
+    ${kpi('Próximo post',prox?hm(td(prox.t)):'–',prox?`<i class="cdot" style="--c:${cor(canal(prox.canal))}"></i>${esc(canal(prox.canal).nome)} · ${rel(prox.t)}`:'nada agendado')}
+  </div>
+  ${S.hide.length?`<div class="mu" style="font-size:12px;margin-top:8px">Somando só os canais visíveis (${S.hide.length} oculto${S.hide.length>1?'s':''} na legenda).</div>`:''}
+  <div class="grid g21" style="margin-top:16px">
+    <div class="card"><div class="ch"><h3>Views ganhas por dia <small>por canal · hoje ainda parcial</small></h3></div>${leg}<div style="height:12px"></div>${chart(stackBars(days,daySeries,{partial:true}),290)}</div>
+    <div class="card"><div class="ch"><h3>Participação <small>views em ${S.per} dias</small></h3></div>${chart(donut(share,'views'),190)}
+      <div class="vl" style="margin-top:10px">${share.map(s=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12.5px"><i class="cdot" style="--c:${s.c}"></i><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.n)}</span><b class="num">${fmt(s.v)}</b><span class="mu" style="width:44px;text-align:right">${vPer?pct(s.v/vPer*100,0):'–'}</span></div>`).join('')}</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="ch"><h3>Crescimento acumulado <small>views totais de cada canal, hora a hora</small></h3></div>${chart(multiLine(cum),300)}</div>
+  <div class="sec"><h2>Canais</h2><span>clique num canal para ver tudo sobre ele</span></div>
+  <div class="grid g3">${D.canais.map(cardCanal).join('')}</div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><div class="ch"><h3>🔥 Em alta agora <small>mais views nas últimas 24h</small></h3></div><div class="vl">${hot.map(x=>videoRow(x.i,x.c,`<div class="vv up">+${fmt(x.i.youtube.v24h)}<small class="mu">${fmt(x.i.youtube.views)} total</small></div>`)).join('')||'<div class="empty">Nada subindo nas últimas 24h.</div>'}</div></div>
+    <div class="card"><div class="ch"><h3>🏆 Campeões <small>mais vistos de todos os tempos</small></h3></div><div class="vl">${best.map(x=>videoRow(x.i,x.c,`<div class="vv">${fmt(x.i.youtube.views)}<small class="mu">${fmt(x.i.youtube.likes)} likes</small></div>`)).join('')||'<div class="empty">Sem dados.</div>'}</div></div>
+  </div>`}
+
+/* ============ CANAL ============ */
+function vCanal(id){const c=D.canais.find(x=>x.id===id);if(!c)return topbar('Canal não encontrado');const k=K(c),col=cor(c);
+  const days=range(S.per),prev=days.map(x=>addD(x,-S.per));
+  const vPer=winSum(c,days),vPrev=winSum(c,prev),its=yts(c);
+  const med=median(its.map(i=>i.youtube.views||0));
+  const fila=pend(c),link=(c.contas||{}).youtube;
+  const cvs=its.filter(i=>i.curva&&i.curva.length>1).map(i=>({i,p:i.curva.filter(p=>p[0]<=72)})).filter(x=>x.p.length>1);
+  const maxH=Math.min(72,Math.max(12,...cvs.map(x=>x.p[x.p.length-1][0])));
+  const bestId=its.length?its.reduce((a,b)=>(b.youtube.views||0)>(a.youtube.views||0)?b:a).nome:null;
+  const medCurve=[];for(let h=0;h<=maxH;h++){const vs=cvs.filter(x=>x.p[x.p.length-1][0]>=h).map(x=>{let v=0;for(const p of x.p){if(p[0]<=h)v=p[1];else break}return v});if(vs.length>=2)medCurve.push([h,median(vs)])}
+  const curveSeries=[...cvs.filter(x=>x.i.nome!==bestId).map(x=>({id:x.i.nome,n:x.i.titulo||x.i.nome,c:'rgba(255,255,255,.26)',w:1.3,p:x.p,nolab:true})),...cvs.filter(x=>x.i.nome===bestId).map(x=>({id:x.i.nome,n:'🏆 '+(x.i.titulo||x.i.nome),c:col,w:2.8,p:x.p,nolab:true})),...(medCurve.length>1?[{id:'med',n:'Mediana do canal',c:'#fff',dash:'5 5',w:2,p:medCurve,nolab:true}]:[])];
+  const cum=[{id:c.id,n:c.nome,c:col,p:(c.serie||[]).map(p=>[p[0],p[1]])}];
+  const ret=its.filter(i=>i.youtube.retencao!=null);
+  const g=i=>{const y=i.youtube;return S.cvSort==='em'?y.em:S.cvSort==='titulo'?(i.titulo||''):S.cvSort==='likep'?(y.views?(y.likes||0)/y.views:0):(y[S.cvSort]??-1)};
+  const rows=[...its].sort((a,b)=>(g(a)>g(b)?1:g(a)<g(b)?-1:0)*S.cvDir);
+  const th=(k2,l)=>`<th data-cs="${k2}" class="${S.cvSort===k2?'on':''}">${l}${S.cvSort===k2?(S.cvDir>0?' ↑':' ↓'):''}</th>`;
+  extra=()=>$$('[data-cs]').forEach(t=>t.onclick=()=>{const k2=t.dataset.cs;if(S.cvSort===k2)S.cvDir*=-1;else{S.cvSort=k2;S.cvDir=-1}render(false)});
   const r=c.regua;
-  if(!yt.length)return `<div class="sm fa" style="margin-top:12px">Régua dos 10 primeiros Shorts: aguardando o 1º post</div>`;
-  const v=VERED[r?.cod]||VERED.coletando;
-  return `<div style="margin-top:14px"><div class="row sm"><span class="mu">Régua: 10 primeiros Shorts (YouTube)</span><span class="sp"></span><span class="fa xs">${r?r.n:0}/10</span></div>
-   ${svgChart(W=>reguaSvg(c,yt,r,W))}
-   <div class="veredito"><span class="ic" style="background:${v.c}">${v.i}</span>${esc(r?.txt||'Sem dados')}</div></div>`;
-}
-function reguaSvg(c,yt,r,W){
-  const H=58,m={l:8,r:8},iw=W-m.l-m.r;
-  const X=v=>m.l+(Math.log10(Math.max(v,10))-1)/4*iw;
-  let s=`<rect x="${X(10)}" y="14" width="${X(1000)-X(10)}" height="18" rx="4" fill="var(--crit)" opacity=".10"/>
-   <rect x="${X(1000)}" y="14" width="${X(10000)-X(1000)}" height="18" fill="var(--warn)" opacity=".10"/>
-   <rect x="${X(10000)}" y="14" width="${X(100000)-X(10000)}" height="18" rx="4" fill="var(--good)" opacity=".10"/>
-   <line x1="${X(1000)}" x2="${X(1000)}" y1="10" y2="36" stroke="var(--base)"/><line x1="${X(10000)}" x2="${X(10000)}" y1="10" y2="36" stroke="var(--base)"/>
-   <g class="ax"><text x="${X(10)}" y="50">10</text><text x="${X(100)}" y="50" text-anchor="middle">100</text><text x="${X(1000)}" y="50" text-anchor="middle">1 mil</text><text x="${X(10000)}" y="50" text-anchor="middle">10 mil</text><text x="${X(100000)}" y="50" text-anchor="end">100 mil</text></g>`;
-  yt.forEach((x,n)=>{const id=tipId(`#${n+1} · ${dlabel(dt(x.v.em))}`,[{c:cor(c),v:full(x.v.views||0)+' views',n:trunc(x.i.titulo,40)}]);
-    s+=`<g class="hit" data-tip="${id}" tabindex="0"><circle cx="${X(x.v.views||0)}" cy="23" r="12" fill="transparent"/><circle cx="${X(x.v.views||0)}" cy="23" r="5" fill="${cor(c)}" stroke="var(--s1)" stroke-width="2"/></g>`});
-  if(r){const mx=X(r.mediana);s+=`<line x1="${mx}" x2="${mx}" y1="6" y2="40" stroke="var(--tx)" stroke-width="2"/><text x="${mx}" y="3" fill="var(--tx)" font-size="11" font-weight="700" text-anchor="${mx<50?'start':mx>W-50?'end':'middle'}">mediana ${esc(fmt(r.mediana))}</text>`}
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;margin-top:8px;overflow:visible" role="img" aria-label="Views dos primeiros Shorts em escala log">${s}</svg>`;
-}
-function sparkCanal(c){
-  const s=(c.serie||[]).map(p=>[p[0],p[1]]);
-  if(s.length<2)return '<div class="fa sm" style="height:44px;display:flex;align-items:end">sem histórico ainda</div>';
-  const W=200,H=44,x0=s[0][0],x1=s[s.length-1][0],ym=Math.max(...s.map(p=>p[1]))||1;
-  const d=s.map((p,i)=>(i?'L':'M')+((p[0]-x0)/((x1-x0)||1)*W).toFixed(1)+','+(H-2-p[1]/ym*(H-6)).toFixed(1)).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:${H}px;display:block"><path d="${d}L${W},${H}L0,${H}Z" fill="${cor(c)}" opacity=".14"/><path d="${d}" fill="none" stroke="${cor(c)}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
-}
-function cardCanal(c,clicavel=true){
-  const r=c.resumo||{},plats=c.plataformas||Object.keys(PL);
-  const views=Object.values(r).reduce((a,p)=>a+(p.views||0),0);
-  const posts=r.youtube?.postados||0,g24=ganho(c,24);
-  const prox=(c.itens||[]).map(i=>i.youtube?.previsto).filter(Boolean).sort()[0];
-  const contas=Object.entries(c.contas||{}).map(([p,u])=>`<a class="tag" href="${esc(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(PL[p]?.n||p)} ↗</a>`).join('');
-  return `<div class="card ch" style="--c:${cor(c)}" ${clicavel?`onclick="location.hash='#/canal/${c.id}'"`:''}>
-   <div class="row"><h3>${FLAG[c.idioma]||''} ${esc(c.nome)}</h3><span class="sp"></span><span class="tag st-${esc(c.status)}">● ${esc(c.status)}</span></div>
-   <div class="sm fa" style="margin-top:2px">${esc(c.nicho||'')}${c.criado?' · desde '+dm(c.criado):''} · ${plats.map(p=>PL[p]?.k||p).join(' + ')}</div>
-   ${c.tem_dados?`<div class="split"><div><div class="big">${fmt(views)}</div><div class="xs mu">views totais</div></div>${sparkCanal(c)}</div>
-   <div class="mini"><div><b>${g24==null?'–':(g24>0?'+':'')+fmt(g24)}</b><span>últimas 24h</span></div><div><b>${posts}</b><span>Shorts no ar</span></div><div><b>${c.fila_n||0}</b><span>na fila${c.fila_ate?' até '+dm(dkey(dt(c.fila_ate))):''}</span></div></div>
-   ${regua(c)}
-   ${prox?`<div class="sm mu" style="margin-top:10px">Próximo post: <b style="color:var(--tx)">${dlabel(dt(prox))} ${hm(dt(prox))}</b> · ${until(prox)}</div>`:''}`
-   :`<div class="sm mu" style="margin:14px 0 4px">${esc(c.nota||'Sem dados ainda.')}</div>`}
-   ${contas?`<div class="row" style="margin-top:10px">${contas}</div>`:''}
-  </div>`;
-}
-function filtroPer(){return `<div class="seg" role="group" aria-label="Período">${[[3,'3 dias'],[7,'7 dias'],[14,'14 dias'],[30,'30 dias']].map(([v,l])=>`<button data-per="${v}" class="${S.per===v?'on':''}">${l}</button>`).join('')}</div>`}
-
-/* ---------- visão geral ---------- */
-function vHome(){
-  const agora=Date.now(),hoje=dkey(new Date());
-  const ev=agrupar(eventos());
-  const comS=D.canais.filter(c=>(c.serie||[]).length);
-  const dias=[];for(let i=S.per-1;i>=0;i--)dias.push(addDays(hoje,-i));
-  const pd=Object.fromEntries(comS.map(c=>[c.id,porDia(c,dias)]));
-  const noPer=comS.reduce((a,c)=>a+dias.reduce((s,k)=>s+(pd[c.id][k]||0),0),0);
-  const perAnt=[];for(let i=2*S.per-1;i>=S.per;i--)perAnt.push(addDays(hoje,-i));
-  const ant=comS.reduce((a,c)=>{const p=porDia(c,perAnt);return a+perAnt.reduce((s,k)=>s+(p[k]||0),0)},0);
-  const temAnt=comS.some(c=>c.serie[0][0]*1000<kDate(perAnt[0]).getTime());
-  const tv=D.canais.reduce((a,c)=>a+Object.values(c.resumo||{}).reduce((s,p)=>s+(p.views||0),0),0);
-  const posts=D.canais.reduce((a,c)=>a+(c.resumo?.youtube?.postados||0),0);
-  const prox=ev.find(e=>e.fut&&e.t>agora);
-  const g24=comS.reduce((a,c)=>a+(ganho(c,24)||0),0);
-  const delta=temAnt&&ant>0?Math.round((noPer-ant)/ant*100):null;
-  // gráfico 1: views ganhas por dia, empilhadas por canal
-  const bars=barrasDia(comS,dias,pd);
-  // gráfico 2: acumulado por canal
-  const t0=(agora/1000)-S.per*86400;
-  const series=comS.map(c=>({nome:c.nome,rotulo:c.nome,cor:cor(c),pts:c.serie.filter(p=>p[0]>=t0-3600).map(p=>[p[0],p[1]])})).filter(s=>s.pts.length);
-  const xs=[...new Set(series.flatMap(s=>s.pts.map(p=>p[0])))].sort((a,b)=>a-b);
-  const linha=series.length?lineChart({h:260,series,xs,rlab:true,x0:Math.max(t0,Math.min(...xs)),aria:'Views acumuladas por canal',
-    xticks:tickDias,xlabel:x=>{const d=new Date(x*1000);return dlabel(d)+' '+hm(d)}}):'<div class="empty sm">Sem histórico</div>';
-  const tab=`<details class="tv"><summary>Ver como tabela</summary><div class="tblw" style="margin-top:8px"><table><thead><tr><th>Dia</th>${comS.map(c=>`<th class="n">${esc(c.nome)}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${dias.slice().reverse().map(k=>`<tr><td>${wd(k)} ${dm(k)}</td>${comS.map(c=>`<td class="n">${full(pd[c.id][k]||0)}</td>`).join('')}<td class="n"><b>${full(comS.reduce((a,c)=>a+(pd[c.id][k]||0),0))}</b></td></tr>`).join('')}</tbody></table></div></details>`;
-  const agenda=ev.filter(e=>e.fut&&e.t>agora-36e5).slice(0,10);
-  let ag='',ultimo='';
-  for(const e of agenda){const k=dkey(e.t);if(k!==ultimo){ag+=`<div class="dayh">${esc(dlabel(e.t))}</div>`;ultimo=k}
-    ag+=`<div class="li"><span class="bar3" style="--c:${cor(e.c)}"></span><span class="t num">${hm(e.t)}</span><span class="ti">${esc(e.it.titulo)}<div class="xs mu">${esc(e.c.nome)} ${e.ps.map(x=>`<span class="pf">${PL[x.p].k}</span>`).join('')}</div></span><span class="sm mu hide-m">${until(e.t)}</span></div>`}
-  return `<div class="filtros"><span class="sm mu">Período</span>${filtroPer()}</div>
-  <div class="g kpis">
-   ${kpi(`Views em ${S.per} dias`,fmt(noPer),delta==null?'todas as redes, todos os canais':`<span class="${delta>=0?'up':'down'}">${delta>=0?'▲':'▼'} ${Math.abs(delta)}%</span> vs ${S.per} dias anteriores`)}
-   ${kpi('Views nas últimas 24h',fmt(g24),'YouTube Shorts')}
-   ${kpi('Views totais',fmt(tv),`${D.canais.filter(c=>c.tem_dados).length} canais com dados`)}
-   ${kpi('Shorts publicados',posts,`${D.canais.reduce((a,c)=>a+(c.fila_n||0),0)} na fila`)}
-   ${kpi('Próximo post',prox?hm(prox.t):'–',prox?`${esc(prox.c.nome)} · ${until(prox.t)}`:'nada agendado')}
+  return `<div class="hero" style="--c:${col}"><div class="row"><div class="av">${ini(c.nome)}${avImg(c)}</div><div><h1>${esc(c.nome)}</h1><div class="meta"><span class="st ${c.status}">${statusTxt[c.status]||c.status}</span><span class="tag">${LANG[c.idioma]||'?'}</span><span>${esc(c.nicho||'')}</span>${c.criado?`<span class="mu">· desde ${dshort(c.criado)}</span>`:''}${c.automacao&&c.automacao.youtube?`<span class="mu">· ${esc(c.automacao.youtube)}</span>`:''}</div></div><div class="grow"></div>${perSeg()}${link?`<a class="lnk" href="${esc(link)}" target="_blank" rel="noopener">${ic('ext',15)} Abrir no YouTube</a>`:''}</div>${c.nota?`<div class="note">${esc(c.nota)}</div>`:''}</div>
+  ${!c.tem_dados?'<div class="card empty"><b>Sem dados ainda</b>Este canal ainda não tem postador ligado.</div>':`
+  <div class="grid g5">
+    ${kpi(`Views · ${S.per} dias`,fmt(vPer),`${delta(vPer,vPrev)} vs período anterior`,spark(days.map(x=>(c.diario||{})[x]||0),col,80,30))}
+    ${kpi('Últimas 24h',fmt(k.v24h),`total ${nf.format(k.total)}`)}
+    ${kpi('Média por Short',fmt(k.media),`mediana ${fmt(med)} · melhor ${fmt(k.melhor)}`)}
+    ${kpi('Likes por view',k.total?pct(k.likes/k.total*100):'–',`${fmt(k.likes)} likes · ${fmt(k.comentarios)} comentários`)}
+    ${kpi('Retenção média',k.retencao!=null?pct(k.retencao):'–',k.retencao!=null?`em ${ret.length} vídeo${ret.length>1?'s':''} com dado`:'o YouTube libera em ~48h')}
   </div>
-  <div class="g two" style="margin-top:12px">
-   <div class="card"><div class="chead"><h3>Views ganhas por dia</h3><span class="fa sm">por canal · hoje é parcial</span></div>${legenda(comS,'bk')}${bars}${tab}</div>
-   <div class="card"><div class="chead"><h3>Views acumuladas</h3><span class="fa sm">últimos ${S.per} dias</span></div>${legenda(comS,'lk')}${linha}</div>
+  <div class="grid g21" style="margin-top:16px">
+    <div class="card"><div class="ch"><h3>Views por dia <small>hoje ainda parcial</small></h3></div>${chart(stackBars(days,[{id:c.id,n:c.nome,c:col,v:days.map(x=>(c.diario||{})[x]||0)}],{partial:true}),260)}</div>
+    <div class="card"><div class="ch"><h3>Régua de decisão <small>mediana dos 10 primeiros Shorts</small></h3></div>
+      ${r?`<div class="num" style="font-size:40px;font-weight:600">${fmt(r.mediana)}</div><div class="mu" style="font-size:12px;margin-bottom:10px">${r.n}/10 Shorts avaliados · o mais novo tem ${r.idade_min_dias} dia${r.idade_min_dias===1?'':'s'}</div>${reguaBar(c)}<div class="verd ${r.cod}" style="font-size:13px;margin-top:12px">${esc(r.txt)}</div>
+      <div style="margin-top:14px;display:grid;gap:6px;font-size:12px" class="mu"><div><span class="badline">●</span> abaixo de 1 mil → matar ou pivotar</div><div><span class="warnline">●</span> 1 mil a 10 mil → manter e iterar</div><div><span class="up">●</span> acima de 10 mil → dobrar o volume</div></div>`:'<div class="empty">Sem Shorts publicados ainda.</div>'}</div>
   </div>
-  <h2>Canais</h2><div class="g chs">${D.canais.map(c=>cardCanal(c)).join('')}</div>
-  <div class="g two" style="margin-top:4px">
-   <div><h2>Próximas postagens</h2>${ag?`<div class="list">${ag}</div>`:'<div class="empty">Nada agendado</div>'}</div>
-   <div><h2>Tarefas</h2><div class="list">${(D.tarefas||[]).map(t=>`<div class="li"><span class="tag">${esc(t.quem)}</span><span class="ti" style="white-space:normal">${esc(t.o_que)}</span><span class="sm mu num">${t.prazo?dm(t.prazo):''}</span></div>`).join('')||'<div class="li mu">Sem tarefas</div>'}</div>
-   ${(D.experimentos||[]).length?`<h2>Experimentos</h2><div class="list">${D.experimentos.map(x=>`<div class="li" style="align-items:flex-start"><span class="tag">${dm(x.data)}</span><div style="flex:1"><div>${esc(x.o_que)}</div><div class="xs mu">desde ${esc(x.a_partir_de||'')} · medir: ${esc(x.medir||'')}</div></div></div>`).join('')}</div>`:''}</div>
-  </div>`;
-}
-function legenda(cs,tipo){return cs.length>1?`<div class="legend">${cs.map(c=>`<span><i class="${tipo}" style="--c:${cor(c)}"></i>${esc(c.nome)}</span>`).join('')}</div>`:''}
-function tickDias(x0,x1,iw){
-  const out=[],n=Math.max(1,Math.ceil((x1-x0)/86400/Math.max(1,Math.floor(iw/70))));
-  let k=dkey(new Date(x0*1000)),i=0;
-  for(let guard=0;guard<60;guard++){const t=new Date(k+'T03:00:00Z').getTime()/1000;if(t>x1)break;if(t>=x0&&i++%n===0)out.push([t,wd(k)+' '+dm(k)]);k=addDays(k,1)}
-  return out;
-}
-function barrasDia(cs,dias,pd){
-  if(!cs.length)return '<div class="empty sm">Sem dados</div>';
-  return svgChart(W=>barrasDiaSvg(cs,dias,pd,W));
-}
-function barrasDiaSvg(cs,dias,pd,W){
-  const H=250,m={l:46,r:8,t:16,b:26},iw=W-m.l-m.r,ih=H-m.t-m.b;
-  const tots=dias.map(k=>cs.reduce((a,c)=>a+(pd[c.id][k]||0),0));
-  const ticks=nice(Math.max(...tots,1)),ymax=ticks[ticks.length-1];
-  const bw=Math.min(46,iw/dias.length*0.62),step=iw/dias.length;
-  const Y=v=>m.t+ih-v/ymax*ih;
-  let g='<g class="ax">';
-  for(const t of ticks)g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t?'var(--grid)':'var(--base)'}"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${fmt(t)}</text>`;
-  const cada=Math.ceil(dias.length/10);
-  dias.forEach((k,i)=>{if(i%cada===0||i===dias.length-1)g+=`<text x="${m.l+step*i+step/2}" y="${H-6}" text-anchor="middle">${k===dkey(new Date())?'hoje':wd(k)+' '+k.slice(8)}</text>`});
-  g+='</g>';
-  dias.forEach((k,i)=>{
-    const x=m.l+step*i+(step-bw)/2;let y=Y(0);
-    const segs=cs.map(c=>({c,v:pd[c.id][k]||0})).filter(s=>s.v>0);
-    segs.forEach((s,j)=>{
-      const h=s.v/ymax*ih,top=j===segs.length-1;const hh=Math.max(1,h-(j?2:0));y-=h;
-      const id=tipId(`${wd(k)} ${dm(k)}${k===dkey(new Date())?' (parcial)':''}`,[{c:cor(s.c),box:1,v:full(s.v),n:s.c.nome},{v:full(tots[i]),n:'total do dia'}]);
-      g+=`<path class="hit" data-tip="${id}" tabindex="0" d="${top?rtop(x,y,bw,hh,4):`M${x},${y}h${bw}v${hh}h${-bw}Z`}" fill="${cor(s.c)}"/>`;
-    });
-    if(tots[i]&&(i===dias.length-1||tots[i]===Math.max(...tots)))g+=`<text x="${x+bw/2}" y="${Y(tots[i])-5}" text-anchor="middle" fill="var(--tx)" font-size="11" font-weight="700">${fmt(tots[i])}</text>`;
-  });
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;overflow:visible" role="img" aria-label="Views ganhas por dia, empilhadas por canal">${g}</svg>`;
-}
-
-/* ---------- canal ---------- */
-function stCell(v){
-  if(!v||!Object.keys(v).length)return '<span class="fa">–</span>';
-  if(v.em)return `<a href="${esc(v.link||'#')}" target="_blank" rel="noopener" style="text-decoration:none"><b>${full(v.views||0)}</b></a>`;
-  if(v.previsto)return `<span class="sm" style="color:#84b9f3;white-space:nowrap">⏳ ${esc(dlabel(dt(v.previsto)))} ${hm(dt(v.previsto))}</span>`;
-  if(v.manual)return '<span class="sm fa">manual</span>';
-  return '–';
-}
-function vCanal(c){
-  if(!c)return '<div class="empty">Canal não encontrado</div>';
-  const head=cardCanal(c,false);
-  if(!c.tem_dados)return `<div style="max-width:560px">${head}</div><h2>Status</h2><div class="empty">Canal ${esc(c.status)}. ${esc(c.nota||'')}</div>`;
-  const its=c.itens||[],pub=its.filter(postado),ytp=pub.filter(i=>i.youtube?.em);
-  const temIG=(c.plataformas||Object.keys(PL)).includes('instagram'),temTT=(c.plataformas||Object.keys(PL)).includes('tiktok');
-  const ytv=ytp.map(i=>i.youtube.views||0);
-  const ret=ytp.map(i=>i.youtube.retencao).filter(v=>v!=null);
-  const lk=ytp.reduce((a,i)=>a+(i.youtube.likes||0)+(i.youtube.comments||0),0),yv=ytv.reduce((a,b)=>a+b,0);
-  const insc=ytp.reduce((a,i)=>a+(i.youtube.inscritos||0),0);
-  const v1h=ytp.map(i=>i.youtube.views_1h).filter(v=>v!=null);
-  const kp=`<div class="g kpis">
-    ${kpi('Views nas últimas 24h',fmt(ganho(c,24)),'YouTube'+(temIG?' + Instagram':''))}
-    ${kpi('Mediana por Short',fmt(median(ytv)),`YouTube · ${ytp.length} Shorts`)}
-    ${kpi('Retenção média',ret.length?Math.round(ret.reduce((a,b)=>a+b,0)/ret.length)+'<small>%</small>':'–',ret.length?'quanto do Short as pessoas assistem':'YouTube ainda não liberou')}
-    ${kpi('Engajamento',yv?(lk/yv*100).toFixed(1).replace('.',',')+'<small>%</small>':'–','likes + comentários / views')}
-    ${kpi('Inscritos ganhos',insc?'+'+full(insc):'–','vindos dos Shorts')}
-    ${kpi('Views na última hora',v1h.length?fmt(v1h.reduce((a,b)=>a+b,0)):'–','YouTube, todos os Shorts')}
-  </div>`;
-  // curvas
-  const cur=ytp.filter(i=>(i.curva||[]).length>1);
-  let curvasHTML='<div class="empty sm">As curvas aparecem depois que a coleta de métricas registrar o 1º Short.</div>';
-  if(cur.length){
-    const jan=S.jan,maxh=Math.max(...cur.map(i=>i.curva[i.curva.length-1][0]));
-    const x1=Math.min(jan,Math.max(maxh,6));
-    const med=[];for(let h=0;h<=x1;h++){const vs=cur.map(i=>interp(i.curva,h)).filter(v=>v!=null);if(vs.length>=Math.min(3,cur.length))med.push([h,median(vs)])}
-    const top=[...cur].sort((a,b)=>(interp(b.curva,x1)??0)-(interp(a.curva,x1)??0))[0];
-    const series=[...cur.map(i=>({nome:i.titulo,cor:'#565c69',fraco:true,larg:1.5,pts:i.curva,item:i})),
-      ...(cur.length>1&&med.length>1?[{nome:'mediana',rotulo:'mediana',cor:cor(c),larg:3,pts:med}]:[]),
-      {nome:top.titulo,rotulo:'melhor: '+top.titulo,cor:'#efefef',larg:2,pts:top.curva}];
-    const xs=[];for(let h=0;h<=x1;h++)xs.push(h);
-    curvasHTML=lineChart({h:280,series,xs,x0:0,x1,rlab:true,aria:'Views por hora desde a postagem de cada Short',
-      xticks:(a,b)=>[0,1,3,6,12,24,48,72,96,120,144,168].filter(h=>h<=b&&(b<=24||h!==1&&h!==3)).map(h=>[h,h+'h']),
-      hover:(h,px,py,{X,Y})=>{
-        let best=null,bd=1e9;for(const i of cur){const v=interp(i.curva,h);if(v==null)continue;const d=Math.abs(Y(v)-py);if(d<bd){bd=d;best={i,v}}}
-        const mv=med.find(p=>p[0]===h)?.[1];
-        const rows=[];let dots='';
-        if(best){rows.push({c:'#efefef',v:full(best.v),n:trunc(best.i.titulo,38)});
-          dots+=`<path d="${best.i.curva.filter(p=>p[0]<=x1).map((p,k)=>(k?'L':'M')+X(p[0])+','+Y(p[1])).join('')}" fill="none" stroke="#efefef" stroke-width="2.5"/><circle cx="${X(h)}" cy="${Y(best.v)}" r="4.5" fill="#efefef" stroke="var(--s1)" stroke-width="2"/>`}
-        if(mv!=null){rows.push({c:cor(c),v:full(mv),n:'mediana do canal'});dots+=`<circle cx="${X(h)}" cy="${Y(mv)}" r="4" fill="${cor(c)}" stroke="var(--s1)" stroke-width="2"/>`}
-        return {head:`${h}h depois de postar`,rows,dots};
-      }});
-  }
-  const janBtns=`<div class="seg" role="group" aria-label="Janela">${[[24,'24h'],[72,'72h'],[168,'7 dias']].map(([v,l])=>`<button data-jan="${v}" class="${S.jan===v?'on':''}">${l}</button>`).join('')}</div>`;
-  // ranking
-  const rank=[...pub].sort((a,b)=>tot(b)-tot(a));
-  const rk=rankBars(c,rank,temIG);
-  // tabela
-  const K={data:quando,titulo:i=>i.titulo||'',yt:i=>i.youtube?.views??-1,ig:i=>i.instagram?.views??-1,tt:i=>i.tiktok?.views??-1,tot:tot,ret:i=>i.youtube?.retencao??-1,dur:i=>i.youtube?.duracao_media??-1,lk:i=>i.youtube?.likes??-1,cm:i=>i.youtube?.comments??-1,vh:i=>i.youtube?.views_1h??-1};
-  const lst=[...its].sort((a,b)=>{const x=K[S.sortKey](a),y=K[S.sortKey](b);return (x>y?1:x<y?-1:0)*S.sortDir});
-  const ar=k=>S.sortKey===k?(S.sortDir>0?' ▲':' ▼'):'';
-  const maxYT=Math.max(1,...its.map(i=>i.youtube?.views||0)),maxIG=Math.max(1,...its.map(i=>i.instagram?.views||0)),maxTT=Math.max(1,...its.map(i=>i.tiktok?.views||0));
-  const ib=(v,mx,cc)=>v==null?'<span class="fa">–</span>':`<div class="ib"><span>${full(v)}</span><span class="tr"><i style="--c:${cc};width:${Math.max(2,v/mx*70)}px"></i></span></div>`;
-  const tabela=`<div class="tblw"><table><thead><tr><th></th><th data-k="titulo">Título${ar('titulo')}</th><th data-k="data">Data${ar('data')}</th>
-    <th data-k="yt" class="n">YouTube${ar('yt')}</th>${temIG?`<th data-k="ig" class="n">Instagram${ar('ig')}</th>`:''}${temTT?`<th data-k="tt" class="n">TikTok${ar('tt')}</th>`:''}<th data-k="ret" class="n hide-m">Retenção${ar('ret')}</th><th data-k="dur" class="n hide-m">Assistido${ar('dur')}</th><th data-k="lk" class="n hide-m">Likes${ar('lk')}</th><th data-k="cm" class="n hide-m">Coment.${ar('cm')}</th><th data-k="vh" class="n hide-m">Últ. hora${ar('vh')}</th>${temIG||temTT?`<th data-k="tot" class="n">Total${ar('tot')}</th>`:''}</tr></thead>
-   <tbody>${lst.map(i=>{const y=i.youtube||{};return `<tr><td>${i.capa?`<img class="cap" loading="lazy" src="${esc(i.capa)}" alt="">`:'<div class="cap"></div>'}</td>
-    <td style="min-width:200px">${esc(i.titulo)}${i.so_tiktok?' <span class="tag">só TikTok</span>':''}</td>
-    <td class="sm mu" style="white-space:nowrap">${quando(i)?esc(dlabel(dt(quando(i))))+' '+hm(dt(quando(i))):''}</td>
-    <td class="n">${y.em?`<a href="${esc(y.link||'#')}" target="_blank" rel="noopener" style="text-decoration:none">${ib(y.views||0,maxYT,PLCOR.youtube)}</a>`:stCell(y)}</td>
-    ${temIG?`<td class="n">${i.instagram?.em?ib(i.instagram.views||0,maxIG,PLCOR.instagram):stCell(i.instagram)}</td>`:''}
-    ${temTT?`<td class="n">${i.tiktok?.em?ib(i.tiktok.views||0,maxTT,PLCOR.tiktok):stCell(i.tiktok)}</td>`:''}
-    <td class="n hide-m">${y.retencao!=null?Math.round(y.retencao)+'%':'<span class="fa">–</span>'}</td>
-    <td class="n hide-m">${y.duracao_media!=null?Math.round(y.duracao_media)+'s':'<span class="fa">–</span>'}</td>
-    <td class="n hide-m">${y.likes!=null?full(y.likes):'<span class="fa">–</span>'}</td>
-    <td class="n hide-m">${y.comments!=null?full(y.comments):'<span class="fa">–</span>'}</td>
-    <td class="n hide-m">${y.views_1h!=null?full(y.views_1h):'<span class="fa">–</span>'}</td>
-    ${temIG||temTT?`<td class="n"><b>${postado(i)?full(tot(i)):''}</b></td>`:''}</tr>`}).join('')}</tbody></table></div>`;
-  return `<div class="g two" style="align-items:start">${head}<div>${kp}</div></div>
-  <div class="filtros" style="margin-top:22px"><span class="sm mu">Janela das curvas</span>${janBtns}</div>
-  <div class="g two">
-   <div class="card"><div class="chead"><h3>Como cada Short cresce</h3><span class="fa sm">views no YouTube por hora desde a postagem</span></div>
-    <div class="legend"><span><i class="lk" style="--c:#565c69"></i>cada Short</span>${cur.length>1?`<span><i class="lk" style="--c:${cor(c)}"></i>mediana do canal</span>`:''}<span><i class="lk" style="--c:#efefef"></i>melhor Short</span></div>${curvasHTML}</div>
-   <div class="card"><div class="chead"><h3>Views por Short</h3><span class="fa sm">${pub.length} publicados</span></div>${rk}</div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><div class="ch"><h3>Primeiras ${maxH}h de cada Short <small>colorido: o mais visto · tracejado: mediana</small></h3></div>${cvs.length?chart(multiLine(curveSeries,{hours:true,x0:0,x1:maxH,step:maxH>36?12:maxH>18?6:3,labels:false}),270):'<div class="empty"><b>Sem curvas ainda</b>Aparecem depois das primeiras horas de cada vídeo.</div>'}</div>
+    <div class="card"><div class="ch"><h3>Crescimento acumulado <small>views totais do canal</small></h3></div>${chart(multiLine(cum,{labels:false,area:true}),270)}</div>
   </div>
-  <h2>Shorts <small>${its.length} no total · ${its.length-pub.length} na fila</small></h2>${tabela}
-  <div class="sm fa" style="margin-top:10px">Métricas coletadas há ${c.atualizado?.metricas?ago(c.atualizado.metricas):'–'}${c.atualizado?.erros&&Object.keys(c.atualizado.erros).length?' · erros: '+esc(JSON.stringify(c.atualizado.erros)):''}</div>`;
-}
-function interp(c,h){if(!c.length||h>c[c.length-1][0])return null;let a=c[0];for(const p of c){if(p[0]===h)return p[1];if(p[0]>h)return a[1]+(p[1]-a[1])*(h-a[0])/((p[0]-a[0])||1);a=p}return a[1]}
-function rankBars(c,rank,temIG){
-  if(!rank.length)return '<div class="empty sm">Nenhum Short publicado ainda</div>';
-  const PLS=(c.plataformas||Object.keys(PL)).filter(p=>PLCOR[p]);
-  const leg=PLS.length>1?`<div class="legend">${PLS.map(p=>`<span><i class="bk" style="--c:${PLCOR[p]}"></i>${PL[p].n}</span>`).join('')}</div>`:'';
-  return leg+svgChart(W=>rankSvg(rank,PLS,W))+(rank.length>12?`<div class="xs fa" style="margin-top:6px">Mostrando os 12 maiores. Todos estão na tabela abaixo.</div>`:'');
-}
-function rankSvg(rank,PLS,W){
-  const rows=rank.slice(0,12),rh=30,lw=Math.min(220,Math.max(110,W*0.38)),m={l:lw,r:52,t:4},H=m.t+rows.length*rh+4,iw=W-m.l-m.r;
-  const nch=Math.floor(lw/6.6);
-  const mx=Math.max(1,...rows.map(tot));
-  let g='';
-  rows.forEach((i,n)=>{
-    const y=m.t+n*rh,bh=16,yb=y+(rh-bh)/2;
-    g+=`<text x="${m.l-10}" y="${yb+12}" text-anchor="end" fill="var(--mu)" font-size="12">${esc(trunc(i.titulo,nch))}</text>`;
-    const segs=PLS.map(p=>[p,i[p]?.views||0]).filter(s=>s[1]>0);
-    let x=m.l;
-    segs.forEach(([p,v],j)=>{const w=v/mx*iw,last=j===segs.length-1;const ww=Math.max(1,w-(j?2:0));const xx=x+(j?2:0);
-      const id=tipId(trunc(i.titulo,48),[{c:PLCOR[p],box:1,v:full(v),n:PL[p].n},...(segs.length>1?[{v:full(tot(i)),n:'total'}]:[])]);
-      g+=`<path class="hit" data-tip="${id}" tabindex="0" d="${last?rright(xx,yb,ww,bh,4):`M${xx},${yb}h${ww}v${bh}h${-ww}Z`}" fill="${PLCOR[p]}"/>`;x+=w});
-    g+=`<text x="${x+8}" y="${yb+12}" fill="var(--tx)" font-size="12" font-weight="700" class="num">${fmt(tot(i))}</text>`;
-  });
-  g+=`<line x1="${m.l}" x2="${m.l}" y1="0" y2="${H}" stroke="var(--base)"/>`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;overflow:visible" role="img" aria-label="Views por Short">${g}</svg>`;
-}
+  <div class="card" style="margin-top:16px;overflow-x:auto"><div class="ch"><h3>Vídeos publicados <small>${its.length} Short${its.length!==1?'s':''} · clique no cabeçalho para ordenar</small></h3></div>
+    ${its.length?`<table class="tbl"><thead><tr>${th('titulo','Vídeo')}${th('em','Publicado')}${th('views','Views')}${th('v24h','24h')}${th('likes','Likes')}${th('likep','Like %')}${th('retencao','Retenção')}<th>vs mediana</th></tr></thead><tbody>
+    ${rows.map(i=>{const y=i.youtube,vs=med?((y.views||0)/med):null;return `<tr><td class="t"><div class="vid"><img class="th sm" loading="lazy" src="${esc(i.capa||'')}" onerror="this.style.visibility='hidden'"><div style="min-width:0"><b title="${esc(i.titulo)}">${i.nome===bestId&&its.length>1?'🏆 ':''}${esc(i.titulo||i.nome)}</b>${y.link?`<span><a href="${esc(y.link)}" target="_blank" rel="noopener" style="color:var(--info)">abrir ↗</a></span>`:''}</div></div></td>
+      <td class="mu">${dayLabel(dk(td(y.em)))} ${hm(td(y.em))}</td><td><b class="num">${nf.format(y.views||0)}</b></td><td class="${y.v24h?'up':'mu'}">${y.v24h?'+'+nf.format(y.v24h):'–'}</td><td>${nf.format(y.likes||0)}</td><td>${y.views?pct((y.likes||0)/y.views*100):'–'}</td>
+      <td>${y.retencao!=null?`<div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><div class="bar" style="--c:${col};width:60px;margin:0"><i style="width:${Math.min(100,y.retencao)}%"></i></div>${pct(y.retencao,0)}</div>`:'<span class="mu">–</span>'}</td>
+      <td>${vsChip(vs,its.length>=3)}</td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Nenhum Short publicado ainda.</div>'}</div>
+  <div class="card" style="margin-top:16px"><div class="ch"><h3>Fila <small>${fila.length?`${fila.length} pendente${fila.length>1?'s':''} · até ${dayLabel(dk(td(fila[fila.length-1].t)))}`:'vazia'}</small></h3></div>
+    ${fila.length?`<div class="vl">${fila.map(e=>`<div class="vi"><img class="th sm" loading="lazy" src="${esc(e.capa||'')}" onerror="this.style.visibility='hidden'"><div class="tt"><b>${esc(e.titulo||e.nome)}</b><span>${dayLabel(dk(td(e.t)))} às ${hm(td(e.t))}</span></div><div class="vv">${e.status==='atrasado'?'<span class="chip r">atrasado</span>':`<span class="chip n">${rel(e.t)}</span>`}</div></div>`).join('')}</div>`:`<div class="empty"><b class="warnline">Fila vazia</b>Sem vídeo novo, o próximo horário passa em branco.</div>`}</div>`}`}
 
-/* ---------- hoje ---------- */
-// compara um Short com os outros do mesmo canal na mesma idade (horas desde a postagem)
-function vsMediana(c,it){
-  const cv=it.curva||[];if(cv.length<2)return null;
-  const h=cv[cv.length-1][0],v=cv[cv.length-1][1];
-  const outros=(c.itens||[]).filter(i=>i!==it&&(i.curva||[]).length>1&&i.curva[i.curva.length-1][0]>=h);
-  if(outros.length<2)return {h,v,n:outros.length};
-  const med=median(outros.map(i=>interp(i.curva,h)));
-  return {h,v,n:outros.length,med,x:med>0?v/med:null,outros};
-}
-const VS=x=>x==null?null:x>=1.5?{c:'var(--good)',i:'↑',t:'acima'}:x>=0.67?{c:'var(--warn)',i:'≈',t:'na média'}:{c:'var(--crit)',i:'↓',t:'abaixo'};
-function postHoje(c,e){
-  const it=e.it,fut=e.fut,t=e.t,y=it.youtube||{},plats=(c.plataformas||Object.keys(PL)).filter(p=>PL[p]);
-  const capa=it.capa?`<img class="cap" style="width:54px;height:96px" loading="lazy" src="${esc(it.capa)}" alt="">`:'<div class="cap" style="width:54px;height:96px"></div>';
-  if(fut)return `<div class="ph fut">${capa}<div class="pb"><div class="pt">${esc(it.titulo)}</div>
-    <div class="sm mu">Agendado ${hm(t)} · ${until(t.toISOString())} · ${e.hj.map(x=>PL[x.p].k).join(' + ')}</div></div></div>`;
-  const vm=vsMediana(c,it),st=VS(vm?.x);
-  const pl=plats.filter(p=>it[p]?.em).map(p=>`<span><i class="bk" style="--c:${PLCOR[p]}"></i>${PL[p].k} <b class="num">${full(it[p].views||0)}</b></span>`).join('');
-  const ext=[y.likes!=null?full(y.likes)+' likes':null,y.comments!=null?full(y.comments)+' coment.':null,y.views_1h!=null?full(y.views_1h)+' na última hora':null,y.retencao!=null?Math.round(y.retencao)+'% retenção':null].filter(Boolean).join(' · ');
-  let comp='<div class="sm fa">Aguardando a 1ª coleta de métricas</div>';
-  if(vm&&vm.med!=null)comp=`<div class="veredito" style="margin-top:0"><span class="ic" style="background:${st.c}">${st.i}</span>${vm.x.toFixed(1).replace('.',',')}× a mediana do canal com ${vm.h}h <span class="fa sm" style="font-weight:500">(mediana ${fmt(vm.med)}, ${vm.n} Shorts)</span></div>`;
-  else if(vm)comp=`<div class="sm fa">Com ${vm.h}h de vida · poucos Shorts antigos para comparar</div>`;
-  let graf='';
-  if((it.curva||[]).length>1){
-    const x1=Math.max(24,it.curva[it.curva.length-1][0]);
-    const outros=(c.itens||[]).filter(i=>i!==it&&(i.curva||[]).length>1);
-    const med=[];for(let h=0;h<=x1;h++){const vs=outros.map(i=>interp(i.curva,h)).filter(v=>v!=null);if(vs.length>=2)med.push([h,median(vs)])}
-    const xs=[];for(let h=0;h<=x1;h++)xs.push(h);
-    graf=lineChart({h:150,x0:0,x1,xs,aria:'Views por hora deste Short e mediana do canal',
-      series:[...(med.length>1?[{nome:'mediana do canal',cor:'#6b707c',larg:2,pts:med}]:[]),{nome:'este Short',cor:cor(c),larg:2.5,pts:it.curva}],
-      xticks:(a,b)=>(b>36?[0,12,24,48,72,96,120,144,168]:[0,3,6,12,24]).filter(h=>h<=b).map(h=>[h,h+'h']),xlabel:h=>h+'h depois de postar'});
-  }
-  return `<div class="ph">${capa}<div class="pb">
-    <div class="row"><div class="pt" style="flex:1">${y.link?`<a href="${esc(y.link)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(it.titulo)} ↗</a>`:esc(it.titulo)}</div></div>
-    <div class="sm mu">${linhaDia(it,e.hj)}</div>
-    <div class="row" style="gap:14px;margin:6px 0 2px"><span class="big num">${fmt(tot(it))}</span><span class="xs mu">views</span><span class="legend" style="margin:0">${pl}</span></div>
-    ${comp}${ext?`<div class="xs mu" style="margin-top:4px">${ext}</div>`:''}
-    ${graf?`<div class="legend" style="margin:10px 0 2px">${(it.curva&&(c.itens||[]).filter(i=>i!==it&&(i.curva||[]).length>1).length>=2)?'<span><i class="lk" style="--c:#6b707c"></i>mediana do canal</span>':''}<span><i class="lk" style="--c:${cor(c)}"></i>este Short</span></div>${graf}`:''}
-  </div></div>`;
-}
-function repost(e){
-  return `<div class="li" style="padding:6px 0;border-top:1px solid var(--bd)"><div class="ti sm">${esc(e.it.titulo)}</div>
-   ${e.hj.map(x=>`<span class="sm num" style="white-space:nowrap"><i class="bk" style="--c:${PLCOR[x.p]}"></i> ${PL[x.p].k} ${x.fut?'<span class="fa">agendado '+hm(x.t)+'</span>':hm(x.t)+' · <b>'+full(e.it[x.p]?.views||0)+'</b>'}</span>`).join('')}</div>`;
-}
-function linhaDia(it,hj){
-  const hoje=hj.map(x=>`${PL[x.p].k} ${x.fut?'agendado '+hm(x.t):hm(x.t)+' ✓'}`).join(' · ');
-  const antes=Object.keys(PL).filter(p=>it[p]?.em&&!hj.some(x=>x.p===p)).map(p=>[p,dt(it[p].em)]).sort((a,b)=>a[1]-b[1])[0];
-  const prim=hj.find(x=>!x.fut);
-  return esc(hoje)+(antes?` <span class="fa">· no ${PL[antes[0]].n} desde ${esc(dlabel(antes[1]))}</span>`:prim?` <span class="fa">· há ${ago(prim.t.toISOString())}</span>`:'');
-}
-function vHoje(){
-  const dia=addDays(dkey(new Date()),S.dia);
-  // um Short entra no dia se teve (ou tem previsto) post em alguma rede nesse dia; repost em outra rede aparece como tal
-  const ev=[];
-  for(const c of D.canais)for(const it of (c.itens||[])){
-    const hj=Object.keys(PL).map(p=>{const v=it[p]||{},s=v.em||v.previsto;return s&&dkey(dt(s))===dia?{p,t:dt(s),fut:!v.em}:null}).filter(Boolean).sort((a,b)=>a.t-b.t);
-    if(!hj.length)continue;
-    const novo=hj.some(x=>x.p==='youtube')||!Object.keys(PL).some(p=>it[p]?.em&&dkey(dt(it[p].em))<dia);  // YouTube é a rede principal
-    ev.push({c,it,hj,t:hj[0].t,fut:!postado(it),feito:hj.some(x=>!x.fut),novo})}
-  ev.sort((a,b)=>a.t-b.t);
-  const porCanal=new Map();
-  for(const e of ev){if(!porCanal.has(e.c))porCanal.set(e.c,[]);porCanal.get(e.c).push(e)}
-  const feitos=ev.filter(e=>e.feito);
-  const comS=D.canais.filter(c=>(c.serie||[]).length);
-  const vd=comS.reduce((a,c)=>a+(porDia(c,[dia])[dia]||0),0);
-  const melhor=[...feitos].sort((a,b)=>tot(b.it)-tot(a.it))[0];
-  const prox=S.dia===0?agrupar(eventos()).find(e=>e.fut&&e.t>Date.now()):null;
-  const kp=`<div class="g kpis">
-    ${kpi(S.dia===0?'Posts hoje':'Posts ontem',`${feitos.length}<small>de ${ev.length}</small>`,'Shorts com post feito / previsto no dia (inclui reposts)')}
-    ${kpi('Views ganhas no dia',fmt(vd),'todos os canais, todos os Shorts')}
-    ${kpi('Melhor post do dia',melhor?fmt(tot(melhor.it)):'–',melhor?esc(trunc(melhor.it.titulo,34))+' · '+esc(melhor.c.nome):'nenhum postado ainda')}
-    ${kpi('Próximo post',prox?hm(prox.t):'–',prox?esc(prox.c.nome)+' · '+until(prox.t.toISOString()):S.dia===0?'nada agendado':'')}
-  </div>`;
-  const seg=`<div class="seg" role="group" aria-label="Dia">${[[0,'Hoje'],[-1,'Ontem']].map(([v,l])=>`<button data-dia="${v}" class="${S.dia===v?'on':''}">${l}</button>`).join('')}</div>`;
-  const ordem=D.canais.filter(c=>porCanal.has(c));
-  const sem=D.canais.filter(c=>!porCanal.has(c)&&c.tem_dados);
-  const blocos=ordem.map(c=>{
-    const l=porCanal.get(c).sort((a,b)=>a.t-b.t);
-    const g=porDia(c,[dia])[dia];
-    return `<div class="card ch" style="--c:${cor(c)};cursor:default">
-      <div class="row"><h3><a href="#/canal/${esc(c.id)}" style="text-decoration:none">${FLAG[c.idioma]||''} ${esc(c.nome)}</a></h3><span class="sp"></span>${(c.serie||[]).length?`<span class="sm mu">canal no dia: <b style="color:var(--tx)">${g>0?'+':''}${fmt(g||0)}</b></span>`:''}</div>
-      ${l.filter(e=>e.novo).map(e=>postHoje(c,e)).join('')||'<div class="sm fa" style="margin-top:10px">Nenhum Short novo neste dia.</div>'}
-      ${l.some(e=>!e.novo)?`<div class="xs mu" style="margin:14px 0 4px;font-weight:650">Repostados em outra rede</div>${l.filter(e=>!e.novo).map(e=>repost(e)).join('')}`:''}</div>`}).join('');
-  return `<div class="filtros">${seg}<span class="sm mu">${dlabel(kDate(dia))}</span></div>${kp}
-   <h2>Por canal</h2>
-   ${ordem.length?`<div class="g chs" style="grid-template-columns:repeat(auto-fill,minmax(420px,1fr))">${blocos}</div>`:'<div class="empty">Nenhum post previsto neste dia.</div>'}
-   ${sem.length?`<div class="sm fa" style="margin-top:12px">Sem post neste dia: ${sem.map(c=>esc(c.nome)).join(', ')}</div>`:''}`;
-}
+/* ============ HOJE ============ */
+function vHoje(){const t=today(),am=addD(t,1);const evT=D.eventos.filter(e=>dk(td(e.t))===t),evA=D.eventos.filter(e=>dk(td(e.t))===am);
+  const now=hourBRT(new Date()),H0=8,H1=24,xp=h=>(Math.max(H0,Math.min(H1,h))-H0)/(H1-H0)*100;
+  const pub=evT.filter(e=>e.status==='publicado').length,ag=evT.filter(e=>e.status==='agendado').length,at=evT.filter(e=>e.status==='atrasado').length;
+  const lanes=comDados().map(c=>{const es=evT.filter(e=>e.canal===c.id);
+    return `<div class="lane"><div class="ln"><i class="cdot" style="--c:${cor(c)}"></i><span>${esc(c.nome)}</span></div><div class="track">${es.map(e=>`<div class="tk ${e.status}" style="left:${xp(hourBRT(td(e.t)))}%;--c:${cor(c)}" data-tip="${esc(e.titulo||e.nome)}|${hm(td(e.t))}|${e.status}|${e.views??''}">${e.status==='publicado'?'✓':e.status==='atrasado'?'!':'◷'}</div>`).join('')}${!es.length?'<span class="mu" style="position:absolute;left:10px;top:7px;font-size:11.5px">nada hoje</span>':''}${now>=H0?`<div style="position:absolute;top:-4px;bottom:-4px;left:${xp(now)}%;width:2px;background:var(--bad);border-radius:2px"></div>`:''}</div></div>`}).join('');
+  const list=es=>es.length?es.map(e=>{const c=canal(e.canal);return `<div class="ecard"><img class="th sm" loading="lazy" src="${esc(e.capa||'')}" onerror="this.style.visibility='hidden'"><div class="tt"><b>${esc(e.titulo||e.nome)}</b><span><i class="cdot" style="--c:${cor(c)}"></i>${esc(c.nome)} · ${hm(td(e.t))}</span></div><div style="text-align:right;flex:none">${e.status==='publicado'?`<span class="chip g">✓ no ar</span><div class="num" style="margin-top:4px;font-weight:600">${fmt(e.views||0)} <span class="mu" style="font-size:11px;font-family:var(--fn)">views</span></div>`:e.status==='atrasado'?'<span class="chip r">⚠ atrasado</span>':`<span class="chip n">◷ ${rel(e.t)}</span>`}</div></div>`}).join(''):'<div class="empty">Nada por aqui.</div>';
+  extra=()=>$$('[data-tip]').forEach(el=>{const [ti,h,st,v]=el.dataset.tip.split('|');el.onmousemove=e=>showTip(e,`${h} · ${st}`,[{l:ti,v:v?fmt(+v)+' views':''}]);el.onmouseleave=hideTip});
+  return topbar('Hoje',`${wd(t)}, ${+t.slice(8)} de ${MES[+t.slice(5,7)-1]}`)
+  +`<div class="grid g4">${kpi('Posts hoje',evT.length,'em todos os canais')}${kpi('Já no ar',`<span class="up">${pub}</span>`,'publicados hoje')}${kpi('Agendados',ag,'ainda vão sair hoje')}${kpi('Atrasados',`<span class="${at?'dn':''}">${at}</span>`,at?'passaram do horário':'tudo em dia')}</div>
+  <div class="card" style="margin-top:16px"><div class="ch"><h3>Linha do tempo <small>8h–24h · linha vermelha = agora (${hm(new Date())})</small></h3></div>
+   <div class="hours">${[8,10,12,14,16,18,20,22,24].map(h=>`<span style="left:${xp(h)}%">${h}h</span>`).join('')}</div>${lanes}</div>
+  <div class="grid g2" style="margin-top:16px"><div class="card"><div class="ch"><h3>Hoje</h3></div>${list(evT)}</div><div class="card"><div class="ch"><h3>Amanhã <small>${dshort(am)}</small></h3></div>${list(evA)}</div></div>`}
 
-/* ---------- calendário ---------- */
-function vCal(sel){
-  const comEv=D.canais.filter(c=>(c.itens||[]).length);
-  if(!sel)sel=(comEv.find(c=>c.fila_n)||comEv[0]||D.canais[0]||{}).id;
-  const cs=sel==='todos'?D.canais:D.canais.filter(c=>c.id===sel);
-  const lista=agrupar(eventos().filter(e=>cs.includes(e.c)));
-  const hoje=dkey(new Date());
-  // semanas: começa na segunda da semana passada, mostra até cobrir a fila (mín. 3, máx. 6 semanas)
-  const dow=(new Date(hoje+'T12:00:00Z').getUTCDay()+6)%7;
-  const ini=addDays(hoje,-dow-7);
-  const ultimo=lista.length?dkey(lista[lista.length-1].t):hoje;
-  let nsem=3;while(nsem<6&&addDays(ini,nsem*7-1)<ultimo)nsem++;
-  const porDiaEv={};for(const e of lista){const k=dkey(e.t);(porDiaEv[k]=porDiaEv[k]||[]).push(e)}
-  const chips=[...D.canais.map(c=>`<a href="#/calendario/${c.id}" class="chip ${c.id===sel?'on':''}"><span class="sw" style="--c:${cor(c)}"></span>${esc(c.nome)}</a>`),`<a href="#/calendario/todos" class="chip ${sel==='todos'?'on':''}">Todos</a>`].join('');
-  const fut=lista.filter(e=>e.fut),feitos=lista.filter(e=>!e.fut);
-  const resumo=`<div class="g kpis" style="margin-bottom:16px">
-    ${kpi('Agendados',fut.length,sel==='todos'?'todos os canais':'neste canal')}
-    ${kpi('Próximo post',fut[0]?hm(fut[0].t):'–',fut[0]?esc(dlabel(fut[0].t))+' · '+until(fut[0].t):'fila vazia')}
-    ${kpi('Fila acaba',fut.length?esc(dlabel(fut[fut.length-1].t)):'–',fut.length?avisoFila(fut[fut.length-1].t):'')}
-    ${kpi('Já publicados',feitos.length,feitos.length?fmt(feitos.reduce((a,e)=>a+e.ps.reduce((s,x)=>s+(x.v?.views||0),0),0))+' views somadas':'')}
-  </div>`;
-  let grade=`<div class="cal">${['seg','ter','qua','qui','sex','sáb','dom'].map(d=>`<div class="wd">${d}</div>`).join('')}`;
-  for(let i=0;i<nsem*7;i++){
-    const k=addDays(ini,i),l=porDiaEv[k]||[],pas=k<hoje;
-    grade+=`<div class="day ${k===hoje?'hoje':''} ${pas?'pas':''} ${l.length?'':'vazio'}"><div class="dn">${wd(k)} ${dm(k)}${k===hoje?'<em>HOJE</em>':''}${l.length?`<span class="sp"></span><span class="fa xs">${l.length}</span>`:''}</div>
-     ${l.map(e=>{const vw=e.ps.reduce((s,x)=>s+(x.v?.views||0),0);
-       const id=tipId(`${e.c.nome} · ${dlabel(e.t)} ${hm(e.t)}`,[{c:cor(e.c),v:e.fut?until(e.t):full(vw)+' views',n:trunc(e.it.titulo,44)},...e.ps.map(x=>({v:PL[x.p].n,n:x.fut?'agendado':'publicado'}))]);
-       return `<div class="ev ${e.fut?'':'feito'}" style="--c:${cor(e.c)}" data-tip="${id}" tabindex="0"><div style="min-width:0"><div><span class="eh">${hm(e.t)}</span>${e.ps.map(x=>`<span class="pf">${PL[x.p].k}</span>`).join('')}</div>
-        <div class="et">${sel==='todos'?`<b>${esc(e.c.nome)}</b> · `:''}${esc(e.it.titulo)}</div>${!e.fut&&vw?`<div class="em">${fmt(vw)} views</div>`:''}</div></div>`}).join('')}</div>`;
-  }
-  grade+='</div>';
-  return `<div class="filtros"><span class="sm mu">Canal</span><div class="chips">${chips}</div></div>
-   ${filaLanes()}
-   ${resumo}${grade}`;
-}
-function avisoFila(t){const d=(dt(t)-Date.now())/864e5;return d<2?`<span style="color:var(--warn)">⚠ menos de 2 dias de fila</span>`:`${Math.floor(d)} dias de conteúdo`}
-function filaLanes(){
-  // pista por canal: posts publicados (vazados) e agendados (cheios) de -3 a +14 dias
-  const cs=D.canais.filter(c=>(c.itens||[]).length);if(!cs.length)return '';
-  return `<div class="card" style="margin-bottom:16px"><div class="chead"><h3>Fila de cada canal</h3><span class="fa sm">○ publicado · ● agendado · faixa = dias com conteúdo garantido</span></div>
-   <div style="overflow-x:auto">${svgChart(W=>lanesSvg(cs,W),640)}</div></div>`;
-}
-function lanesSvg(cs,W){
-  const rh=34,m={l:150,r:130,t:22},H=m.t+cs.length*rh+4,iw=W-m.l-m.r;
-  const t0=Date.now()-3*864e5,t1=Date.now()+14*864e5,X=t=>m.l+(t-t0)/(t1-t0)*iw;
-  let g='<g class="ax">';
-  for(let d=-3;d<=14;d++){const k=dkey(new Date(Date.now()+d*864e5)),t=new Date(k+'T03:00:00Z').getTime();if(t<t0)continue;
-    g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${m.t-6}" y2="${H}" stroke="var(--grid)"/>`;if(d%2===0||d===0)g+=`<text x="${X(t)+3}" y="12">${d===0?'hoje':dm(k)}</text>`}
-  g+=`</g><line x1="${X(Date.now())}" x2="${X(Date.now())}" y1="${m.t-8}" y2="${H}" stroke="var(--tx)" stroke-width="1.5"/>`;
-  cs.forEach((c,n)=>{
-    const y=m.t+n*rh+rh/2;
-    g+=`<text x="${m.l-12}" y="${y+4}" text-anchor="end" fill="var(--tx)" font-size="12" font-weight="650">${esc(trunc(c.nome,20))}</text>
-      <line x1="${m.l}" x2="${m.l+iw}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="6" stroke-linecap="round"/>`;
-    const evs=agrupar(eventos().filter(e=>e.c===c&&e.t>=t0&&e.t<=t1));
-    const fut=evs.filter(e=>e.fut);
-    if(fut.length)g+=`<line x1="${X(Math.max(Date.now(),t0))}" x2="${X(fut[fut.length-1].t)}" y1="${y}" y2="${y}" stroke="${cor(c)}" stroke-width="6" stroke-linecap="round" opacity=".35"/>`;
-    for(const e of evs){const id=tipId(`${c.nome} · ${dlabel(e.t)} ${hm(e.t)}`,[{c:cor(c),v:e.fut?until(e.t):full(e.ps.reduce((s,x)=>s+(x.v?.views||0),0))+' views',n:trunc(e.it.titulo,44)}]);
-      g+=`<g class="hit" data-tip="${id}" tabindex="0"><circle cx="${X(e.t)}" cy="${y}" r="12" fill="transparent"/><circle cx="${X(e.t)}" cy="${y}" r="4.5" fill="${e.fut?cor(c):'var(--s1)'}" stroke="${e.fut?'var(--s1)':cor(c)}" stroke-width="2"/></g>`}
-    const fim=c.fila_ate?dt(c.fila_ate):null,dias=fim?(fim-Date.now())/864e5:-1;
-    const txt=fim?`fila até ${wd(dkey(fim))} ${dm(dkey(fim))}`:'fila vazia';
-    g+=`<text x="${m.l+iw+12}" y="${y+4}" font-size="12" fill="${dias<2?'var(--warn)':'var(--mu)'}">${dias<2?'⚠ ':''}${esc(txt)}</text>`;
-  });
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;overflow:visible" role="img" aria-label="Fila de postagens por canal">${g}</svg>`;
-}
+/* ============ CALENDÁRIO ============ */
+function weekStart(k){return addD(k,-((kd(k).getUTCDay()+6)%7))}
+function evCard(e){const c=canal(e.canal);return `<div class="ecard"><img class="th sm" loading="lazy" src="${esc(e.capa||'')}" onerror="this.style.visibility='hidden'"><div class="tt"><b>${esc(e.titulo||e.nome)}</b><span><i class="cdot" style="--c:${cor(c)}"></i>${esc(c.nome)} · ${hm(td(e.t))}</span></div><div style="text-align:right;flex:none">${e.status==='publicado'?`<div class="num" style="font-weight:600">${fmt(e.views||0)}</div><div class="mu" style="font-size:10.5px">views</div>${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener" style="font-size:11px;color:var(--info)">abrir ↗</a>`:''}`:e.status==='atrasado'?'<span class="chip r">atrasado</span>':`<span class="chip n">${rel(e.t)}</span>`}</div></div>`}
+function vCal(){const t=today();if(!S.calSel)S.calSel=t;if(!S.calMonth)S.calMonth=S.calSel.slice(0,7);
+  const [Y,M]=S.calMonth.split('-').map(Number),first=`${S.calMonth}-01`,start=weekStart(first);
+  const cs=comDados(),on=id=>!S.calOff.includes(id);
+  const byDay={};for(const e of D.eventos){if(!on(e.canal))continue;const k=dk(td(e.t));(byDay[k]=byDay[k]||[]).push(e)}
+  for(const k in byDay)byDay[k].sort((a,b)=>a.t<b.t?-1:1);
+  const gain=k=>cs.filter(c=>on(c.id)).reduce((a,c)=>a+((c.diario||{})[k]||0),0);
+  const cells=Array.from({length:42},(_,i)=>addD(start,i)),nCells=cells[35].slice(0,7)!==S.calMonth?35:42;
+  const maxG=Math.max(1,...cells.map(gain));
+  const auto=cs.filter(c=>on(c.id)&&c.status!=='pausado'&&c.automacao&&/auto/i.test(c.automacao.youtube||''));
+  const gaps=k=>k>t?auto.filter(c=>!(byDay[k]||[]).some(e=>e.canal===c.id)):[];
+  const mode=S.calMode;
+  const title=mode==='semana'?(()=>{const ws=weekStart(S.calSel),we=addD(ws,6);return ws.slice(5,7)===we.slice(5,7)?`${+ws.slice(8)} – ${+we.slice(8)} de ${MES[+we.slice(5,7)-1]}`:`${+ws.slice(8)} ${MES[+ws.slice(5,7)-1].slice(0,3)} – ${+we.slice(8)} ${MES[+we.slice(5,7)-1].slice(0,3)}`})():`${MES[M-1][0].toUpperCase()+MES[M-1].slice(1)} ${Y}`;
+  const head=`<div class="calhd"><button class="ib" data-cm="-1" title="anterior (←)">${ic('l')}</button><button class="ib" data-cm="1" title="próximo (→)">${ic('r')}</button><h2>${title}</h2><button class="btn" data-cm="0">Hoje</button><div style="flex:1"></div>
+    <div class="seg">${[['mes','Mês'],['semana','Semana'],['lista','Lista']].map(([v,l])=>`<button data-mode="${v}" class="${mode===v?'on':''}">${l}</button>`).join('')}</div></div>
+    <div class="fchips" style="margin-bottom:14px">${cs.map(c=>`<button class="fchip ${on(c.id)?'':'off'}" data-cf="${c.id}" style="--c:${cor(c)}"><i></i>${esc(c.nome)}</button>`).join('')}<span class="mu" style="font-size:11.5px;align-self:center;margin-left:6px">sólido = no ar · tracejado = agendado · vermelho = atrasado</span></div>`;
+  let body='';
+  if(mode==='mes'){body=`<div class="cal">${['seg','ter','qua','qui','sex','sáb','dom'].map(w=>`<div class="wd">${w}</div>`).join('')}${cells.slice(0,nCells).map(k=>{const es=byDay[k]||[],g=gain(k),gp=gaps(k),inM=k.slice(0,7)===S.calMonth;
+    return `<div class="day ${inM?'':'out'} ${k===t?'today':''} ${k===S.calSel?'sel':''}" data-day="${k}"><div class="dn"><b>${+k.slice(8)}</b>${g?`<span class="vw">+${fmt(g)}</span>`:''}</div>
+      ${es.slice(0,3).map(e=>`<div class="ev ${e.status}" style="--c:${cor(canal(e.canal))}"><span class="tm">${hm(td(e.t))}</span><span class="ti">${esc(e.titulo||'')}</span></div>`).join('')}${es.length>3?`<div class="more">+${es.length-3} mais</div>`:''}${gp.length&&inM?`<div class="gap">⚠ ${gp.length} sem vídeo</div>`:''}<div class="heat" style="--h:${(g/maxG*.9).toFixed(2)}"></div></div>`}).join('')}</div>`}
+  else if(mode==='semana'){const ws=weekStart(S.calSel),wdays=Array.from({length:7},(_,i)=>addD(ws,i));
+    const hs=wdays.flatMap(k=>(byDay[k]||[]).map(e=>hourBRT(td(e.t))));const H0=Math.max(0,Math.min(9,...hs.map(Math.floor))),H1=24,PX=46;
+    body=`<div class="week"><div style="border-bottom:1px solid var(--line)"></div>${wdays.map(k=>`<div class="wh ${k===t?'today':''}" data-day="${k}">${wd(k)}<b>${+k.slice(8)}</b>${gain(k)?`<span class="up" style="font-size:10.5px">+${fmt(gain(k))}</span>`:'&nbsp;'}</div>`).join('')}
+      <div>${Array.from({length:H1-H0},(_,i)=>`<div class="hr">${H0+i}h</div>`).join('')}</div>
+      ${wdays.map(k=>{const es=byDay[k]||[];const slots={};return `<div class="col">${Array.from({length:H1-H0},()=>'<div class="slot"></div>').join('')}${es.map(e=>{const h=hourBRT(td(e.t)),key=Math.floor(h*2);const n=slots[key]=(slots[key]||0)+1;return `<div class="wev ${e.status}" style="top:${(h-H0)*PX+1+(n-1)*6}px;height:${PX-4}px;left:${4+(n-1)*8}px;--c:${cor(canal(e.canal))}" data-day="${k}" title="${esc(canal(e.canal).nome)} · ${esc(e.titulo)}"><b>${hm(td(e.t))}</b> ${esc((e.titulo||'').slice(0,46))}</div>`}).join('')}${k===t?`<div class="nowline" style="top:${(hourBRT(new Date())-H0)*PX}px"></div>`:''}</div>`}).join('')}</div>`}
+  else{const ks=Object.keys(byDay).filter(k=>k.slice(0,7)===S.calMonth).sort();body=ks.length?`<div class="card">${ks.map(k=>`<div class="dsec" style="${k===t?'color:#c4b5fd':''}">${dayLabel(k)} · ${dshort(k)}${gain(k)?` <span class="up" style="text-transform:none;letter-spacing:0;font-weight:500">· +${fmt(gain(k))} views</span>`:''}</div>${byDay[k].map(evCard).join('')}`).join('')}</div>`:'<div class="card empty">Nada neste mês.</div>'}
+  extra=()=>{
+    $$('[data-cm]').forEach(b=>b.onclick=()=>{const d=+b.dataset.cm;if(!d){S.calSel=t;S.calMonth=t.slice(0,7)}else if(mode==='semana'){S.calSel=addD(S.calSel,7*d);S.calMonth=S.calSel.slice(0,7)}else{let y=Y,m=M+d;if(m<1){m=12;y--}if(m>12){m=1;y++}S.calMonth=`${y}-${String(m).padStart(2,'0')}`;S.calSel=S.calMonth===t.slice(0,7)?t:S.calMonth+'-01'}render(false)});
+    $$('[data-mode]').forEach(b=>b.onclick=()=>{S.calMode=b.dataset.mode;save();render(false)});
+    $$('[data-cf]').forEach(b=>b.onclick=()=>{const id=b.dataset.cf;S.calOff=S.calOff.includes(id)?S.calOff.filter(x=>x!==id):[...S.calOff,id];save();render(false)});
+    $$('[data-day]').forEach(b=>b.onclick=()=>{S.calSel=b.dataset.day;S.calMonth=S.calSel.slice(0,7);render(false)});
+  };
+  const sel=S.calSel,es=byDay[sel]||[],gp=gaps(sel);
+  const gby=cs.filter(c=>on(c.id)).map(c=>({c,v:(c.diario||{})[sel]||0})).filter(x=>x.v).sort((a,b)=>b.v-a.v);
+  const drawer=`<div class="card drawer"><div class="mu" style="font-size:12px">${dayLabel(sel)}</div><div class="num" style="font-size:24px;font-weight:600;margin-bottom:8px">${+sel.slice(8)} de ${MES[+sel.slice(5,7)-1]}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip g">${es.filter(e=>e.status==='publicado').length} no ar</span><span class="chip n">${es.filter(e=>e.status==='agendado').length} agendado${es.filter(e=>e.status==='agendado').length!==1?'s':''}</span>${es.some(e=>e.status==='atrasado')?`<span class="chip r">${es.filter(e=>e.status==='atrasado').length} atrasado(s)</span>`:''}${gain(sel)?`<span class="chip y">+${fmt(gain(sel))} views no dia</span>`:''}</div>
+    ${gp.length?`<div class="dsec">Sem vídeo na fila</div>${gp.map(c=>`<div class="ecard" style="border-color:rgba(251,191,36,.3)"><i class="cdot" style="--c:${cor(c)}"></i><div class="tt"><b>${esc(c.nome)}</b><span class="warnline">o horário vai passar em branco</span></div></div>`).join('')}`:''}
+    <div class="dsec">Posts</div>${es.length?es.map(evCard).join(''):'<div class="empty" style="padding:16px">Nenhum post neste dia.</div>'}
+    ${gby.length?`<div class="dsec">Views ganhas no dia</div>${gby.map(x=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12.5px"><i class="cdot" style="--c:${cor(x.c)}"></i><span style="flex:1">${esc(x.c.nome)}</span><b class="num">${nf.format(x.v)}</b></div>`).join('')}`:''}</div>`;
+  return topbar('Calendário','postagens feitas e agendadas · clique num dia para ver os detalhes · ← → navegam')+head+`<div class="calwrap"><div>${body}</div>${drawer}</div>`}
+document.addEventListener('keydown',e=>{if(route().p!=='calendario'||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowLeft')$('[data-cm="-1"]')?.click();if(e.key==='ArrowRight')$('[data-cm="1"]')?.click()});
 
-load();setInterval(load,60000);
+/* ============ COMPARAR ============ */
+function vComparar(){const cs=comDados(),days=range(S.per);
+  const rows=cs.map(c=>{const k=K(c),its=yts(c),ini0=its.length?Math.min(...its.map(i=>+td(i.youtube.em))):Date.now(),vida=Math.max(1,(Date.now()-ini0)/864e5);
+    return {c,k,per:winSum(c,days),med:median(its.map(i=>i.youtube.views||0)),fila:agend(c).length,porDia:k.total/vida,like:k.total?k.likes/k.total*100:0}});
+  const cols=[[r=>r.per,fmt,`Views ${S.per}d`,1],[r=>r.k.v24h,fmt,'24h',1],[r=>r.k.total,fmt,'Total',1],[r=>r.k.publicados,v=>v,'Shorts'],[r=>r.k.media,fmt,'Média/Short'],[r=>r.med,fmt,'Mediana'],[r=>r.k.melhor,fmt,'Melhor'],[r=>r.porDia,fmt,'Views/dia de vida'],[r=>r.like,v=>pct(v),'Likes/view']];
+  const mx=f=>Math.max(...rows.map(f));
+  const per=cs.map(c=>({id:c.id,n:c.nome,c:cor(c),p:days.map(k=>[new Date(k+'T12:00:00-03:00').getTime()/1000,(c.diario||{})[k]||0])}));
+  const h24=cs.map(c=>{const v=yts(c).filter(i=>i.curva&&i.curva.length&&i.curva[i.curva.length-1][0]>=24).map(i=>{let x=0;for(const p of i.curva){if(p[0]<=24)x=p[1];else break}return x});return {c,v:v.length?median(v):null,n:v.length}}).sort((a,b)=>(b.v??-1)-(a.v??-1));
+  const mh=Math.max(1,...h24.map(x=>x.v||0));
+  return topbar('Comparar canais','quem está indo melhor, lado a lado · o maior valor de cada coluna fica em destaque',perSeg())
+  +`<div class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Canal</th>${cols.map(x=>`<th>${x[2]}</th>`).join('')}<th>Fila</th><th>Régua</th></tr></thead><tbody>
+  ${rows.sort((a,b)=>b.per-a.per||b.k.total-a.k.total).map(r=>`<tr style="cursor:pointer" data-go="#/canal/${r.c.id}"><td class="t"><div style="display:flex;align-items:center;gap:10px;min-width:210px"><span class="av" style="--c:${cor(r.c)};width:30px;height:30px;border-radius:9px;font-size:11.5px;box-shadow:none">${ini(r.c.nome)}${avImg(r.c)}</span><div><b style="font-weight:600">${esc(r.c.nome)}</b><div class="mu" style="font-size:11px">${LANG[r.c.idioma]||''} · <span class="${r.c.status==='ativo'?'up':'warnline'}">${statusTxt[r.c.status]}</span></div></div></div></td>
+    ${cols.map(x=>{const v=x[0](r),m=mx(x[0]),top=v===m&&v>0;return `<td><span class="num" style="font-weight:${top?700:500};${top?'color:#fff':''}">${x[1](v)}</span>${x[3]?`<div class="bar" style="--c:${cor(r.c)}"><i style="width:${m?v/m*100:0}%"></i></div>`:''}</td>`}).join('')}
+    <td class="${r.fila===0?'badline':''}">${r.fila}</td><td>${r.c.regua?`<span class="chip ${({pivotar:'r',iterar:'y',dobrar:'g',coletando:'n'})[r.c.regua.cod]||'n'}">${r.c.regua.cod==='coletando'?r.c.regua.n+'/10':r.c.regua.cod}</span>`:'–'}</td></tr>`).join('')}</tbody></table></div>
+  <div class="grid g21" style="margin-top:16px">
+   <div class="card"><div class="ch"><h3>Views por dia, canal a canal <small>${S.per} dias</small></h3></div>${chart(multiLine(per,{daily:true}),300)}</div>
+   <div class="card"><div class="ch"><h3>Força nas primeiras 24h <small>mediana de views por Short</small></h3></div>
+    ${h24.map(x=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span><i class="cdot" style="--c:${cor(x.c)}"></i>${esc(x.c.nome)}</span><b class="num">${x.v==null?'<span class="mu">–</span>':fmt(x.v)}</b></div><div class="bar" style="--c:${cor(x.c)}"><i style="width:${(x.v||0)/mh*100}%"></i></div><div class="mu" style="font-size:10.5px;margin-top:4px">${x.n?`${x.n} vídeo${x.n>1?'s':''} com 24h completas`:'nenhum vídeo com 24h ainda'}</div></div>`).join('')}</div>
+  </div>`}
+
+/* ============ TODOS OS VÍDEOS ============ */
+function vVideos(){const cs=comDados();const all=cs.filter(c=>!S.vidOff.includes(c.id)).flatMap(c=>{const med=median(yts(c).map(i=>i.youtube.views||0)),n=yts(c).length;return yts(c).map(i=>({i,c,med,n}))});
+  const q=S.vidQ.toLowerCase(),list=all.filter(x=>!q||(x.i.titulo||'').toLowerCase().includes(q));
+  const g=x=>{const y=x.i.youtube;return S.vidSort==='em'?y.em:S.vidSort==='titulo'?(x.i.titulo||''):S.vidSort==='likep'?(y.views?(y.likes||0)/y.views:0):S.vidSort==='vsmed'?(x.med?(y.views||0)/x.med:0):(y[S.vidSort]??-1)};
+  list.sort((a,b)=>(g(a)>g(b)?1:g(a)<g(b)?-1:0)*S.vidDir);
+  const th=(k,l)=>`<th data-vs="${k}" class="${S.vidSort===k?'on':''}">${l}${S.vidSort===k?(S.vidDir>0?' ↑':' ↓'):''}</th>`;
+  const totV=list.reduce((a,x)=>a+(x.i.youtube.views||0),0);
+  extra=()=>{$$('[data-vs]').forEach(t=>t.onclick=()=>{const k=t.dataset.vs;if(S.vidSort===k)S.vidDir*=-1;else{S.vidSort=k;S.vidDir=-1}save();render(false)});
+    $$('[data-vf]').forEach(b=>b.onclick=()=>{const id=b.dataset.vf;S.vidOff=S.vidOff.includes(id)?S.vidOff.filter(x=>x!==id):[...S.vidOff,id];save();render(false)});
+    const s=$('#vq');if(s)s.oninput=()=>{S.vidQ=s.value;clearTimeout(window._q);window._q=setTimeout(()=>{render(false);const n=$('#vq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)}};
+  return topbar('Todos os vídeos',`${list.length} Shorts · ${nf.format(totV)} views somadas`)
+  +`<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px"><input id="vq" class="search" placeholder="Buscar pelo título…" value="${esc(S.vidQ)}"><div class="fchips">${cs.map(c=>`<button class="fchip ${S.vidOff.includes(c.id)?'off':''}" data-vf="${c.id}" style="--c:${cor(c)}"><i></i>${esc(c.nome)}</button>`).join('')}</div></div>
+  <div class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th>${th('titulo','Vídeo')}${th('em','Publicado')}${th('views','Views')}${th('v24h','24h')}${th('likes','Likes')}${th('likep','Like %')}${th('retencao','Retenção')}${th('vsmed','vs mediana do canal')}</tr></thead><tbody>
+  ${list.map((x,n)=>{const y=x.i.youtube,vs=x.med?(y.views||0)/x.med:null;return `<tr><td class="mu num">${n+1}</td><td class="t"><div class="vid"><img class="th sm" loading="lazy" src="${esc(x.i.capa||'')}" onerror="this.style.visibility='hidden'"><div style="min-width:0"><b title="${esc(x.i.titulo)}">${esc(x.i.titulo||x.i.nome)}</b><span><i class="cdot" style="--c:${cor(x.c)}"></i>${esc(x.c.nome)}${y.link?` · <a href="${esc(y.link)}" target="_blank" rel="noopener" style="color:var(--info)">abrir ↗</a>`:''}</span></div></div></td>
+    <td class="mu">${dayLabel(dk(td(y.em)))} ${hm(td(y.em))}</td><td><b class="num">${nf.format(y.views||0)}</b></td><td class="${y.v24h?'up':'mu'}">${y.v24h?'+'+nf.format(y.v24h):'–'}</td><td>${nf.format(y.likes||0)}</td><td>${y.views?pct((y.likes||0)/y.views*100):'–'}</td><td>${y.retencao!=null?pct(y.retencao,0):'<span class="mu">–</span>'}</td>
+    <td>${vsChip(vs,x.n>=3)}</td></tr>`}).join('')}</tbody></table>${list.length?'':'<div class="empty">Nenhum vídeo com esse filtro.</div>'}</div>`}
+
+/* ============ LAB ============ */
+function vLab(){const t=today(),tf=[...(D.tarefas||[])].sort((a,b)=>(a.prazo||'9')<(b.prazo||'9')?-1:1);
+  return topbar('Experimentos e tarefas','o que estamos testando e o que falta fazer')
+  +`<div class="grid g2"><div class="card"><div class="ch"><h3>Tarefas</h3></div>${tf.map(x=>{const late=x.prazo&&x.prazo<t,soon=x.prazo&&!late&&x.prazo<=addD(t,1);return `<div class="ecard" style="${late?'border-color:rgba(248,113,113,.35)':''}"><span class="tag" style="${x.quem==='você'?'background:rgba(139,92,246,.25);color:#ddd6fe':''}">${esc(x.quem)}</span><div class="tt"><b>${esc(x.o_que)}</b><span class="${late?'badline':soon?'warnline':''}">${x.prazo?(late?'atrasada · era ':'prazo ')+dayLabel(x.prazo):'sem prazo'}</span></div></div>`}).join('')||'<div class="empty">Nenhuma tarefa.</div>'}</div>
+  <div class="card"><div class="ch"><h3>Experimentos</h3></div><div style="position:relative;padding-left:18px;border-left:2px solid var(--line);margin-left:6px">${(D.experimentos||[]).slice().reverse().map(x=>{const c=D.canais.find(y=>y.id===x.canal);return `<div style="position:relative;margin-bottom:16px"><span style="position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:${c?cor(c):'#888'};box-shadow:0 0 0 3px var(--bg)"></span><div class="mu" style="font-size:11.5px">${x.data?dshort(x.data):''} · ${c?esc(c.nome):esc(x.canal||'')}</div><div style="font-weight:500;margin:2px 0">${esc(x.o_que)}</div><div class="mu" style="font-size:12px">${x.a_partir_de?'desde '+esc(x.a_partir_de)+' · ':''}medir: ${esc(x.medir||'?')}</div></div>`}).join('')||'<div class="empty">Nenhum experimento.</div>'}</div></div></div>`}
+
+/* ============ carga ============ */
+async function load(){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});const d=await r.json();if(d.gerado_em===lastGen)return;const first=!D;D=d;lastGen=d.gerado_em;const y=scrollY;render(first);if(!first)scrollTo({top:y})}catch(e){if(!D)$('#app').innerHTML='<div class="card empty"><b>Não consegui carregar os dados</b>'+esc(e.message)+'</div>'}}
+load();setInterval(load,60000);setInterval(()=>{if(D)$$('.pill').forEach(p=>{const s=p.lastChild;if(s&&s.nodeType===3)s.textContent='atualizado '+rel(D.gerado_em)})},30000);
 </script>
 </body>
 </html>
