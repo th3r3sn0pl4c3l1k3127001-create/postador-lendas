@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-09T17:07:16-03:00",
+ "gerado_em": "2026-12-09T17:17:15-03:00",
  "proxima_execucao": "2026-12-09T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-09T15:02:17+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-09T20:06:58+00:00",
+ "metricas_em": "2026-12-09T20:16:58+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -361,10 +361,10 @@
     "em": "2026-12-08T10:01:08",
     "link": "https://youtube.com/shorts/tXW6bZxgsPI",
     "metricas": {
-     "views": 1246,
+     "views": 1294,
      "likes": 69,
      "comments": 3,
-     "views_1h": 174
+     "views_1h": 214
     }
    },
    "instagram": {
@@ -391,10 +391,10 @@
     "em": "2026-12-08T17:00:20",
     "link": "https://youtube.com/shorts/uBO3EcBDmEY",
     "metricas": {
-     "views": 188,
+     "views": 189,
      "likes": 15,
      "comments": 1,
-     "views_1h": 2
+     "views_1h": 3
     }
    },
    "instagram": {
@@ -415,7 +415,7 @@
      "views": 192,
      "likes": 12,
      "comments": 2,
-     "views_1h": 6
+     "views_1h": 0
     }
    },
    "instagram": {
@@ -617,14 +617,28 @@
    }
   },
   {
-   "nome": "027_27_lobisomem",
-   "titulo": "Se você é o 7º filho… CUIDADO NA LUA CHEIA 🐺😱",
-   "capa": "capas/027_27_lobisomem.jpg",
+   "nome": "026_26_annabelle",
+   "titulo": "Se ganhar essa boneca… NÃO DEIXA NO QUARTO 🪆😱",
+   "capa": "capas/026_26_annabelle.jpg",
    "youtube": {
     "previsto": "2026-12-16T12:00:00-03:00"
    },
    "instagram": {
     "previsto": "2026-12-16T12:00:00-03:00"
+   },
+   "tiktok": {
+    "manual": true
+   }
+  },
+  {
+   "nome": "027_27_lobisomem",
+   "titulo": "Se você é o 7º filho… CUIDADO NA LUA CHEIA 🐺😱",
+   "capa": "capas/027_27_lobisomem.jpg",
+   "youtube": {
+    "previsto": "2026-12-16T19:00:00-03:00"
+   },
+   "instagram": {
+    "previsto": "2026-12-16T19:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -635,10 +649,10 @@
    "titulo": "NUNCA aperte esses andares num elevador sozinho 🛗😱",
    "capa": "capas/028_28_jogo_do_elevador.jpg",
    "youtube": {
-    "previsto": "2026-12-16T19:00:00-03:00"
+    "previsto": "2026-12-17T12:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-16T19:00:00-03:00"
+    "previsto": "2026-12-17T12:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -649,10 +663,10 @@
    "titulo": "Se vir uma árvore com forma de gente… NÃO OLHA 😱🌳",
    "capa": "capas/029_29_corpo_seco.jpg",
    "youtube": {
-    "previsto": "2026-12-17T12:00:00-03:00"
+    "previsto": "2026-12-17T19:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-17T12:00:00-03:00"
+    "previsto": "2026-12-17T19:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -663,10 +677,24 @@
    "titulo": "Se ouvir um assobio no telhado de madrugada… PROMETE FUMO 🐦‍⬛😱",
    "capa": "capas/030_30_matinta_perera.jpg",
    "youtube": {
-    "previsto": "2026-12-17T19:00:00-03:00"
+    "previsto": "2026-12-18T12:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-17T19:00:00-03:00"
+    "previsto": "2026-12-18T12:00:00-03:00"
+   },
+   "tiktok": {
+    "manual": true
+   }
+  },
+  {
+   "nome": "031_31_et_varginha",
+   "titulo": "Se vir isso agachado no muro… NÃO CHEGA PERTO 👽😱",
+   "capa": "capas/031_31_et_varginha.jpg",
+   "youtube": {
+    "previsto": "2026-12-18T19:00:00-03:00"
+   },
+   "instagram": {
+    "previsto": "2026-12-18T19:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -677,10 +705,10 @@
    "titulo": "Se ouvir cantiga de bode na porta… NÃO ABRE 🐐😱",
    "capa": "capas/032_32_cabra_cabriola.jpg",
    "youtube": {
-    "previsto": "2026-12-18T12:00:00-03:00"
+    "previsto": "2026-12-19T12:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-18T12:00:00-03:00"
+    "previsto": "2026-12-19T12:00:00-03:00"
    },
    "tiktok": {
     "manual": true
