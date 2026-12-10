@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-09T23:29:02-03:00",
+ "gerado_em": "2026-12-09T23:39:15-03:00",
  "proxima_execucao": "2026-12-10T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-09T22:01:12+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-10T02:28:44+00:00",
+ "metricas_em": "2026-12-10T02:38:48+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -56,13 +56,13 @@
     "em": "2026-12-04T10:01:52",
     "link": "https://youtube.com/shorts/21m5W_axWKE",
     "metricas": {
-     "views": 2453,
+     "views": 2454,
      "likes": 156,
      "comments": 5,
      "retencao": 54.7,
      "duracao_media": 37,
      "inscritos": 70,
-     "views_1h": 0
+     "views_1h": 1
     }
    },
    "instagram": {
@@ -328,13 +328,13 @@
     "em": "2026-12-07T17:01:08",
     "link": "https://youtube.com/shorts/K7UDNYr0Rwc",
     "metricas": {
-     "views": 964,
+     "views": 965,
      "likes": 53,
      "comments": 2,
      "retencao": 49.8,
      "duracao_media": 28,
      "inscritos": 15,
-     "views_1h": 2
+     "views_1h": 3
     }
    },
    "instagram": {
@@ -361,10 +361,10 @@
     "em": "2026-12-08T10:01:08",
     "link": "https://youtube.com/shorts/tXW6bZxgsPI",
     "metricas": {
-     "views": 1377,
+     "views": 1386,
      "likes": 71,
      "comments": 3,
-     "views_1h": 15
+     "views_1h": 11
     }
    },
    "instagram": {
@@ -391,10 +391,10 @@
     "em": "2026-12-08T17:00:20",
     "link": "https://youtube.com/shorts/uBO3EcBDmEY",
     "metricas": {
-     "views": 194,
+     "views": 196,
      "likes": 15,
      "comments": 1,
-     "views_1h": 0
+     "views_1h": 2
     }
    },
    "instagram": {
@@ -412,10 +412,10 @@
     "em": "2026-12-09T10:02:16",
     "link": "https://youtube.com/shorts/H-4oC1kUHrA",
     "metricas": {
-     "views": 235,
+     "views": 237,
      "likes": 12,
      "comments": 2,
-     "views_1h": 8
+     "views_1h": 2
     }
    },
    "instagram": {
@@ -433,10 +433,10 @@
     "em": "2026-12-09T17:01:11",
     "link": "https://youtube.com/shorts/wx6dGjMy9ac",
     "metricas": {
-     "views": 223,
+     "views": 236,
      "likes": 16,
      "comments": 1,
-     "views_1h": 14
+     "views_1h": 22
     }
    },
    "instagram": {
@@ -471,7 +471,7 @@
   },
   {
    "nome": "015_15_gato_natal",
-   "titulo": "Se não ganhar roupa nova no Natal… ESCONDE 🐈‍⬛😱",
+   "titulo": "O gato gigante que caça quem não ganha roupa nova no Natal 🐈‍⬛",
    "capa": "capas/015_15_gato_natal.jpg",
    "youtube": {
     "previsto": "2026-12-10T19:00:00-03:00"
@@ -499,7 +499,7 @@
   },
   {
    "nome": "017_17_gryla",
-   "titulo": "Se fizer birra em dezembro… ELA OUVE 👹🎄",
+   "titulo": "Grýla: a ogra islandesa que escuta criança fazendo birra 👹🎄",
    "capa": "capas/017_17_gryla.jpg",
    "youtube": {
     "previsto": "2026-12-11T19:00:00-03:00"
@@ -527,7 +527,7 @@
   },
   {
    "nome": "019_19_mari_lwyd",
-   "titulo": "Se uma caveira de cavalo bater na porta… NÃO DEIXA ENTRAR 💀🐴",
+   "titulo": "No País de Gales, uma caveira de cavalo bate na porta no Natal 💀🐴",
    "capa": "capas/019_19_mari_lwyd.jpg",
    "youtube": {
     "previsto": "2026-12-12T19:00:00-03:00"
@@ -569,7 +569,7 @@
   },
   {
    "nome": "022_22_kunekune",
-   "titulo": "Se vir uma coisa branca se mexendo no campo… NÃO OLHA 👁️😱",
+   "titulo": "Kunekune: a coisa branca no campo que ninguém deve olhar de perto 👁️",
    "capa": "capas/022_22_kunekune.jpg",
    "youtube": {
     "previsto": "2026-12-14T12:00:00-03:00"
@@ -597,7 +597,7 @@
   },
   {
    "nome": "024_24_wendigo",
-   "titulo": "Se ouvir seu nome na floresta… NÃO RESPONDE 🦌😱",
+   "titulo": "O Wendigo imita a voz de quem você ama… no meio da floresta 🦌",
    "capa": "capas/024_24_wendigo.jpg",
    "youtube": {
     "previsto": "2026-12-15T12:00:00-03:00"
@@ -625,7 +625,7 @@
   },
   {
    "nome": "026_26_annabelle",
-   "titulo": "Se ganhar essa boneca… NÃO DEIXA NO QUARTO 🪆😱",
+   "titulo": "Annabelle: a boneca que vive trancada numa vitrine até hoje 🪆",
    "capa": "capas/026_26_annabelle.jpg",
    "youtube": {
     "previsto": "2026-12-16T12:00:00-03:00"
@@ -653,7 +653,7 @@
   },
   {
    "nome": "028_28_jogo_do_elevador",
-   "titulo": "NUNCA aperte esses andares num elevador sozinho 🛗😱",
+   "titulo": "O jogo do elevador coreano que promete te levar pra outro mundo 🛗",
    "capa": "capas/028_28_jogo_do_elevador.jpg",
    "youtube": {
     "previsto": "2026-12-17T12:00:00-03:00"
@@ -681,7 +681,7 @@
   },
   {
    "nome": "030_30_matinta_perera",
-   "titulo": "Se ouvir um assobio no telhado de madrugada… PROMETE FUMO 🐦‍⬛😱",
+   "titulo": "Matinta Perera: o assobio de madrugada que só para com fumo 🐦‍⬛",
    "capa": "capas/030_30_matinta_perera.jpg",
    "youtube": {
     "previsto": "2026-12-18T12:00:00-03:00"
@@ -695,7 +695,7 @@
   },
   {
    "nome": "031_31_et_varginha",
-   "titulo": "Se vir isso agachado no muro… NÃO CHEGA PERTO 👽😱",
+   "titulo": "Varginha, 1996: o que três moças viram agachado no muro 👽",
    "capa": "capas/031_31_et_varginha.jpg",
    "youtube": {
     "previsto": "2026-12-18T19:00:00-03:00"
