@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-10T19:01:16-03:00",
+ "gerado_em": "2026-12-10T19:05:51-03:00",
  "proxima_execucao": "2026-12-11T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-10T22:01:16+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-10T21:55:34+00:00",
+ "metricas_em": "2026-12-10T22:05:37+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -249,13 +249,13 @@
     "em": "2026-12-06T17:00:21",
     "link": "https://youtube.com/shorts/IDYOH7qZSt8",
     "metricas": {
-     "views": 865,
+     "views": 869,
      "likes": 76,
      "comments": 1,
      "retencao": 56.4,
      "duracao_media": 38,
      "inscritos": 16,
-     "views_1h": 0
+     "views_1h": 4
     }
    },
    "instagram": {
@@ -488,7 +488,13 @@
    "capa": "capas/015_15_gato_natal.jpg",
    "youtube": {
     "em": "2026-12-10T17:01:15",
-    "link": "https://youtube.com/shorts/yrn2Cx15Y0M"
+    "link": "https://youtube.com/shorts/yrn2Cx15Y0M",
+    "metricas": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "views_1h": 0
+    }
    },
    "instagram": {
     "previsto": "2026-12-12T09:00:00-03:00"
