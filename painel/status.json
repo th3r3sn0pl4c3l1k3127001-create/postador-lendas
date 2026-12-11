@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-11T13:10:52-03:00",
+ "gerado_em": "2026-12-11T13:21:01-03:00",
  "proxima_execucao": "2026-12-11T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-11T15:00:39+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-11T16:10:37+00:00",
+ "metricas_em": "2026-12-11T16:20:44+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -232,12 +232,12 @@
     "em": "2026-12-03T23:31:26+00:00",
     "link": "https://www.tiktok.com/@lendas_urbanas7/video/7715224431836138770",
     "metricas": {
-     "views": 497,
+     "views": 498,
      "likes": 42,
      "comments": 0,
      "shares": 3,
      "saved": 5,
-     "views_1h": 0
+     "views_1h": 1
     }
    }
   },
@@ -361,13 +361,13 @@
     "em": "2026-12-08T10:01:08",
     "link": "https://youtube.com/shorts/tXW6bZxgsPI",
     "metricas": {
-     "views": 1455,
+     "views": 1459,
      "likes": 72,
      "comments": 3,
      "retencao": 60.0,
      "duracao_media": 31,
      "inscritos": 18,
-     "views_1h": 0
+     "views_1h": 4
     }
    },
    "instagram": {
@@ -421,7 +421,7 @@
      "views": 301,
      "likes": 18,
      "comments": 2,
-     "views_1h": 1
+     "views_1h": 0
     }
    },
    "instagram": {
@@ -442,7 +442,7 @@
      "views": 372,
      "likes": 24,
      "comments": 1,
-     "views_1h": 5
+     "views_1h": 2
     }
    },
    "instagram": {
@@ -460,10 +460,10 @@
     "em": "2026-12-10T10:01:51",
     "link": "https://youtube.com/shorts/YOFYMo3Edm0",
     "metricas": {
-     "views": 26,
+     "views": 28,
      "likes": 3,
      "comments": 1,
-     "views_1h": 1
+     "views_1h": 3
     }
    },
    "instagram": {
@@ -490,10 +490,10 @@
     "em": "2026-12-10T17:01:15",
     "link": "https://youtube.com/shorts/yrn2Cx15Y0M",
     "metricas": {
-     "views": 7,
+     "views": 8,
      "likes": 0,
      "comments": 1,
-     "views_1h": 2
+     "views_1h": 3
     }
    },
    "instagram": {
@@ -511,10 +511,10 @@
     "em": "2026-12-11T10:00:38",
     "link": "https://youtube.com/shorts/V-1XBT_TuDw",
     "metricas": {
-     "views": 368,
-     "likes": 24,
+     "views": 443,
+     "likes": 25,
      "comments": 1,
-     "views_1h": 360
+     "views_1h": 387
     }
    },
    "instagram": {
