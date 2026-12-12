@@ -1,12 +1,12 @@
 {
- "gerado_em": "2026-12-12T11:58:37-03:00",
- "proxima_execucao": "2026-12-12T12:00:00-03:00",
+ "gerado_em": "2026-12-12T12:01:57-03:00",
+ "proxima_execucao": "2026-12-12T19:00:00-03:00",
  "ultima_execucao": {
-  "em": "2026-12-11T22:01:56+00:00",
+  "em": "2026-12-12T15:01:57+00:00",
   "resultados": {
    "youtube": {
     "ok": true,
-    "item": "017_17_gryla"
+    "item": "018_18_aka_manto"
    }
   }
  },
@@ -338,7 +338,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-12T12:00:00-03:00"
+    "previsto": "2026-12-12T15:30:00-03:00"
    },
    "tiktok": {
     "em": "2026-12-06T00:02:13+00:00",
@@ -371,7 +371,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-12T15:30:00-03:00"
+    "previsto": "2026-12-12T19:00:00-03:00"
    },
    "tiktok": {
     "em": "2026-12-03T02:48:04+00:00",
@@ -404,7 +404,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-12T19:00:00-03:00"
+    "previsto": "2026-12-12T22:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -428,7 +428,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-12T22:00:00-03:00"
+    "previsto": "2026-12-13T09:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -452,7 +452,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-13T09:00:00-03:00"
+    "previsto": "2026-12-13T12:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -473,7 +473,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-13T12:00:00-03:00"
+    "previsto": "2026-12-13T15:30:00-03:00"
    },
    "tiktok": {
     "em": "2026-11-30T23:03:47+00:00",
@@ -503,7 +503,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-13T15:30:00-03:00"
+    "previsto": "2026-12-13T19:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -524,7 +524,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-13T19:00:00-03:00"
+    "previsto": "2026-12-13T22:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -545,7 +545,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-13T22:00:00-03:00"
+    "previsto": "2026-12-14T09:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -556,10 +556,11 @@
    "titulo": "Se uma voz no banheiro perguntar a cor… NÃO RESPONDE 🧻😱",
    "capa": "capas/018_18_aka_manto.jpg",
    "youtube": {
-    "previsto": "2026-12-12T12:00:00-03:00"
+    "em": "2026-12-12T10:01:56",
+    "link": "https://youtube.com/shorts/w89wmRwRu_k"
    },
    "instagram": {
-    "previsto": "2026-12-14T09:00:00-03:00"
+    "previsto": "2026-12-14T12:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -573,7 +574,7 @@
     "previsto": "2026-12-12T19:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-14T12:00:00-03:00"
+    "previsto": "2026-12-14T15:30:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -587,7 +588,7 @@
     "previsto": "2026-12-13T12:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-14T15:30:00-03:00"
+    "previsto": "2026-12-14T19:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -601,7 +602,7 @@
     "previsto": "2026-12-13T19:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-14T19:00:00-03:00"
+    "previsto": "2026-12-14T22:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -615,7 +616,7 @@
     "previsto": "2026-12-14T12:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-14T22:00:00-03:00"
+    "previsto": "2026-12-15T09:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -629,7 +630,7 @@
     "previsto": "2026-12-14T19:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-15T09:00:00-03:00"
+    "previsto": "2026-12-15T12:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -643,7 +644,7 @@
     "previsto": "2026-12-15T12:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-15T12:00:00-03:00"
+    "previsto": "2026-12-15T15:30:00-03:00"
    },
    "tiktok": {
     "manual": true
