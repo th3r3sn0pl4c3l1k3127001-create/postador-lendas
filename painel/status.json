@@ -1,12 +1,12 @@
 {
- "gerado_em": "2026-12-13T18:52:05-03:00",
- "proxima_execucao": "2026-12-13T19:00:00-03:00",
+ "gerado_em": "2026-12-13T19:01:02-03:00",
+ "proxima_execucao": "2026-12-14T12:00:00-03:00",
  "ultima_execucao": {
-  "em": "2026-12-13T15:01:54+00:00",
+  "em": "2026-12-13T22:01:02+00:00",
   "resultados": {
    "youtube": {
     "ok": true,
-    "item": "020_20_mula_sem_cabeca"
+    "item": "021_21_bloody_mary"
    }
   }
  },
@@ -338,7 +338,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-13T19:00:00-03:00"
+    "previsto": "2026-12-13T22:00:00-03:00"
    },
    "tiktok": {
     "em": "2026-12-06T00:02:13+00:00",
@@ -371,7 +371,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-13T22:00:00-03:00"
+    "previsto": "2026-12-14T09:00:00-03:00"
    },
    "tiktok": {
     "em": "2026-12-03T02:48:04+00:00",
@@ -404,7 +404,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-14T09:00:00-03:00"
+    "previsto": "2026-12-14T12:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -428,7 +428,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-14T12:00:00-03:00"
+    "previsto": "2026-12-14T15:30:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -452,7 +452,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-14T15:30:00-03:00"
+    "previsto": "2026-12-14T19:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -476,7 +476,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-14T19:00:00-03:00"
+    "previsto": "2026-12-14T22:00:00-03:00"
    },
    "tiktok": {
     "em": "2026-11-30T23:03:47+00:00",
@@ -509,7 +509,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-14T22:00:00-03:00"
+    "previsto": "2026-12-15T09:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -533,7 +533,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-15T09:00:00-03:00"
+    "previsto": "2026-12-15T12:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -557,7 +557,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-15T12:00:00-03:00"
+    "previsto": "2026-12-15T15:30:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -578,7 +578,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-15T15:30:00-03:00"
+    "previsto": "2026-12-15T19:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -599,7 +599,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-15T19:00:00-03:00"
+    "previsto": "2026-12-15T22:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -620,7 +620,7 @@
     }
    },
    "instagram": {
-    "previsto": "2026-12-15T22:00:00-03:00"
+    "previsto": "2026-12-16T09:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -631,10 +631,11 @@
    "titulo": "NUNCA fale esse nome 3 vezes no espelho 🕯️😱",
    "capa": "capas/021_21_bloody_mary.jpg",
    "youtube": {
-    "previsto": "2026-12-13T19:00:00-03:00"
+    "em": "2026-12-13T17:01:01",
+    "link": "https://youtube.com/shorts/5HTiQUVEzHU"
    },
    "instagram": {
-    "previsto": "2026-12-16T09:00:00-03:00"
+    "previsto": "2026-12-16T12:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -648,7 +649,7 @@
     "previsto": "2026-12-14T12:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-16T12:00:00-03:00"
+    "previsto": "2026-12-16T15:30:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -662,7 +663,7 @@
     "previsto": "2026-12-14T19:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-16T15:30:00-03:00"
+    "previsto": "2026-12-16T19:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -676,7 +677,7 @@
     "previsto": "2026-12-15T12:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-16T19:00:00-03:00"
+    "previsto": "2026-12-16T22:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -690,7 +691,7 @@
     "previsto": "2026-12-15T19:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-16T22:00:00-03:00"
+    "previsto": "2026-12-17T09:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -704,7 +705,7 @@
     "previsto": "2026-12-16T12:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-17T09:00:00-03:00"
+    "previsto": "2026-12-17T12:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -718,7 +719,7 @@
     "previsto": "2026-12-16T19:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-17T12:00:00-03:00"
+    "previsto": "2026-12-17T15:30:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -732,7 +733,7 @@
     "previsto": "2026-12-17T12:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-17T15:30:00-03:00"
+    "previsto": "2026-12-17T19:00:00-03:00"
    },
    "tiktok": {
     "manual": true
@@ -746,7 +747,7 @@
     "previsto": "2026-12-17T19:00:00-03:00"
    },
    "instagram": {
-    "previsto": "2026-12-17T19:00:00-03:00"
+    "previsto": "2026-12-17T22:00:00-03:00"
    },
    "tiktok": {
     "manual": true
