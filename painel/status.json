@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-13T12:01:54-03:00",
+ "gerado_em": "2026-12-13T12:08:47-03:00",
  "proxima_execucao": "2026-12-13T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-13T15:01:54+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-13T14:58:28+00:00",
+ "metricas_em": "2026-12-13T15:08:30+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -547,7 +547,7 @@
      "views": 938,
      "likes": 27,
      "comments": 1,
-     "views_1h": 6
+     "views_1h": 4
     }
    },
    "instagram": {
@@ -565,10 +565,10 @@
     "em": "2026-12-12T10:01:56",
     "link": "https://youtube.com/shorts/w89wmRwRu_k",
     "metricas": {
-     "views": 376,
-     "likes": 27,
+     "views": 392,
+     "likes": 28,
      "comments": 1,
-     "views_1h": 0
+     "views_1h": 16
     }
    },
    "instagram": {
@@ -586,7 +586,7 @@
     "em": "2026-12-12T17:00:25",
     "link": "https://youtube.com/shorts/rF1fJCIi-20",
     "metricas": {
-     "views": 321,
+     "views": 324,
      "likes": 15,
      "comments": 1,
      "views_1h": 28
@@ -605,7 +605,13 @@
    "capa": "capas/020_20_mula_sem_cabeca.jpg",
    "youtube": {
     "em": "2026-12-13T10:01:53",
-    "link": "https://youtube.com/shorts/sl88LeLiqVs"
+    "link": "https://youtube.com/shorts/sl88LeLiqVs",
+    "metricas": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "views_1h": 0
+    }
    },
    "instagram": {
     "previsto": "2026-12-15T19:00:00-03:00"
