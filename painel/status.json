@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-14T15:56:46-03:00",
+ "gerado_em": "2026-12-14T16:06:50-03:00",
  "proxima_execucao": "2026-12-14T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-14T15:01:31+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-14T18:56:30+00:00",
+ "metricas_em": "2026-12-14T19:06:36+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -613,10 +613,10 @@
     "em": "2026-12-13T10:01:53",
     "link": "https://youtube.com/shorts/sl88LeLiqVs",
     "metricas": {
-     "views": 343,
+     "views": 347,
      "likes": 15,
      "comments": 2,
-     "views_1h": 7
+     "views_1h": 11
     }
    },
    "instagram": {
@@ -634,10 +634,10 @@
     "em": "2026-12-13T17:01:01",
     "link": "https://youtube.com/shorts/5HTiQUVEzHU",
     "metricas": {
-     "views": 199,
+     "views": 202,
      "likes": 15,
      "comments": 1,
-     "views_1h": 2
+     "views_1h": 5
     }
    },
    "instagram": {
@@ -655,10 +655,10 @@
     "em": "2026-12-14T10:01:30",
     "link": "https://youtube.com/shorts/uz36GMNsMvI",
     "metricas": {
-     "views": 172,
+     "views": 178,
      "likes": 17,
      "comments": 2,
-     "views_1h": 68
+     "views_1h": 62
     }
    },
    "instagram": {
