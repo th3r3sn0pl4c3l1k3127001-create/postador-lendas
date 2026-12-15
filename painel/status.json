@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-15T19:01:53-03:00",
+ "gerado_em": "2026-12-15T19:07:00-03:00",
  "proxima_execucao": "2026-12-16T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-15T22:01:53+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-15T21:56:43+00:00",
+ "metricas_em": "2026-12-15T22:06:45+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -255,7 +255,7 @@
      "retencao": 56.4,
      "duracao_media": 38,
      "inscritos": 17,
-     "views_1h": 4
+     "views_1h": 0
     }
    },
    "instagram": {
@@ -709,10 +709,10 @@
     "em": "2026-12-15T10:01:36",
     "link": "https://youtube.com/shorts/4VPCbccYkVA",
     "metricas": {
-     "views": 150,
-     "likes": 4,
+     "views": 190,
+     "likes": 7,
      "comments": 1,
-     "views_1h": 0
+     "views_1h": 40
     }
    },
    "instagram": {
@@ -728,7 +728,13 @@
    "capa": "capas/025_25_boitata.jpg",
    "youtube": {
     "em": "2026-12-15T17:01:52",
-    "link": "https://youtube.com/shorts/BWPl2WQkVZE"
+    "link": "https://youtube.com/shorts/BWPl2WQkVZE",
+    "metricas": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "views_1h": 0
+    }
    },
    "instagram": {
     "previsto": "2026-12-19T09:00:00-03:00"
