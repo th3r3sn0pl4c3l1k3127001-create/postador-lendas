@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-15T06:53:07-03:00",
+ "gerado_em": "2026-12-15T07:03:05-03:00",
  "proxima_execucao": "2026-12-15T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-14T22:01:17+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-15T09:52:47+00:00",
+ "metricas_em": "2026-12-15T10:02:48+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -421,7 +421,7 @@
      "views": 308,
      "likes": 19,
      "comments": 2,
-     "retencao": 66.0,
+     "retencao": 65.9,
      "duracao_media": 34,
      "inscritos": 4,
      "views_1h": 0
@@ -445,7 +445,7 @@
      "views": 425,
      "likes": 28,
      "comments": 1,
-     "retencao": 52.7,
+     "retencao": 52.6,
      "duracao_media": 23,
      "inscritos": 11,
      "views_1h": 0
@@ -469,8 +469,8 @@
      "views": 43,
      "likes": 8,
      "comments": 1,
-     "retencao": 88.4,
-     "duracao_media": 47,
+     "retencao": 91.8,
+     "duracao_media": 49,
      "inscritos": 0,
      "views_1h": 0
     }
@@ -502,8 +502,8 @@
      "views": 33,
      "likes": 3,
      "comments": 1,
-     "retencao": 82.3,
-     "duracao_media": 32,
+     "retencao": 78.6,
+     "duracao_media": 31,
      "inscritos": 0,
      "views_1h": 0
     }
@@ -550,7 +550,7 @@
      "views": 1004,
      "likes": 30,
      "comments": 1,
-     "retencao": 50.9,
+     "retencao": 50.8,
      "duracao_media": 20,
      "inscritos": 6,
      "views_1h": 0
