@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-15T12:01:37-03:00",
+ "gerado_em": "2026-12-15T12:04:41-03:00",
  "proxima_execucao": "2026-12-15T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-15T15:01:37+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-15T14:54:19+00:00",
+ "metricas_em": "2026-12-15T15:04:19+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -640,10 +640,10 @@
     "em": "2026-12-13T17:01:01",
     "link": "https://youtube.com/shorts/5HTiQUVEzHU",
     "metricas": {
-     "views": 306,
+     "views": 310,
      "likes": 16,
      "comments": 1,
-     "views_1h": 0
+     "views_1h": 4
     }
    },
    "instagram": {
@@ -682,7 +682,7 @@
     "em": "2026-12-14T17:01:16",
     "link": "https://youtube.com/shorts/6vRgXi37NNQ",
     "metricas": {
-     "views": 265,
+     "views": 266,
      "likes": 22,
      "comments": 1,
      "views_1h": 13
@@ -701,7 +701,13 @@
    "capa": "capas/024_24_wendigo.jpg",
    "youtube": {
     "em": "2026-12-15T10:01:36",
-    "link": "https://youtube.com/shorts/4VPCbccYkVA"
+    "link": "https://youtube.com/shorts/4VPCbccYkVA",
+    "metricas": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "views_1h": 0
+    }
    },
    "instagram": {
     "previsto": "2026-12-18T15:30:00-03:00"
