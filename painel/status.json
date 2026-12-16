@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-15T21:47:47-03:00",
+ "gerado_em": "2026-12-15T21:57:50-03:00",
  "proxima_execucao": "2026-12-16T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-15T22:01:53+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-16T00:47:32+00:00",
+ "metricas_em": "2026-12-16T00:57:34+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -712,7 +712,7 @@
      "views": 216,
      "likes": 11,
      "comments": 1,
-     "views_1h": 11
+     "views_1h": 10
     }
    },
    "instagram": {
@@ -730,10 +730,10 @@
     "em": "2026-12-15T17:01:52",
     "link": "https://youtube.com/shorts/BWPl2WQkVZE",
     "metricas": {
-     "views": 176,
+     "views": 210,
      "likes": 14,
      "comments": 1,
-     "views_1h": 101
+     "views_1h": 122
     }
    },
    "instagram": {
