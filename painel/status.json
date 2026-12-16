@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-15T23:28:27-03:00",
+ "gerado_em": "2026-12-15T23:38:32-03:00",
  "proxima_execucao": "2026-12-16T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-15T22:01:53+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-16T02:28:13+00:00",
+ "metricas_em": "2026-12-16T02:38:18+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -571,13 +571,13 @@
     "em": "2026-12-12T10:01:56",
     "link": "https://youtube.com/shorts/w89wmRwRu_k",
     "metricas": {
-     "views": 546,
+     "views": 547,
      "likes": 33,
      "comments": 1,
      "retencao": 74.8,
      "duracao_media": 29,
      "inscritos": 5,
-     "views_1h": 0
+     "views_1h": 1
     }
    },
    "instagram": {
@@ -595,13 +595,13 @@
     "em": "2026-12-12T17:00:25",
     "link": "https://youtube.com/shorts/rF1fJCIi-20",
     "metricas": {
-     "views": 683,
+     "views": 685,
      "likes": 38,
      "comments": 2,
      "retencao": 66.0,
      "duracao_media": 28,
      "inscritos": 5,
-     "views_1h": 0
+     "views_1h": 2
     }
    },
    "instagram": {
@@ -643,13 +643,13 @@
     "em": "2026-12-13T17:01:01",
     "link": "https://youtube.com/shorts/5HTiQUVEzHU",
     "metricas": {
-     "views": 358,
+     "views": 357,
      "likes": 18,
      "comments": 1,
      "retencao": 61.0,
      "duracao_media": 26,
      "inscritos": 1,
-     "views_1h": 1
+     "views_1h": 0
     }
    },
    "instagram": {
@@ -667,10 +667,10 @@
     "em": "2026-12-14T10:01:30",
     "link": "https://youtube.com/shorts/uz36GMNsMvI",
     "metricas": {
-     "views": 1135,
-     "likes": 57,
+     "views": 1128,
+     "likes": 56,
      "comments": 2,
-     "views_1h": 7
+     "views_1h": -4
     }
    },
    "instagram": {
@@ -688,10 +688,10 @@
     "em": "2026-12-14T17:01:16",
     "link": "https://youtube.com/shorts/6vRgXi37NNQ",
     "metricas": {
-     "views": 484,
-     "likes": 28,
+     "views": 445,
+     "likes": 27,
      "comments": 1,
-     "views_1h": 39
+     "views_1h": 0
     }
    },
    "instagram": {
@@ -712,7 +712,7 @@
      "views": 231,
      "likes": 11,
      "comments": 1,
-     "views_1h": 9
+     "views_1h": 7
     }
    },
    "instagram": {
@@ -730,10 +730,10 @@
     "em": "2026-12-15T17:01:52",
     "link": "https://youtube.com/shorts/BWPl2WQkVZE",
     "metricas": {
-     "views": 254,
+     "views": 256,
      "likes": 15,
      "comments": 1,
-     "views_1h": 8
+     "views_1h": 9
     }
    },
    "instagram": {
