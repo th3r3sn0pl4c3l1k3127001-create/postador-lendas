@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-15T22:18:08-03:00",
+ "gerado_em": "2026-12-15T22:28:13-03:00",
  "proxima_execucao": "2026-12-16T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-15T22:01:53+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-16T01:17:49+00:00",
+ "metricas_em": "2026-12-16T01:27:52+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -56,13 +56,13 @@
     "em": "2026-12-04T10:01:52",
     "link": "https://youtube.com/shorts/21m5W_axWKE",
     "metricas": {
-     "views": 2469,
+     "views": 2470,
      "likes": 156,
      "comments": 5,
      "retencao": 54.7,
      "duracao_media": 37,
      "inscritos": 70,
-     "views_1h": 0
+     "views_1h": 1
     }
    },
    "instagram": {
@@ -523,13 +523,13 @@
     "em": "2026-12-11T10:00:38",
     "link": "https://youtube.com/shorts/V-1XBT_TuDw",
     "metricas": {
-     "views": 1902,
+     "views": 1903,
      "likes": 51,
      "comments": 4,
      "retencao": 75.0,
      "duracao_media": 28,
      "inscritos": 7,
-     "views_1h": 0
+     "views_1h": 1
     }
    },
    "instagram": {
@@ -619,13 +619,13 @@
     "em": "2026-12-13T10:01:53",
     "link": "https://youtube.com/shorts/sl88LeLiqVs",
     "metricas": {
-     "views": 466,
+     "views": 469,
      "likes": 18,
      "comments": 2,
      "retencao": 75.1,
      "duracao_media": 30,
      "inscritos": 3,
-     "views_1h": 0
+     "views_1h": 3
     }
    },
    "instagram": {
@@ -691,7 +691,7 @@
      "views": 445,
      "likes": 27,
      "comments": 1,
-     "views_1h": 11
+     "views_1h": 4
     }
    },
    "instagram": {
@@ -709,10 +709,10 @@
     "em": "2026-12-15T10:01:36",
     "link": "https://youtube.com/shorts/4VPCbccYkVA",
     "metricas": {
-     "views": 216,
-     "likes": 11,
+     "views": 222,
+     "likes": 12,
      "comments": 1,
-     "views_1h": 2
+     "views_1h": 8
     }
    },
    "instagram": {
@@ -730,10 +730,10 @@
     "em": "2026-12-15T17:01:52",
     "link": "https://youtube.com/shorts/BWPl2WQkVZE",
     "metricas": {
-     "views": 241,
+     "views": 246,
      "likes": 15,
      "comments": 1,
-     "views_1h": 121
+     "views_1h": 110
     }
    },
    "instagram": {
