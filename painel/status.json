@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-17T07:03:33-03:00",
+ "gerado_em": "2026-12-17T07:13:34-03:00",
  "proxima_execucao": "2026-12-17T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-16T22:01:37+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-17T10:03:17+00:00",
+ "metricas_em": "2026-12-17T10:13:19+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -758,7 +758,7 @@
     "link": "https://youtube.com/shorts/MeCU_swivdk",
     "metricas": {
      "views": 145,
-     "likes": 14,
+     "likes": 15,
      "comments": 1,
      "views_1h": 0
     }
