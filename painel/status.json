@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-17T12:01:11-03:00",
+ "gerado_em": "2026-12-17T12:05:15-03:00",
  "proxima_execucao": "2026-12-17T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-17T15:01:11+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-17T14:54:50+00:00",
+ "metricas_em": "2026-12-17T15:04:55+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -736,10 +736,10 @@
     "em": "2026-12-15T17:01:52",
     "link": "https://youtube.com/shorts/BWPl2WQkVZE",
     "metricas": {
-     "views": 515,
+     "views": 516,
      "likes": 29,
      "comments": 2,
-     "views_1h": 7
+     "views_1h": 8
     }
    },
    "instagram": {
@@ -781,7 +781,7 @@
      "views": 152,
      "likes": 9,
      "comments": 1,
-     "views_1h": 5
+     "views_1h": 3
     }
    },
    "instagram": {
@@ -797,7 +797,13 @@
    "capa": "capas/028_28_jogo_do_elevador.jpg",
    "youtube": {
     "em": "2026-12-17T10:01:10",
-    "link": "https://youtube.com/shorts/3adkYzo8Mpc"
+    "link": "https://youtube.com/shorts/3adkYzo8Mpc",
+    "metricas": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "views_1h": 0
+    }
    },
    "instagram": {
     "previsto": "2026-12-21T12:00:00-03:00"
