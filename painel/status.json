@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-17T19:00:42-03:00",
+ "gerado_em": "2026-12-17T19:07:50-03:00",
  "proxima_execucao": "2026-12-18T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-17T22:00:42+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-17T21:57:30+00:00",
+ "metricas_em": "2026-12-17T22:07:33+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -824,7 +824,13 @@
    "capa": "capas/029_29_corpo_seco.jpg",
    "youtube": {
     "em": "2026-12-17T17:00:41",
-    "link": "https://youtube.com/shorts/ocWgD53OC4U"
+    "link": "https://youtube.com/shorts/ocWgD53OC4U",
+    "metricas": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "views_1h": 0
+    }
    },
    "instagram": {
     "previsto": "2026-12-21T22:00:00-03:00"
