@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-17T16:56:57-03:00",
+ "gerado_em": "2026-12-17T17:07:04-03:00",
  "proxima_execucao": "2026-12-17T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-17T15:01:11+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-17T19:56:44+00:00",
+ "metricas_em": "2026-12-17T20:06:49+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -252,7 +252,7 @@
      "views": 887,
      "likes": 77,
      "comments": 1,
-     "retencao": 56.4,
+     "retencao": 56.3,
      "duracao_media": 38,
      "inscritos": 17,
      "views_1h": 0
@@ -445,7 +445,7 @@
      "views": 428,
      "likes": 28,
      "comments": 1,
-     "retencao": 52.6,
+     "retencao": 52.7,
      "duracao_media": 23,
      "inscritos": 11,
      "views_1h": 0
@@ -526,7 +526,7 @@
      "views": 1912,
      "likes": 51,
      "comments": 4,
-     "retencao": 75.1,
+     "retencao": 75.2,
      "duracao_media": 28,
      "inscritos": 7,
      "views_1h": 0
@@ -550,7 +550,7 @@
      "views": 1009,
      "likes": 30,
      "comments": 1,
-     "retencao": 52.5,
+     "retencao": 52.7,
      "duracao_media": 21,
      "inscritos": 7,
      "views_1h": 0
@@ -574,8 +574,8 @@
      "views": 554,
      "likes": 33,
      "comments": 1,
-     "retencao": 75.1,
-     "duracao_media": 30,
+     "retencao": 74.5,
+     "duracao_media": 29,
      "inscritos": 5,
      "views_1h": 1
     }
@@ -598,7 +598,7 @@
      "views": 690,
      "likes": 38,
      "comments": 2,
-     "retencao": 67.7,
+     "retencao": 67.6,
      "duracao_media": 29,
      "inscritos": 5,
      "views_1h": 0
@@ -622,7 +622,7 @@
      "views": 472,
      "likes": 17,
      "comments": 2,
-     "retencao": 75.7,
+     "retencao": 76.8,
      "duracao_media": 30,
      "inscritos": 4,
      "views_1h": 0
@@ -646,8 +646,8 @@
      "views": 365,
      "likes": 18,
      "comments": 1,
-     "retencao": 65.8,
-     "duracao_media": 28,
+     "retencao": 68.6,
+     "duracao_media": 29,
      "inscritos": 2,
      "views_1h": 0
     }
@@ -670,9 +670,9 @@
      "views": 1205,
      "likes": 57,
      "comments": 2,
-     "retencao": 73.2,
-     "duracao_media": 30,
-     "inscritos": 16,
+     "retencao": 76.2,
+     "duracao_media": 31,
+     "inscritos": 18,
      "views_1h": 0
     }
    },
@@ -694,9 +694,9 @@
      "views": 596,
      "likes": 36,
      "comments": 1,
-     "retencao": 62.6,
-     "duracao_media": 28,
-     "inscritos": 2,
+     "retencao": 73.9,
+     "duracao_media": 33,
+     "inscritos": 4,
      "views_1h": 2
     }
    },
@@ -718,6 +718,9 @@
      "views": 298,
      "likes": 16,
      "comments": 1,
+     "retencao": 56.0,
+     "duracao_media": 22,
+     "inscritos": 1,
      "views_1h": 0
     }
    },
@@ -739,6 +742,9 @@
      "views": 530,
      "likes": 29,
      "comments": 2,
+     "retencao": 60.9,
+     "duracao_media": 25,
+     "inscritos": 3,
      "views_1h": 0
     }
    },
