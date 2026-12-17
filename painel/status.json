@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-17T18:27:36-03:00",
+ "gerado_em": "2026-12-17T18:37:39-03:00",
  "proxima_execucao": "2026-12-17T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-17T15:01:11+00:00",
@@ -10,7 +10,7 @@
    }
   }
  },
- "metricas_em": "2026-12-17T21:27:19+00:00",
+ "metricas_em": "2026-12-17T21:37:22+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -22,7 +22,7 @@
     "link": "https://youtube.com/shorts/g9Ii6bl8Xmk",
     "metricas": {
      "views": 207,
-     "likes": 20,
+     "likes": 19,
      "comments": 1,
      "retencao": 62.5,
      "duracao_media": 38,
@@ -57,7 +57,7 @@
     "link": "https://youtube.com/shorts/21m5W_axWKE",
     "metricas": {
      "views": 2472,
-     "likes": 156,
+     "likes": 155,
      "comments": 5,
      "retencao": 54.8,
      "duracao_media": 37,
@@ -101,7 +101,7 @@
     "link": "https://youtube.com/shorts/V9hBGpSqqsM",
     "metricas": {
      "views": 621,
-     "likes": 39,
+     "likes": 38,
      "comments": 1,
      "retencao": 46.8,
      "duracao_media": 35,
@@ -206,7 +206,7 @@
     "link": "https://youtube.com/shorts/3rYHvh3RS08",
     "metricas": {
      "views": 454,
-     "likes": 31,
+     "likes": 30,
      "comments": 1,
      "retencao": 65.8,
      "duracao_media": 46,
@@ -285,7 +285,7 @@
     "link": "https://youtube.com/shorts/Q25RBWx3Gss",
     "metricas": {
      "views": 1373,
-     "likes": 85,
+     "likes": 84,
      "comments": 4,
      "retencao": 65.0,
      "duracao_media": 37,
@@ -329,7 +329,7 @@
     "link": "https://youtube.com/shorts/K7UDNYr0Rwc",
     "metricas": {
      "views": 986,
-     "likes": 54,
+     "likes": 53,
      "comments": 2,
      "retencao": 51.7,
      "duracao_media": 29,
@@ -739,13 +739,13 @@
     "em": "2026-12-15T17:01:52",
     "link": "https://youtube.com/shorts/BWPl2WQkVZE",
     "metricas": {
-     "views": 537,
+     "views": 538,
      "likes": 30,
      "comments": 2,
      "retencao": 60.9,
      "duracao_media": 25,
      "inscritos": 3,
-     "views_1h": 7
+     "views_1h": 8
     }
    },
    "instagram": {
