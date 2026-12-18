@@ -363,7 +363,7 @@ function reguaBar(c){const W=300,r=c.regua;const vs=yts(c).sort((a,b)=>a.youtube
   return s+'</svg><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--mu2);margin-top:2px"><span>10</span><span>100</span><span>1 mil</span><span>10 mil</span><span>100 mil</span></div>'}
 
 /* ============ ícones ============ */
-const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',today:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',vid:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',cmp:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',l:'<path d="M15 6l-6 6 6 6"/>',r:'<path d="M9 6l6 6-6 6"/>'};
+const IC={find:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',today:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',vid:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',cmp:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',l:'<path d="M15 6l-6 6 6 6"/>',r:'<path d="M9 6l6 6-6 6"/>'};
 const ic=(k,s=17)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 
 /* ============ navegação ============ */
@@ -372,7 +372,7 @@ function navHtml(){const r=route();const L=(h,k,t,side='')=>`<a class="nl ${r.p=
   const atras=D.eventos.filter(e=>e.status==='atrasado').length,hojeN=D.eventos.filter(e=>dk(td(e.t))===today()).length;
   return `<div class="brand"><div class="logo"><i></i></div><div><b>Central de Canais</b><span>portfólio de Shorts</span></div></div>
   <div class="navg">Visões</div>
-  ${L('geral','home','Visão geral')}${L('hoje','today','Hoje',atras?`<span style="color:var(--bad)">${atras} atrasado${atras>1?'s':''}</span>`:hojeN)}${L('calendario','cal','Calendário')}${L('comparar','cmp','Comparar canais')}${L('videos','vid','Todos os vídeos',D.eventos.filter(e=>e.status==='publicado').length)}${L('lab','lab','Experimentos e tarefas')}
+  ${L('geral','home','Visão geral')}${L('hoje','today','Hoje',atras?`<span style="color:var(--bad)">${atras} atrasado${atras>1?'s':''}</span>`:hojeN)}${L('calendario','cal','Calendário')}${L('comparar','cmp','Comparar canais')}${L('videos','vid','Todos os vídeos',D.eventos.filter(e=>e.status==='publicado').length)}${L('lab','lab','Experimentos e tarefas')}${L('nichos','find','Caçador de nichos',NI?NI.canais.length:'')}
   <div class="navg">Canais</div>
   ${D.canais.map(c=>`<a class="nl ${r.p==='canal'&&r.a===c.id?'on':''}" href="#/canal/${c.id}"><i class="dot ${c.avatar?'img':''}" style="--c:${cor(c)};background:${c.avatar?`url(${esc(c.avatar)}) center/cover`:cor(c)}"></i><span class="nm">${esc(c.nome)}</span><span class="side">${c.tem_dados?fmt(K(c).total):'–'}</span></a>`).join('')}`}
 function topbar(title,sub,right=''){const age=(Date.now()-td(D.gerado_em))/60000;
@@ -380,12 +380,13 @@ function topbar(title,sub,right=''){const age=(Date.now()-td(D.gerado_em))/60000
 const perSeg=()=>`<div class="seg">${[[3,'3d'],[7,'7d'],[14,'14d'],[30,'30d']].map(([v,l])=>`<button data-per="${v}" class="${S.per===v?'on':''}">${l}</button>`).join('')}</div>`;
 let extra=null;
 function render(anim=true){chSeq=0;for(const k in CH)delete CH[k];extra=null;const r=route();$('#nav').innerHTML=navHtml();
-  const v={geral:vGeral,hoje:vHoje,calendario:vCal,comparar:vComparar,videos:vVideos,lab:vLab,canal:vCanal}[r.p]||vGeral;
+  const v={geral:vGeral,hoje:vHoje,calendario:vCal,comparar:vComparar,videos:vVideos,lab:vLab,nichos:vNichos,canal:vCanal}[r.p]||vGeral;
   $('#app').innerHTML=`<div class="${anim?'fade':''}">${v(r.a)}</div>`;bind();requestAnimationFrame(()=>drawCharts(anim))}
 function bind(){
   $$('[data-per]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.per;save();render()});
   $$('[data-go]').forEach(b=>b.onclick=e=>{if(e.target.closest('a'))return;location.hash=b.dataset.go});
   $$('[data-hide]').forEach(b=>b.onclick=()=>{const id=b.dataset.hide;S.hide=S.hide.includes(id)?S.hide.filter(x=>x!==id):[...S.hide,id];save();render(false)});
+  $$('[data-nf]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.nf.split(':');NF[k]=v;render(false)});
   if(extra)extra();
 }
 window.addEventListener('hashchange',()=>{render();scrollTo({top:0})});
@@ -595,7 +596,37 @@ function vLab(){const t=today(),tf=[...(D.tarefas||[])].sort((a,b)=>(a.prazo||'9
   +`<div class="grid g2"><div class="card"><div class="ch"><h3>Tarefas</h3></div>${tf.map(x=>{const late=x.prazo&&x.prazo<t,soon=x.prazo&&!late&&x.prazo<=addD(t,1);return `<div class="ecard" style="${late?'border-color:rgba(248,113,113,.35)':''}"><span class="tag" style="${x.quem==='você'?'background:rgba(139,92,246,.25);color:#ddd6fe':''}">${esc(x.quem)}</span><div class="tt"><b>${esc(x.o_que)}</b><span class="${late?'badline':soon?'warnline':''}">${x.prazo?(late?'atrasada · era ':'prazo ')+dayLabel(x.prazo):'sem prazo'}</span></div></div>`}).join('')||'<div class="empty">Nenhuma tarefa.</div>'}</div>
   <div class="card"><div class="ch"><h3>Experimentos</h3></div><div style="position:relative;padding-left:18px;border-left:2px solid var(--line);margin-left:6px">${(D.experimentos||[]).slice().reverse().map(x=>{const c=D.canais.find(y=>y.id===x.canal);return `<div style="position:relative;margin-bottom:16px"><span style="position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:${c?cor(c):'#888'};box-shadow:0 0 0 3px var(--bg)"></span><div class="mu" style="font-size:11.5px">${x.data?dshort(x.data):''} · ${c?esc(c.nome):esc(x.canal||'')}</div><div style="font-weight:500;margin:2px 0">${esc(x.o_que)}</div><div class="mu" style="font-size:12px">${x.a_partir_de?'desde '+esc(x.a_partir_de)+' · ':''}medir: ${esc(x.medir||'?')}</div></div>`}).join('')||'<div class="empty">Nenhum experimento.</div>'}</div></div></div>`}
 
+
+/* ============ caçador de nichos ============ */
+let NI=null,NIerr='';const NF={lang:'todos',ord:'views_dia'};
+async function loadNichos(){try{const r=await fetch('nichos.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);NI=await r.json();NIerr=''}catch(e){NIerr=e.message}if(D&&route().p==='nichos')render(false);else if(D)$('#nav').innerHTML=navHtml()}
+const LANGN={pt:'Português',es:'Espanhol',en:'Inglês',de:'Alemão',fr:'Francês'};
+function vNichos(){
+  if(!NI)return topbar('Caçador de nichos','canais novos de vídeo longo que já estão indo bem')+`<div class="card empty"><b>${NIerr?'Sem dados do caçador':'Carregando…'}</b>${NIerr?'A lista só existe na rede local (s131). '+esc(NIerr):''}</div>`;
+  const cr=NI.criterio||{};let L=NI.canais.filter(c=>NF.lang==='todos'||c.lang===NF.lang);
+  L=[...L].sort((a,b)=>NF.ord==='recente'?(a.primeiro_dias-b.primeiro_dias):NF.ord==='novo'?(b.visto_em>a.visto_em?1:b.visto_em<a.visto_em?-1:b.views_dia-a.views_dia):(b[NF.ord]-a[NF.ord]));
+  const cnt=l=>NI.canais.filter(c=>l==='todos'||c.lang===l).length;
+  const seg=(k,ops)=>`<div class="seg">${ops.map(([v,t])=>`<button data-nf="${k}:${v}" class="${NF[k]===v?'on':''}">${t}</button>`).join('')}</div>`;
+  const hoje=today();
+  const card=c=>`<div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;gap:12px;align-items:center">${c.avatar?`<img src="${esc(c.avatar)}" referrerpolicy="no-referrer" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none">`:''}
+      <div style="min-width:0;flex:1"><a href="https://www.youtube.com/channel/${esc(c.id)}/videos" target="_blank" rel="noopener" style="font-weight:600;font-size:14.5px">${esc(c.nome)}</a>
+      <div class="mu" style="font-size:12px">${LANGN[c.lang]||c.lang} · ${fmt(c.subs)} inscritos · ${c.nvid} vídeo${c.nvid>1?'s':''}</div></div>
+      ${c.visto_em===hoje?'<span class="chip g">novo hoje</span>':''}</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
+      <div><div class="num" style="font-size:19px;font-weight:600">${fmt(c.views_dia)}</div><div class="mu" style="font-size:11px">views/dia</div></div>
+      <div><div class="num" style="font-size:19px;font-weight:600">${fmt(c.media)}</div><div class="mu" style="font-size:11px">média/vídeo</div></div>
+      <div><div class="num" style="font-size:19px;font-weight:600">${c.primeiro_dias}d</div><div class="mu" style="font-size:11px">desde o 1º vídeo</div></div></div>
+    <div style="display:flex;flex-direction:column;gap:6px">${c.top.map(v=>`<a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener" style="display:flex;gap:9px;align-items:center"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" style="width:96px;height:54px;border-radius:8px;object-fit:cover;flex:none"><span style="font-size:12.5px;line-height:1.3"><span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(v.titulo)}</span><span class="mu" style="font-size:11.5px">${fmt(v.views)} views · ${v.dur||''}${v.dias!=null?' · há '+v.dias+'d':''}</span></span></a>`).join('')}</div>
+    <div class="mu" style="font-size:11.5px;margin-top:auto">achado em ${dshort(c.visto_em)} · buscas: ${c.buscas.map(esc).join(', ')}</div></div>`;
+  return topbar('Caçador de nichos',`canais de vídeo longo com 1º vídeo há ≤ ${cr.idade_max_dias||35} dias e média ≥ ${fmt(cr.media_min||5000)} views · atualizado ${rel(NI.gerado_em)}`)
+  +`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">${seg('lang',[['todos','Todos '+cnt('todos')],...['pt','es','en','de','fr'].map(l=>[l,l.toUpperCase()+' '+cnt(l)])])}
+    ${seg('ord',[['views_dia','Mais views/dia'],['media','Maior média'],['recente','Mais novos'],['novo','Achados recentes']])}</div>
+  <div class="card" style="margin-bottom:16px;font-size:12.5px;line-height:1.5"><b>Como usar:</b> procure um tema <b>bem específico</b> (micronicho) que esteja indo bem em outra língua e <b>adapte para a cultura</b> do canal de destino, em vez de traduzir. Ex.: “cidades de Nova York dominadas pela máfia” → “cidades de SP dominadas pelo crime organizado”. Evite temas sensacionalistas (risco de desmonetização).</div>
+  ${L.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))">${L.map(card).join('')}</div>`:'<div class="card empty">Nenhum canal com esse filtro.</div>'}`}
+
 /* ============ carga ============ */
+loadNichos();setInterval(loadNichos,30*60*1000);
 async function load(){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});const d=await r.json();if(d.gerado_em===lastGen)return;const first=!D;D=d;lastGen=d.gerado_em;const y=scrollY;render(first);if(!first)scrollTo({top:y})}catch(e){if(!D)$('#app').innerHTML='<div class="card empty"><b>Não consegui carregar os dados</b>'+esc(e.message)+'</div>'}}
 load();setInterval(load,60000);setInterval(()=>{if(D)$$('.pill').forEach(p=>{const s=p.lastChild;if(s&&s.nodeType===3)s.textContent='atualizado '+rel(D.gerado_em)})},30000);
 </script>
