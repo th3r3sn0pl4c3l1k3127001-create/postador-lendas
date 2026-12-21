@@ -1,11 +1,11 @@
 {
- "gerado_em": "2026-12-21T09:03:16-03:00",
+ "gerado_em": "2026-12-21T09:13:16-03:00",
  "proxima_execucao": "2026-12-21T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-20T22:00:48+00:00",
   "resultados": {}
  },
- "metricas_em": "2026-12-21T12:02:59+00:00",
+ "metricas_em": "2026-12-21T12:13:01+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -855,7 +855,7 @@
     "link": "https://youtube.com/shorts/N98NNDYnb7A",
     "metricas": {
      "views": 972,
-     "likes": 52,
+     "likes": 53,
      "comments": 3,
      "retencao": 73.4,
      "duracao_media": 27,
