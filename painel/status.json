@@ -1,12 +1,14 @@
 {
- "gerado_em": "2026-12-23T00:16:42-03:00",
+ "gerado_em": "2026-12-23T00:26:46-03:00",
  "proxima_execucao": "2026-12-23T12:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-22T22:00:21+00:00",
   "resultados": {}
  },
- "metricas_em": "2026-12-23T03:16:28+00:00",
- "metricas_erros": {},
+ "metricas_em": "2026-12-23T03:26:31+00:00",
+ "metricas_erros": {
+  "tiktok": "ERROR: lendas_urbanas7: Unable to download JSON metadata: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)"
+ },
  "itens": [
   {
    "nome": "001_14_exorcista_real",
