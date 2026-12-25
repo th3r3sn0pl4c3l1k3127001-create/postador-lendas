@@ -1,11 +1,11 @@
 {
- "gerado_em": "2026-12-25T16:27:27-03:00",
+ "gerado_em": "2026-12-25T16:37:28-03:00",
  "proxima_execucao": "2026-12-25T19:00:00-03:00",
  "ultima_execucao": {
   "em": "2026-12-25T15:00:30+00:00",
   "resultados": {}
  },
- "metricas_em": "2026-12-25T19:27:12+00:00",
+ "metricas_em": "2026-12-25T19:37:15+00:00",
  "metricas_erros": {},
  "itens": [
   {
@@ -596,7 +596,7 @@
      "retencao": 67.6,
      "duracao_media": 29,
      "inscritos": 5,
-     "views_1h": 1
+     "views_1h": 0
     }
    },
    "instagram": {
